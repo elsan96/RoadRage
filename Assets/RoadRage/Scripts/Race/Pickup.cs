@@ -6,7 +6,7 @@ namespace RoadRage
     /// Fixed spot, changing contents: teams can learn where to go but not exactly what they get.
     public class Pickup : NetworkBehaviour
     {
-        [Tooltip("What this spot can offer; one is picked each time it refills")]
+        [Tooltip("What this spot can offer (server only); one is picked each time it refills")]
         public PickupType[] Possible = { PickupType.Nitro };
         public GameObject[] Visuals = new GameObject[6];
         public Transform Spinner;

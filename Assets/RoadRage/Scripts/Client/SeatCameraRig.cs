@@ -11,7 +11,7 @@ namespace RoadRage
 
         public CinemachineCamera View;
         public CinemachineThirdPersonFollow Follow;
-        public Transform Pivot, MenuSpot;
+        public Transform Pivot;
 
         /// World point under the crosshair.
         public Vector3 AimPoint { get; private set; }
@@ -95,7 +95,8 @@ namespace RoadRage
         void Menu(float dt)
         {
             _yaw += dt * 5;
-            Pivot.SetPositionAndRotation(MenuSpot.position + Vector3.up * 1.1f, Quaternion.Euler(7, _yaw, 0));
+            if (!MapInfo.I) return;
+            Pivot.SetPositionAndRotation(MapInfo.I.Showroom.position + Vector3.up * 1.1f, Quaternion.Euler(7, _yaw, 0));
             Follow.ShoulderOffset = Vector3.zero;
             View.Lens.FieldOfView = _fov = 48;
             Follow.CameraDistance = _dist = 9.5f;

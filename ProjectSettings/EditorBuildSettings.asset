@@ -6,7 +6,43 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/RoadRage/Scenes/Wasteland.unity
-    guid: d838dcd18c78cd94f8cf57d8aac4f2a3
+    path: Assets/RoadRage/Scenes/Main.unity
+    guid: 6ef73be2547cb6e42938e4a8f9a9c6dc
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/Wasteland.unity
+    guid: 17a6e7cd5b774134686d3b78175424ee
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/Frostbite.unity
+    guid: 80fb46bcad2a32f4f97f0d01d1156b4a
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/SaltFlats.unity
+    guid: 8e35073a964f4c7418129bb27925fd1b
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/Ashfall.unity
+    guid: d5183f2652969114bb87b60461f72959
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/RedMesa.unity
+    guid: eb587d0c1df18284da2390db72bdd806
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/RustHarbor.unity
+    guid: dc09c4300245f564085ca4cb35babe9d
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/DeadForest.unity
+    guid: 872aa7f5ab495fe4197736c79eada995
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/Midnight.unity
+    guid: 62364d060cee6aa4e8f2c96afa0a5a3b
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/Emerald.unity
+    guid: 440642a0a6818e14295f2b31c216d653
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/SunkenCity.unity
+    guid: 9f937c315d54ddf4fa95bfff007f7022
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/ToxicMarsh.unity
+    guid: 97b55d560dcddbe479df2417ae682db0
+  - enabled: 1
+    path: Assets/RoadRage/Scenes/Maps/DuneSea.unity
+    guid: e0d3c902d474697458a2197ee89591e9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -12,6 +12,9 @@ namespace RoadRage
     /// Command line:
     ///   -server [-port 7777] [-minPlayers 1]        dedicated server
     ///   -join 192.168.1.5 [-port 7777] [-name X] [-team 0..7] [-seat driver|gunner|shooter] [-ready]
+    ///   -host public|private [-map 0..11]          open a room; the log shows its code
+    ///   -code 123456                                join a room by its code
+    ///   -race [-map 0..11] [-speed 4]               start a solo race at once (map tests)
     ///   -autopilot                                   the client holds the road by itself (load tests)
     [RequireComponent(typeof(NetworkManager))]
     public class ConnectionManager : MonoBehaviour
@@ -19,7 +22,7 @@ namespace RoadRage
         public static ConnectionManager I { get; private set; }
         public const ushort DefaultPort = 7777;
 
-        [Serializable] class Payload { public string Id, Name, Version; }
+        [Serializable] class Payload { public string Id, Name, Version, Code; }
 
         class Record { public int Team = -1, Seat = -1, Vehicle, Weapon; public float LeftAt = -1; public ulong Client; public string Name; }
 
@@ -32,6 +35,10 @@ namespace RoadRage
         SeatRole? _soloSeat;
         VehicleClass _soloVehicle;
         WeaponId _soloWeapon;
+        string _code = "";      // code of the room we host or join
+
+        public bool Stopping => _net.ShutdownInProgress;
+        public static string CleanName => Clean(Arg("-name") ?? PlayerName);
 
         public static string PlayerName
         {
@@ -60,11 +67,16 @@ namespace RoadRage
         void Start()
         {
             _net.ConnectionApprovalCallback = Approve;
+            _net.OnServerStarted += KeepMapsLocal; _net.OnClientStarted += KeepMapsLocal;
             _net.OnClientStopped += OnStopped;
             _net.OnServerStopped += _ => { _records.Clear(); _idOfClient.Clear(); };
             Application.runInBackground = true;
+            if (float.TryParse(Arg("-speed"), out float speed)) Time.timeScale = Mathf.Clamp(speed, .1f, 8);
             if (Has("-server")) StartDedicated();
+            else if (Has("-race")) StartSolo(SeatRole.Driver, VehicleClass.Warrior, WeaponId.AssaultRifle);
             else if (Arg("-join") is { } ip) Join(ip, PortArg());
+            else if (Arg("-host") is { } kind) Rooms.I.Create(kind == "public");
+            else if (Arg("-code") is { } code) Rooms.I.JoinCode(code);
         }
 
         void OnDestroy() { if (I == this) I = null; }
@@ -72,13 +84,12 @@ namespace RoadRage
         // ---- entry points ----
         public bool StartSolo(SeatRole seat, VehicleClass vehicle, WeaponId weapon)
         {
-            _soloSeat = seat; _soloVehicle = vehicle; _soloWeapon = weapon;
+            _soloSeat = seat; _soloVehicle = vehicle; _soloWeapon = weapon; _code = "";
             return StartHost(0, "127.0.0.1");
         }
 
         public bool StartHost(ushort port = DefaultPort, string listen = "0.0.0.0")
         {
-            if (listen == "0.0.0.0") _soloSeat = null;
             Configure("127.0.0.1", port, listen);
             LastError = "";
             if (_net.StartHost()) return true;
@@ -86,8 +97,29 @@ namespace RoadRage
             return false;
         }
 
-        public bool Join(string address, ushort port = DefaultPort)
+        /// Called before a room starts or is joined: sets what we send with the connection.
+        public void PrepareRoom(string code)
         {
+            _soloSeat = null; _code = code; LastError = "";
+            SetPayload();
+        }
+
+        /// First free UDP port from 7777 up, so several rooms can run on one computer.
+        public static ushort FreePort()
+        {
+            var used = new HashSet<int>();
+            foreach (var e in System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveUdpListeners()) used.Add(e.Port);
+            ushort p = PortArg();
+            while (used.Contains(p) && p < DefaultPort + 200) p++;
+            return p;
+        }
+
+        /// Maps are loaded by MapLoader on every machine; Netcode only looks after the Main scene.
+        void KeepMapsLocal() => _net.SceneManager.VerifySceneBeforeLoading = (_, scene, _) => scene == "Main";
+
+        public bool Join(string address, ushort port = DefaultPort, string code = "")
+        {
+            _soloSeat = null; _code = code ?? "";
             LastError = "";
             address = address.Trim();
             if (address.Equals("localhost", StringComparison.OrdinalIgnoreCase)) address = "127.0.0.1";
@@ -103,6 +135,7 @@ namespace RoadRage
             Application.targetFrameRate = 60;
             Configure("127.0.0.1", PortArg(), Arg("-listen") ?? "0.0.0.0");
             bool ok = _net.StartServer();
+            if (ok) Rooms.I.Announce(PortArg(), Arg("-listen") ?? "0.0.0.0");
             Debug.Log(ok ? $"[Server] Listening on port {PortArg()}" : "[Server] Failed to start");
             if (ok && int.TryParse(Arg("-minPlayers"), out int n)) MatchManager.I.MinPlayers = n;
         }
@@ -118,9 +151,14 @@ namespace RoadRage
             var t = GetComponent<UnityTransport>();
             t.DisconnectTimeoutMS = 10000;
             t.SetConnectionData(address, port, listen);
+            SetPayload();
+        }
+
+        void SetPayload()
+        {
             _net.NetworkConfig.ConnectionData = Encoding.UTF8.GetBytes(JsonUtility.ToJson(new Payload
             {
-                Id = PlayerId, Name = Arg("-name") ?? PlayerName, Version = Application.version
+                Id = PlayerId, Name = Arg("-name") ?? PlayerName, Version = Application.version, Code = _code
             }));
         }
 
@@ -134,6 +172,8 @@ namespace RoadRage
                 try { p = JsonUtility.FromJson<Payload>(Encoding.UTF8.GetString(req.Payload)); } catch (ArgumentException) { }
             if (p == null || string.IsNullOrEmpty(p.Id)) { res.Reason = "Bad connection request."; return; }
             if (p.Version != Application.version) { res.Reason = $"Version mismatch: the server runs {Application.version}."; return; }
+
+            if (req.ClientNetworkId != NetworkManager.ServerClientId && Rooms.I.Code != "" && !Rooms.I.IsPublic && p.Code != Rooms.I.Code) { res.Reason = "This room is private. Join it with its 6-digit code."; return; }
 
             // Two windows on one computer share an id; keep them apart
             string id = p.Id;
@@ -207,6 +247,7 @@ namespace RoadRage
 
         void OnStopped(bool wasHost)
         {
+            _code = "";
             if (!wasHost && string.IsNullOrEmpty(LastError))
                 LastError = string.IsNullOrEmpty(_net.DisconnectReason) ? "Connection to the match was lost." : _net.DisconnectReason;
             if (!wasHost) Debug.Log("[Client] Disconnected: " + LastError);

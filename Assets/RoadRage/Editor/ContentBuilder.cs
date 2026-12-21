@@ -27,6 +27,7 @@ namespace RoadRage.EditorTools
 
         public static GameObject Prefab(string name) => Load<GameObject>(Pre + name + ".prefab");
         public static Material Material(string name) => Load<Material>(Mat + "RR_" + name + ".mat");
+        public static Texture2D Tex2D(string name) => Load<Texture2D>(Tex + name + (File.Exists(Tex + name + ".jpg") ? ".jpg" : ".png"));
         static AudioClip Clip(string n) => Load<AudioClip>(Aud + n + ".wav");
 
         public static T Asset<T>(string path) where T : ScriptableObject
@@ -69,17 +70,18 @@ namespace RoadRage.EditorTools
         // ---------------------------------------------------------------- import
         static void ImportTextures()
         {
-            foreach (var p in Directory.GetFiles(Tex, "*.png"))
+            foreach (var p in Directory.GetFiles(Tex).Where(f => f.EndsWith(".png") || f.EndsWith(".jpg")).Select(f => f.Replace('\\', '/')))
             {
-                var imp = (TextureImporter)AssetImporter.GetAtPath(p.Replace('\\', '/'));
+                var imp = (TextureImporter)AssetImporter.GetAtPath(p);
                 string n = Path.GetFileNameWithoutExtension(p);
                 bool particle = n.StartsWith("P_");
                 imp.textureType = n.EndsWith("_N") ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                imp.sRGBTexture = !n.EndsWith("_M") && !n.EndsWith("_N");
                 imp.alphaIsTransparency = particle;
                 imp.wrapMode = particle ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
                 imp.anisoLevel = 8;
-                imp.maxTextureSize = 1024;
-                imp.SaveAndReimport();
+                imp.maxTextureSize = 2048;
+                if (AssetDatabase.WriteImportSettingsIfDirty(p)) AssetDatabase.ImportAsset(p);
             }
         }
 
@@ -94,13 +96,16 @@ namespace RoadRage.EditorTools
             m.SetFloat("_Smoothness", smooth);
             if (tex != null)
             {
-                m.SetTexture("_BaseMap", Load<Texture2D>(Tex + tex + ".png"));
+                m.SetTexture("_BaseMap", Tex2D(tex));
                 m.SetTextureScale("_BaseMap", Vector2.one * tile);
-                m.SetTexture("_BumpMap", Load<Texture2D>(Tex + tex + "_N.png"));
+                m.SetTexture("_BumpMap", Tex2D(tex + "_N"));
                 m.SetFloat("_BumpScale", bump);
                 m.EnableKeyword("_NORMALMAP");
-                m.SetFloat("_SmoothnessTextureChannel", 1);
-                m.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
+                // Ground textures carry a mask (metal, occlusion, height, smoothness); the others keep smoothness in alpha
+                bool mask = File.Exists(Tex + tex + "_M.png");
+                m.SetTexture("_MetallicGlossMap", mask ? Tex2D(tex + "_M") : null); m.SetTexture("_OcclusionMap", mask ? Tex2D(tex + "_M") : null);
+                m.SetFloat("_SmoothnessTextureChannel", mask ? 0 : 1);
+                foreach (var (k, on) in new[] { ("_METALLICSPECGLOSSMAP", mask), ("_OCCLUSIONMAP", mask), ("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A", !mask) }) if (on) m.EnableKeyword(k); else m.DisableKeyword(k);
             }
             if (glow is { } g)
             {
@@ -148,7 +153,11 @@ namespace RoadRage.EditorTools
             Lit("GlowArmor", null, 1, C(.7f, .75f, .8f), .3f, .7f, 1, C(.7f, .8f, .9f) * 1.5f);
             Lit("GlowEMP", null, 1, C(.5f, .2f, .9f), 0, .6f, 1, C(.5f, .16f, 1f) * 3.2f);
             Lit("GlowMine", null, 1, C(.9f, .08f, .05f), 0, .6f, 1, C(1f, .06f, .03f) * 3);
-            Particle("FxSmoke", "P_Smoke", false); Particle("FxGlow", "P_Glow", true); Particle("FxFlash", "P_Flash", true);
+            Lit("Leaf", null, 1, C(.30f, .42f, .16f), 0, .25f);
+            Lit("Ice", null, 1, C(.62f, .82f, .95f), 0, .85f, 1, C(.04f, .09f, .13f));
+            Lit("Lamp", null, 1, C(1, .8f, .5f), 0, .5f, 1, C(1f, .66f, .32f) * 3);
+            Lit("Neon", null, 1, C(.1f, .9f, .8f), 0, .5f, 1, C(.03f, .85f, .70f) * 1.7f);
+            Particle("FxSmoke", "P_Smoke", false); Particle("FxGlow", "P_Glow", true); Particle("FxFlash", "P_Flash", true); Particle("LightPool", "P_Glow", true).SetColor("_BaseColor", C(.50f, .31f, .13f));
         }
 
         static Material Particle(string name, string tex, bool additive)
@@ -237,7 +246,7 @@ namespace RoadRage.EditorTools
             if (d.Grow > 1) m.startSize = new ParticleSystem.MinMaxCurve(d.Size * .6f * d.Grow, d.Size * d.Grow);
             if (d.Drag > 0) { var l = ps.limitVelocityOverLifetime; l.enabled = true; l.dampen = d.Drag; l.limit = .4f; }
             var r = go.GetComponent<ParticleSystemRenderer>();
-            r.sharedMaterial = Materials[d.Mat]; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.sharedMaterial = Material(d.Mat); r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             if (d.Stretch > 0) { r.renderMode = ParticleSystemRenderMode.Stretch; r.lengthScale = d.Stretch; r.velocityScale = .04f; }
             return ps;
         }
@@ -304,10 +313,10 @@ namespace RoadRage.EditorTools
         {
             var g = new GameObject("Sandstorm");
             g.transform.SetParent(parent, false);
-            var ps = Emit(g, new P { Life = 1.6f, Size = 5, Grow = 1.6f, Speed = 0, Rate = 130, Max = 500, Loop = true, A = new Color(.80f, .58f, .38f, .17f), B = new Color(.8f, .58f, .38f, 0), Shape = ParticleSystemShapeType.Box });
+            var ps = Emit(g, new P { Life = 1.6f, Size = 5, Grow = 1.6f, Speed = 0, Rate = 130, Max = 500, Loop = true, A = new Color(1, 1, 1, .17f), B = new Color(1, 1, 1, 0), Shape = ParticleSystemShapeType.Box });
             var s = ps.shape; s.scale = new Vector3(46, 10, 46);
             var v = ps.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World; v.x = 24; v.y = 0; v.z = 9;
-            Child(g, "Grains", new P { Mat = "FxGlow", Life = .7f, Size = .06f, Speed = 0, Rate = 260, Max = 400, Loop = true, A = new Color(.5f, .36f, .22f, .5f), B = new Color(.5f, .36f, .22f, 0), Shape = ParticleSystemShapeType.Box, Stretch = 9 });
+            Child(g, "Grains", new P { Mat = "FxGlow", Life = .7f, Size = .06f, Speed = 0, Rate = 260, Max = 400, Loop = true, A = new Color(.62f, .62f, .62f, .5f), B = new Color(.6f, .6f, .6f, 0), Shape = ParticleSystemShapeType.Box, Stretch = 9 });
             var c = g.transform.GetChild(0).GetComponent<ParticleSystem>();
             var cs = c.shape; cs.scale = new Vector3(30, 8, 30);
             var cv = c.velocityOverLifetime; cv.enabled = true; cv.space = ParticleSystemSimulationSpace.World; cv.x = 34; cv.y = 0; cv.z = 12;
@@ -366,7 +375,7 @@ namespace RoadRage.EditorTools
                 p.Visuals[(int)t] = v;
             }
             var c = pk.AddComponent<SphereCollider>(); c.isTrigger = true; c.radius = 2.3f; c.center = Vector3.up;
-            Save(pk, "Pickup");
+            ga.PickupPrefab = Save(pk, "Pickup");
             // player session
             var s = new GameObject("PlayerSession");
             s.AddComponent<NetworkObject>(); s.AddComponent<PlayerSession>();

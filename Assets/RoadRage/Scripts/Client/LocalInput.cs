@@ -74,7 +74,7 @@ namespace RoadRage
         {
             var me = PlayerSession.Local;
             var match = MatchManager.I;
-            bool inRace = me && match && match.IsSpawned && match.Phase.Value is >= MatchPhase.Countdown and < MatchPhase.Results;
+            bool inRace = me && RaceTrack.I && match && match.IsSpawned && match.Phase.Value is >= MatchPhase.Countdown and < MatchPhase.Results;
             bool active = inRace && !Blocked && Application.isFocused;
             var wantedLock = active ? CursorLockMode.Locked : CursorLockMode.None;
             if (Cursor.lockState != wantedLock) { Cursor.lockState = wantedLock; Cursor.visible = !active; }

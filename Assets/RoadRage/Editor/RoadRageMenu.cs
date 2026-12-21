@@ -13,19 +13,26 @@ namespace RoadRage.EditorTools
         [MenuItem("ROAD RAGE/Rebuild Content (materials, prefabs)")]
         public static void RebuildContent() => ContentBuilder.Build();
 
-        [MenuItem("ROAD RAGE/Rebuild Wasteland Scene")]
+        [MenuItem("ROAD RAGE/Rebuild All Maps")]
         public static void RebuildWorld()
         {
-            if (!Application.isBatchMode && !EditorUtility.DisplayDialog("Rebuild scene", "This regenerates Wasteland.unity and discards manual edits in it.", "Rebuild", "Cancel")) return;
+            if (!Application.isBatchMode && !EditorUtility.DisplayDialog("Rebuild maps", "This regenerates the Main scene and all 12 maps and discards manual edits in them.", "Rebuild", "Cancel")) return;
             WorldBuilder.Build();
         }
 
         public static void RebuildAll()
         {
-            PlayerSettings.companyName = "GearFight"; PlayerSettings.productName = "ROAD RAGE"; PlayerSettings.bundleVersion = "0.2.0";
+            PlayerSettings.companyName = "GearFight"; PlayerSettings.productName = "ROAD RAGE"; PlayerSettings.bundleVersion = "0.3.0";
             PlayerSettings.runInBackground = true; PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow; PlayerSettings.resizableWindow = true; PlayerSettings.colorSpace = ColorSpace.Linear;
             ContentBuilder.Build();
             WorldBuilder.Build();
+        }
+
+        /// Headless: -executeMethod ...RebuildSome -maps Frostbite,Ashfall
+        public static void RebuildSome()
+        {
+            var a = Environment.GetCommandLineArgs(); int i = Array.IndexOf(a, "-maps");
+            WorldBuilder.Build(a[i + 1].Split(','));
         }
 
         [MenuItem("ROAD RAGE/Build Windows Game")]

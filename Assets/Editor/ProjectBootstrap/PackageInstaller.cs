@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.Requests;
@@ -13,6 +13,7 @@ namespace ProjectBootstrap
         {
             "com.unity.netcode.gameobjects",
             "com.unity.multiplayer.playmode",
+            "com.unity.services.multiplayer",
             "com.unity.cinemachine",
             "com.unity.splines",
             "com.unity.test-framework",
@@ -23,7 +24,7 @@ namespace ProjectBootstrap
 
         public static void Install()
         {
-            _request = Client.AddAndRemove(PackagesToAdd, new[] { "com.unity.analytics", "com.unity.purchasing", "com.unity.xr.legacyinputhelpers", "com.unity.ai.navigation", "com.unity.2d.sprite", "com.unity.2d.tilemap", "com.unity.multiplayer.center" });
+            _request = Client.AddAndRemove(PackagesToAdd);
             _deadline = EditorApplication.timeSinceStartup + 600;
             EditorApplication.update += Poll;
         }

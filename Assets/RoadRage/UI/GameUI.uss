@@ -133,3 +133,29 @@ Label { padding: 0; margin: 0; }
 .goal { position: absolute; left: 0; top: 0; width: 140px; margin-left: -70px; margin-top: -8px; align-items: center; }
 .goal-diamond { width: 15px; height: 15px; rotate: 45deg; background-color: rgb(255, 140, 40); border-width: 2px; border-color: rgb(30, 14, 8); }
 .goal-text { font-size: 13px; margin-top: 7px; -unity-text-align: upper-center; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
+.rooms { position: absolute; right: 0; top: 0; bottom: 0; width: 560px; padding: 30px 34px; background-color: rgba(16, 11, 8, 0.82); border-left-width: 4px; border-left-color: rgb(217, 84, 30); justify-content: center; }
+.rooms-head { justify-content: space-between; margin-top: 6px; }
+.root Button.tiny { font-size: 13px; min-height: 26px; padding: 2px 12px; margin: 0; }
+.name-field { flex-grow: 0; flex-shrink: 0; flex-basis: auto; margin-top: 12px; }
+.map-picker { flex-direction: row; align-items: center; background-color: rgba(30, 22, 17, 0.94); }
+.map-image { width: 240px; height: 135px; background-color: rgb(40, 30, 24); -unity-background-scale-mode: scale-and-crop; }
+.map-text { flex-grow: 1; flex-basis: 0; padding: 4px 12px; }
+.map-title { font-size: 21px; white-space: normal; }
+.map-blurb { font-size: 13px; color: rgb(200, 186, 166); white-space: normal; margin: 3px 0 8px 0; -unity-font-style: normal; }
+.map-count { font-size: 14px; color: rgb(217, 160, 90); margin: 0 10px; min-width: 52px; -unity-text-align: middle-center; }
+.root Button.map-step { font-size: 18px; min-height: 32px; width: 42px; margin: 0; }
+.room-list { height: 300px; background-color: rgba(8, 5, 4, 0.55); padding: 4px; }
+.room-empty { font-size: 14px; color: rgb(170, 156, 138); white-space: normal; padding: 14px; -unity-font-style: normal; }
+.root Button.room-row { flex-direction: row; align-items: center; margin: 0 0 4px 0; padding: 7px 12px; min-height: 46px; }
+.room-name { flex-grow: 1; flex-basis: 0; font-size: 16px; -unity-text-align: middle-left; overflow: hidden; }
+.room-map { width: 150px; font-size: 13px; color: rgb(217, 160, 90); -unity-text-align: middle-left; }
+.room-count { width: 76px; font-size: 14px; -unity-text-align: middle-right; }
+.code-field { margin-right: 8px; min-height: 48px; }
+.code-field .unity-base-text-field__input { font-size: 24px; min-height: 44px; -unity-text-align: middle-center; letter-spacing: 6px; }
+.code-join { flex-grow: 0; flex-basis: 150px; }
+.lobby-room { margin-bottom: 8px; align-items: stretch; }
+.room-card { width: 260px; margin-right: 12px; padding: 10px 16px; align-items: center; justify-content: center; background-color: rgba(30, 22, 17, 0.94); border-top-width: 3px; border-top-color: rgb(217, 84, 30); }
+.room-kind { font-size: 14px; color: rgb(217, 160, 90); }
+.room-code { font-size: 44px; letter-spacing: 6px; color: rgb(255, 236, 206); }
+.lobby-map { width: 620px; }
+.loading { background-color: rgb(16, 11, 8); align-items: center; justify-content: center; }

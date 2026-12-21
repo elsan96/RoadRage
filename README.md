@@ -1,13 +1,21 @@
 # ROAD RAGE
 
-نسخه Unity از سند `ROAD RAGE.docx`: هشت تیم سه‌نفره، هر تیم یک ماشین، یک مسیر بیابانی، و اولین ماشین سالمی که از خط پایان بگذرد برنده است. صندلی‌های خالی را ربات‌ها پر می‌کنند، پس تنهایی هم قابل بازی است.
+نسخه Unity از سند `ROAD RAGE.docx`: هشت تیم سه‌نفره، هر تیم یک ماشین، ۱۲ مپ، و اولین ماشین سالمی که از خط پایان بگذرد برنده است. صندلی‌های خالی را ربات‌ها پر می‌کنند، پس تنهایی هم قابل بازی است.
 
 ## اجرا
 
 - **بازی آماده:** فایل `Builds/Windows/RoadRage.exe`
-- **در Unity:** پروژه را با Unity `6000.6.7f1` باز کنید، صحنه `Assets/RoadRage/Scenes/Wasteland.unity` را باز کنید و Play بزنید.
-- **آنلاین:** یک نفر `HOST MATCH` را می‌زند و بقیه IP او را وارد می‌کنند و `JOIN MATCH` می‌زنند. پورت پیش‌فرض UDP 7777 است. برای بازی از طریق اینترنت باید این پورت روی مودم باز شود.
+- **در Unity:** پروژه را با Unity `6000.6.7f1` باز کنید، صحنه `Assets/RoadRage/Scenes/Main.unity` را باز کنید و Play بزنید.
+- **روم عمومی:** `PUBLIC ROOM` را بزنید. روم در لیست منوی اصلی بقیه دیده می‌شود.
+- **روم خصوصی:** `PRIVATE ROOM` را بزنید. یک کد ۶ رقمی رندوم ساخته می‌شود. روم در لیست نمی‌آید و بقیه با نوشتن کد در `JOIN WITH A ROOM CODE` وارد می‌شوند.
+- **روم‌ها کجا کار می‌کنند:** بدون تنظیم اضافه، بین کامپیوترهای یک شبکه (مثلا یک مودم). برای روم اینترنتی پروژه را در `Edit > Project Settings > Services` با حساب Unity خودتان به Unity Cloud وصل کنید و بازی را دوباره Build بگیرید. بخش اینترنتی نوشته شده ولی هنوز تست نشده است.
 - **سرور جدا:** `RoadRage.exe -batchmode -nographics -server -port 7777 -minPlayers 3`
+
+## مپ‌ها
+
+The Wasteland، Frostbite Pass، White Salt، Ashfall، Red Mesa، Rust Harbor، Dead Forest، Midnight Refinery، Emerald Overgrowth، Sunken City، Toxic Marsh، Dune Sea
+
+هر مپ مسیر، زمین، هوا و توفان پایانی خودش را دارد و بین ۳٫۴ تا ۴٫۹ کیلومتر است.
 
 ## کلیدها
 
@@ -24,13 +32,13 @@
 
 - **اعداد بازی:** `Assets/RoadRage/Resources/GameConfig` (نیترو، احیا، ربات‌ها، Pickupها) و `Assets/RoadRage/Data` (هر ماشین و هر سلاح یک فایل دارد)
 - **مدل‌ها، تکسچرها و صداها:** اسکریپت‌ها و فایل‌های Blender در `ArtSource`
-- **نقشه:** `Assets/RoadRage/Editor/WorldBuilder.cs` و بعد منوی `ROAD RAGE > Rebuild Wasteland Scene`. این کار تغییرات دستی صحنه را پاک می‌کند.
+- **مپ‌ها:** رنگ، هوا و اشیای هر مپ در `Assets/RoadRage/Editor/MapThemes.cs` و مسیر جاده‌ها در `ArtSource/maps.txt` است. بعد منوی `ROAD RAGE > Rebuild All Maps` را بزنید. این کار تغییرات دستی صحنه‌ها را پاک می‌کند.
 - **خروجی ویندوز:** منوی `ROAD RAGE > Build Windows Game`
 - **تست‌ها:** پنجره Test Runner، بخش PlayMode
 
 ## کتابخانه‌های آماده Unity
 
-URP، Netcode for GameObjects و Unity Transport (آنلاین)، Cinemachine (دوربین)، Splines (مسیرها)، Input System، UI Toolkit (منو و HUD)، Terrain، WheelCollider و PhysX (رانندگی)، Particle System، Post Processing.
+URP، Netcode for GameObjects و Unity Transport (آنلاین)، Multiplayer Services (روم اینترنتی)، Cinemachine (دوربین)، Splines (مسیرها)، Input System، UI Toolkit (منو و HUD)، Terrain، WheelCollider و PhysX (رانندگی)، Particle System، Post Processing.
 
 ## تصمیم‌هایی که در سند نبود
 
@@ -46,4 +54,4 @@ URP، Netcode for GameObjects و Unity Transport (آنلاین)، Cinemachine (�
 
 ## هنوز ساخته نشده
 
-چت صوتی و Ping، حساب کاربری و Matchmaking، پیشرفت و شخصی‌سازی، نقشه‌های دیگر.
+چت صوتی و Ping، حساب کاربری و Matchmaking، پیشرفت و شخصی‌سازی.

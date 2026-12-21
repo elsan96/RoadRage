@@ -16,6 +16,9 @@ namespace RoadRage
         public readonly NetworkVariable<double> RaceStartedAt = new();
         public readonly NetworkVariable<int> Winner = new(-1);
         public readonly NetworkVariable<bool> HostStarts = new();
+        public readonly NetworkVariable<int> Map = new();
+        public readonly NetworkVariable<Unity.Collections.FixedString32Bytes> RoomCode = new();
+        public readonly NetworkVariable<bool> RoomPublic = new();
         public readonly NetworkList<TeamNet> Standings = new();
 
         public static event Action<MatchPhase> PhaseChanged;
@@ -36,14 +39,37 @@ namespace RoadRage
         public override void OnNetworkSpawn()
         {
             Phase.OnValueChanged += OnPhase;
-            if (IsServer) { HostStarts.Value = IsHost; Phase.Value = MatchPhase.Lobby; }
+            Map.OnValueChanged += OnMap;
+            if (IsServer)
+            {
+                HostStarts.Value = IsHost; Phase.Value = MatchPhase.Lobby;
+                Map.Value = MapCatalog.Wrap(int.TryParse(ConnectionManager.Arg("-map"), out int m) ? m : MapLoader.Preferred);
+                RoomCode.Value = Rooms.I.Code; RoomPublic.Value = Rooms.I.IsPublic;
+            }
+            MapLoader.I.Load(Map.Value);
             PhaseChanged?.Invoke(Phase.Value);
         }
 
         public override void OnNetworkDespawn()
         {
-            Phase.OnValueChanged -= OnPhase;
+            Phase.OnValueChanged -= OnPhase; Map.OnValueChanged -= OnMap;
             PhaseChanged?.Invoke(MatchPhase.Lobby);
+        }
+
+        static void OnMap(int _, int map) => MapLoader.I.Load(map);
+
+        public void ChooseMap(int map)
+        {
+            if (IsServer && Phase.Value == MatchPhase.Lobby) Map.Value = MapCatalog.Wrap(map);
+        }
+
+        /// The countdown waits for slow computers, but not forever.
+        bool MapsReady()
+        {
+            if (!MapLoader.I.Ready || MapLoader.I.Loaded != Map.Value) return false;
+            if (NetworkManager.ServerTime.Time > PhaseEndsAt.Value + 25) return true;
+            foreach (var s in PlayerSession.All) if (s.LoadedMap.Value != Map.Value) return false;
+            return true;
         }
 
         void OnPhase(MatchPhase _, MatchPhase now)
@@ -63,7 +89,7 @@ namespace RoadRage
         {
             if (!IsServer || Phase.Value != MatchPhase.Lobby) return;
             foreach (var s in PlayerSession.All) if (s.Team.Value < 0) s.AssignFreeSeat();
-            if (skipLoadout) BeginCountdown(); else SetPhase(MatchPhase.Preparation, GameConfig.I.PreparationTime);
+            SetPhase(MatchPhase.Preparation, skipLoadout ? 0 : GameConfig.I.PreparationTime);
         }
 
         void BeginCountdown()
@@ -87,6 +113,12 @@ namespace RoadRage
             }
             foreach (var spot in RaceTrack.I.MineSpots)
                 Instantiate(GameAssets.I.MinePrefab, spot.position, spot.rotation).GetComponent<NetworkObject>().Spawn(true);
+            foreach (var spot in RaceTrack.I.Pickups)
+            {
+                var p = Instantiate(GameAssets.I.PickupPrefab, spot.Position, Quaternion.identity);
+                p.GetComponent<Pickup>().Possible = spot.Possible;
+                p.GetComponent<NetworkObject>().Spawn(true);
+            }
             SetPhase(MatchPhase.Countdown, cfg.CountdownTime);
         }
 
@@ -99,7 +131,7 @@ namespace RoadRage
                     var all = PlayerSession.All;
                     if (!IsHost && all.Count >= Mathf.Max(1, MinPlayers) && all.All(s => s.Ready.Value)) BeginPreparation();
                     break;
-                case MatchPhase.Preparation when PhaseTimeLeft <= 0:
+                case MatchPhase.Preparation when PhaseTimeLeft <= 0 && MapsReady():
                     BeginCountdown();
                     break;
                 case MatchPhase.Countdown when PhaseTimeLeft <= 0:
@@ -206,10 +238,12 @@ namespace RoadRage
             if (!IsServer) return;
             foreach (var v in TeamVehicle.All.ToArray()) v.NetworkObject.Despawn();
             foreach (var o in NetworkManager.SpawnManager.SpawnedObjectsList.ToArray())
-                if (!o.InScenePlaced && (o.GetComponent<Mine>() || o.GetComponent<Rocket>())) o.Despawn();
+                if (!o.InScenePlaced && (o.GetComponent<Mine>() || o.GetComponent<Rocket>() || o.GetComponent<Pickup>())) o.Despawn();
             Standings.Clear();
             foreach (var s in PlayerSession.All) s.Ready.Value = false;
             SetPhase(MatchPhase.Lobby);
+            // Dedicated servers go round the maps
+            if (!IsHost && !ConnectionManager.Has("-map")) Map.Value = MapCatalog.Wrap(Map.Value + 1);
         }
 
         // ---- events shown on every client ----

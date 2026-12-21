@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c8ed4ba7ead94c40bfda0754321f415, type: 3}
+  m_Name: MapCatalog
+  m_EditorClassIdentifier: RoadRage::RoadRage.MapCatalog
+  Maps:
+  - Scene: Wasteland
+    Title: The Wasteland
+    Blurb: 'Where it all began. Highway, canyon or refinery: pick your poison.'
+    Length: 4041
+    Preview: {fileID: 2800000, guid: 56d6e4fe8e442834cb8e7a4384156bf0, type: 3}
+  - Scene: Frostbite
+    Title: Frostbite Pass
+    Blurb: Glaciers, pine woods and a blizzard waiting at the end.
+    Length: 3924
+    Preview: {fileID: 2800000, guid: 468fa72a8ae359047883269874b3781c, type: 3}
+  - Scene: SaltFlats
+    Title: White Salt
+    Blurb: Flat, blinding and flat out. The fastest map there is.
+    Length: 4755
+    Preview: {fileID: 2800000, guid: e848cf2b91fd342439fe026cd1eb5e21, type: 3}
+  - Scene: Ashfall
+    Title: Ashfall
+    Blurb: A live volcano, black sand and a red sky.
+    Length: 4881
+    Preview: {fileID: 2800000, guid: 54cd794d1d1ff02408f54dde4725359b, type: 3}
+  - Scene: RedMesa
+    Title: Red Mesa
+    Blurb: Tight canyon racing between towers of red stone.
+    Length: 3435
+    Preview: {fileID: 2800000, guid: f9e73b3aff57fbe46b1d64bca2f2d0b2, type: 3}
+  - Scene: RustHarbor
+    Title: Rust Harbor
+    Blurb: The sea left. The ships stayed.
+    Length: 3858
+    Preview: {fileID: 2800000, guid: e06550b2e7e4afe478ee92ea618d13dd, type: 3}
+  - Scene: DeadForest
+    Title: Dead Forest
+    Blurb: Nothing grows here now. Mind the trees.
+    Length: 3363
+    Preview: {fileID: 2800000, guid: d50773e718cb11f4aba88e227f76b366, type: 3}
+  - Scene: Midnight
+    Title: Midnight Refinery
+    Blurb: The only lights left burning in the world. Race under them.
+    Length: 4086
+    Preview: {fileID: 2800000, guid: bf0f936694522564c94bfb70ebc7018a, type: 3}
+  - Scene: Emerald
+    Title: Emerald Overgrowth
+    Blurb: A century without people. The green won.
+    Length: 4218
+    Preview: {fileID: 2800000, guid: 64a875ca39a54c0408f99eef9150b257, type: 3}
+  - Scene: SunkenCity
+    Title: Sunken City
+    Blurb: Broken towers, blind corners, no traffic lights.
+    Length: 3978
+    Preview: {fileID: 2800000, guid: 3352941eb0291c843931e5a4cce06cc4, type: 3}
+  - Scene: ToxicMarsh
+    Title: Toxic Marsh
+    Blurb: Green fog, black mud. Keep the windows shut.
+    Length: 3774
+    Preview: {fileID: 2800000, guid: ac38fc9c62600f247893622eaf0ffe06, type: 3}
+  - Scene: DuneSea
+    Title: Dune Sea
+    Blurb: Golden hour on endless sand, with bones for signposts.
+    Length: 3813
+    Preview: {fileID: 2800000, guid: 1aa28d7c5a7b4c2448520c69c8ccc9a4, type: 3}

@@ -6,14 +6,12 @@ namespace RoadRage
     public class Atmosphere : MonoBehaviour
     {
         public ParticleSystem Storm;
-        public Light Sun;
-        public GameObject[] MenuOnly;
-        public Color StormFog = new(.62f, .40f, .24f);
-        public float StormDensity = .0095f;
 
         AudioSource _music, _wind, _storm;
-        Color _fog, _sunColor;
-        float _density, _sun, _k;
+        MapInfo _map;
+        Color _sunColor;
+        float _sun, _k;
+        bool _menu = true;
 
         public static float MusicVolume
         {
@@ -23,9 +21,6 @@ namespace RoadRage
 
         void Awake()
         {
-            _fog = RenderSettings.fogColor; _density = RenderSettings.fogDensity;
-            DynamicGI.UpdateEnvironment();
-            _sun = Sun.intensity; _sunColor = Sun.color;
             _music = Loop("MusicMenu"); _wind = Loop("WindLoop"); _storm = Loop("StormLoop");
             _wind.volume = .18f; _storm.volume = 0;
             AudioListener.volume = PlayerPrefs.GetFloat("rr.volume", .8f);
@@ -43,23 +38,34 @@ namespace RoadRage
 
         void OnPhase(MatchPhase p)
         {
-            bool menu = p < MatchPhase.Countdown;
-            foreach (var g in MenuOnly) g.SetActive(menu);
+            _menu = p < MatchPhase.Countdown;
+            if (MapInfo.I) MapInfo.I.Showroom.gameObject.SetActive(_menu);
             var want = GameAssets.I.Clip(p is MatchPhase.Racing or MatchPhase.CriticalRace or MatchPhase.Finished ? "MusicRace" : "MusicMenu");
             if (_music.clip != want) { _music.clip = want; _music.Play(); }
         }
 
         void Update()
         {
+            _music.volume = MusicVolume * .55f;
+            if (_map != MapInfo.I)
+            {
+                _map = MapInfo.I; _k = 0;
+                if (_map)
+                {
+                    _sun = _map.Sun.intensity; _sunColor = _map.Sun.color;
+                    _map.Showroom.gameObject.SetActive(_menu);
+                    foreach (var ps in Storm.GetComponentsInChildren<ParticleSystem>()) { var main = ps.main; main.startColor = _map.StormTint; }
+                }
+            }
+            if (!_map) return;
             var m = MatchManager.I;
             bool storm = m && m.IsSpawned && m.Phase.Value is MatchPhase.CriticalRace or MatchPhase.Finished;
             _k = Mathf.MoveTowards(_k, storm ? 1 : 0, Time.deltaTime / 9);
-            RenderSettings.fogDensity = Mathf.Lerp(_density, StormDensity, _k);
-            RenderSettings.fogColor = Color.Lerp(_fog, StormFog, _k);
-            Sun.intensity = Mathf.Lerp(_sun, _sun * .55f, _k);
-            Sun.color = Color.Lerp(_sunColor, StormFog, _k * .5f);
+            RenderSettings.fogDensity = Mathf.Lerp(_map.FogDensity, _map.StormDensity, _k);
+            RenderSettings.fogColor = Color.Lerp(_map.Fog, _map.StormFog, _k);
+            _map.Sun.intensity = Mathf.Lerp(_sun, _sun * .55f, _k);
+            _map.Sun.color = Color.Lerp(_sunColor, _map.StormFog, _k * .5f);
             _storm.volume = _k * .5f;
-            _music.volume = MusicVolume * .55f;
             if (_k > .05f && !Storm.isEmitting) Storm.Play(); else if (_k <= .05f && Storm.isEmitting) Storm.Stop();
             var cam = Camera.main;
             if (cam) Storm.transform.position = cam.transform.position + Vector3.up * 3;

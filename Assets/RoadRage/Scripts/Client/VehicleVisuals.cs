@@ -49,6 +49,7 @@ namespace RoadRage
         void Start()
         {
             int team = Mathf.Max(0, _v.Team.Value);
+            if (MapInfo.I) foreach (var d in WheelDust) MapInfo.I.TintDust(d, .34f);
             foreach (var r in Painted)
             {
                 var mats = r.sharedMaterials;

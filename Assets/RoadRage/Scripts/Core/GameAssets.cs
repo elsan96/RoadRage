@@ -14,7 +14,7 @@ namespace RoadRage
 
         public ParticleSystem[] Effects;
         public Material Tracer, Burnt;
-        public GameObject RocketPrefab, MinePrefab;
+        public GameObject RocketPrefab, MinePrefab, PickupPrefab;
         public AudioClip[] Clips;
 
         Dictionary<string, AudioClip> _byName;

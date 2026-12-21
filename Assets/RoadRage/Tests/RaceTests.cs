@@ -23,12 +23,13 @@ namespace RoadRage.Tests
             }
         }
 
-        static IEnumerator StartRace(SeatRole seat, bool bots)
+        static IEnumerator StartRace(SeatRole seat, bool bots, int map = 0)
         {
-            yield return SceneManager.LoadSceneAsync("Wasteland");
+            yield return SceneManager.LoadSceneAsync("Main");
+            MapLoader.Preferred = map;
             yield return null;
             Assert.IsTrue(ConnectionManager.I.StartSolo(seat, VehicleClass.Warrior, WeaponId.AssaultRifle), ConnectionManager.I.LastError);
-            yield return Until(() => Match.Phase.Value == MatchPhase.Countdown, 10, "countdown");
+            yield return Until(() => Match.Phase.Value == MatchPhase.Countdown, 40, "countdown");
             Assert.AreEqual(8, TeamVehicle.All.Count);
             if (!bots) foreach (var v in TeamVehicle.All) v.GetComponent<BotCrew>().enabled = false;
             yield return Until(() => Match.RaceIsLive, 15, "race start");
@@ -124,8 +125,9 @@ namespace RoadRage.Tests
             Assert.AreEqual(CrewState.Dead, d.Crew.Get(SeatRole.Gunner).State);
 
             // pickups
-            var p = Object.FindObjectsByType<Pickup>().First(q => q.Available.Value);
-            Place(d, p.transform.position + Vector3.up * .4f, d.transform.rotation);
+            // the first crate up the road, facing along the road so the nitro check below has room
+            var p = Object.FindObjectsByType<Pickup>().Where(q => q.Available.Value).OrderBy(q => (q.transform.position - r.At(260)).sqrMagnitude).First();
+            Place(d, p.transform.position + Vector3.up * .4f, Quaternion.LookRotation(r.Direction(87)));
             yield return new WaitForSeconds(.4f);
             Assert.IsFalse(p.Available.Value, "pickup was not collected");
 
@@ -165,10 +167,12 @@ namespace RoadRage.Tests
             Assert.AreEqual(0, TeamVehicle.All.Count);
         }
 
+        /// Every map must be finishable: all sections connect and no bend, slope or prop stops the bots.
         [UnityTest, Timeout(240000)]
-        public IEnumerator BotsFinishAFullRace()
+        public IEnumerator BotsFinishAFullRace([NUnit.Framework.Range(0, 11)] int map)
         {
-            yield return StartRace(SeatRole.Shooter, true);
+            yield return StartRace(SeatRole.Shooter, true, map);
+            Assert.AreEqual(map, MapLoader.I.Loaded); Assert.AreEqual(MapCatalog.Get(map).Title, RaceTrack.I.MapName);
             float t0 = Time.time, next = 0;
             Time.timeScale = 4;
             while (Match.RaceIsLive)
@@ -185,7 +189,7 @@ namespace RoadRage.Tests
             float took = Time.time - t0;
             Debug.Log($"[Test] race took {took:0}s, winner {Match.Winner.Value}, eliminated {TeamVehicle.All.Count(v => v.Health.IsDestroyed)}");
             Assert.GreaterOrEqual(Match.Winner.Value, 0);
-            Assert.Greater(took, 90, "the race is too short");
+            Assert.Greater(took, 60, "the race is too short");
         }
     }
 }

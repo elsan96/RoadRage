@@ -17,6 +17,8 @@ namespace RoadRage
         public readonly NetworkVariable<int> VehicleChoice = new((int)VehicleClass.Warrior);
         public readonly NetworkVariable<int> WeaponChoice = new((int)WeaponId.AssaultRifle);
         public readonly NetworkVariable<bool> Ready = new();
+        /// Reported by each player so the race can wait for everyone's map.
+        public readonly NetworkVariable<int> LoadedMap = new(-1, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
         public TeamVehicle Vehicle => Team.Value >= 0 ? TeamVehicle.OfTeam(Team.Value) : null;
         public SeatRole Role => (SeatRole)Mathf.Max(0, Seat.Value);
@@ -37,6 +39,11 @@ namespace RoadRage
             All.Remove(this);
             if (Local == this) Local = null;
             if (IsServer) ConnectionManager.I.OnSessionLeft(this);
+        }
+
+        void Update()
+        {
+            if (IsSpawned && IsOwner && MapLoader.I && LoadedMap.Value != MapLoader.I.Loaded) LoadedMap.Value = MapLoader.I.Loaded;
         }
 
         public static PlayerSession At(int team, SeatRole seat)

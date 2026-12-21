@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace RoadRage
 {
+    /// Where a pickup crate stands and what it may hold.
+    [System.Serializable]
+    public class PickupSpot { public Vector3 Position; public PickupType[] Possible; }
+
     /// Checkpoints, the routes between them, and the start grid.
     public class RaceTrack : MonoBehaviour
     {
@@ -15,6 +19,7 @@ namespace RoadRage
         public Transform[] Grid;
         [Tooltip("Buried mines are laid here at the start of every race")]
         public Transform[] MineSpots = new Transform[0];
+        public PickupSpot[] Pickups = new PickupSpot[0];
         public Bounds MapBounds;
 
         public int FinishIndex => Checkpoints.Length - 1;

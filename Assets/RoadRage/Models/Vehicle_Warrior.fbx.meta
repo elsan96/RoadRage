@@ -107,6 +107,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: RR_Ice
+    second: {fileID: 2100000, guid: c388abc18e711ed459d2ed792e95d994, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Lamp
+    second: {fileID: 2100000, guid: 626c6717a0e9abb49a038a05ba156f44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Leaf
+    second: {fileID: 2100000, guid: 8c7011bf785353a46be62745eb2d00ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: RR_Leather
     second: {fileID: 2100000, guid: d1c54f20f1776fe429e9ef433d3396ea, type: 2}
   - first:
@@ -117,6 +132,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: RR_LightPool
+    second: {fileID: 2100000, guid: 1bd061d602079494588aa849728e925f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: RR_LinePaint
     second: {fileID: 2100000, guid: a3dc51fc04394ee46ad7ee1a001c4b55, type: 2}
   - first:
@@ -124,6 +144,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: RR_Metal
     second: {fileID: 2100000, guid: 6094aa2ea1e934243ad95d4bdb44b9c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Neon
+    second: {fileID: 2100000, guid: 680fad6e9116bf64c894461af853ee8c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

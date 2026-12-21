@@ -50,16 +50,29 @@
         <ui:Label text="MACHINE" class="heading" /><ui:VisualElement name="menuVehicle" class="options" />
         <ui:Label text="SHOOTER WEAPON" class="heading" /><ui:VisualElement name="menuWeapon" class="options" />
         <ui:Button name="soloButton" text="RACE WITH BOTS" class="big" />
-        <ui:Label text="ONLINE" class="heading" />
-        <ui:VisualElement class="row fields"><ui:TextField name="nameField" label="Name" max-length="14" class="field" /><ui:TextField name="ipField" label="Host IP" class="field" /></ui:VisualElement>
-        <ui:VisualElement class="row"><ui:Button name="hostButton" text="HOST MATCH" class="mid" /><ui:Button name="joinButton" text="JOIN MATCH" class="mid" /></ui:VisualElement>
+        <ui:TextField name="nameField" label="Your name" max-length="14" class="field name-field" />
         <ui:Label name="menuError" class="error" />
         <ui:Button name="quitButton" text="Quit" class="small" />
+      </ui:VisualElement>
+      <ui:VisualElement class="rooms">
+        <ui:Label text="MAP" class="heading" />
+        <ui:VisualElement name="menuMap" class="map-picker" />
+        <ui:VisualElement class="row rooms-head"><ui:Label name="roomsTitle" text="PUBLIC ROOMS" class="heading" /><ui:Button name="refreshButton" text="Refresh" class="tiny" /></ui:VisualElement>
+        <ui:ScrollView name="roomList" class="room-list" />
+        <ui:Label text="CREATE A ROOM ON THIS MAP" class="heading" />
+        <ui:VisualElement class="row"><ui:Button name="publicButton" text="PUBLIC ROOM" class="mid" /><ui:Button name="privateButton" text="PRIVATE ROOM" class="mid" /></ui:VisualElement>
+        <ui:Label text="JOIN WITH A ROOM CODE" class="heading" />
+        <ui:VisualElement class="row fields"><ui:TextField name="codeField" max-length="21" class="field code-field" /><ui:Button name="joinButton" text="JOIN" class="mid code-join" /></ui:VisualElement>
+        <ui:Label name="roomStatus" class="error" />
       </ui:VisualElement>
     </ui:VisualElement>
 
     <ui:VisualElement name="lobby" class="screen lobby hidden">
       <ui:Label text="MATCH LOBBY" class="title" /><ui:Label name="lobbyInfo" class="subtitle" />
+      <ui:VisualElement class="row lobby-room">
+        <ui:VisualElement name="roomCard" class="room-card"><ui:Label name="roomKind" class="room-kind" /><ui:Label name="roomCode" class="room-code" /><ui:Button name="copyButton" text="Copy code" class="tiny" /></ui:VisualElement>
+        <ui:VisualElement name="lobbyMap" class="map-picker lobby-map" />
+      </ui:VisualElement>
       <ui:VisualElement name="teams" class="teams" />
       <ui:VisualElement class="row lobby-loadout">
         <ui:VisualElement class="loadout-col"><ui:Label text="MACHINE (the driver's choice counts)" class="heading" /><ui:VisualElement name="lobbyVehicle" class="options" /></ui:VisualElement>
@@ -73,6 +86,8 @@
       <ui:VisualElement name="resultsRows" class="results-rows" />
       <ui:VisualElement class="row"><ui:Button name="resultsAgain" text="RACE AGAIN" class="big lobby-start" /><ui:Button name="resultsLeave" text="Leave" class="small" /></ui:VisualElement>
     </ui:VisualElement>
+
+    <ui:VisualElement name="loading" class="screen loading hidden" picking-mode="Ignore"><ui:Label name="loadingMap" class="title" /><ui:Label name="loadingText" class="subtitle" /></ui:VisualElement>
 
     <ui:VisualElement name="pause" class="screen pause hidden">
       <ui:VisualElement class="pause-box">

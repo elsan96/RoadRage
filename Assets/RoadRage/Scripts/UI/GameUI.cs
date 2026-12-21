@@ -26,10 +26,12 @@ namespace RoadRage.UI
         SeatRole _soloSeat = SeatRole.Driver;
         VehicleClass _vehicle = VehicleClass.Warrior;
         WeaponId _weapon = WeaponId.AssaultRifle;
-        bool _connecting, _paused;
+        bool _paused;
         float _announceUntil, _hitUntil, _promptUntil;
         int _lastCount = -1;
-        string _lobbyKey = "", _resultsKey = "";
+        string _lobbyKey = "", _resultsKey = "", _roomsKey;
+        int _menuMap;
+        float _loadMapAt, _nextRefresh;
 
         class Marker { public VisualElement Root, Bar; public Label Name; }
         readonly Dictionary<TeamVehicle, Marker> _enemy = new();
@@ -54,14 +56,27 @@ namespace RoadRage.UI
             // menu
             var name = Q<TextField>("nameField"); name.value = ConnectionManager.PlayerName;
             name.RegisterValueChangedCallback(e => ConnectionManager.PlayerName = e.newValue);
-            var ip = Q<TextField>("ipField"); ip.value = PlayerPrefs.GetString("rr.ip", "127.0.0.1");
-            ip.RegisterValueChangedCallback(e => PlayerPrefs.SetString("rr.ip", e.newValue));
+            _menuMap = MapLoader.Preferred;
+            MapPicker(Q<VisualElement>("menuMap"), () => _menuMap, i => { _menuMap = MapLoader.Preferred = i; _loadMapAt = Time.time + .7f; }, () => true);
+            MapPicker(Q<VisualElement>("lobbyMap"), () => MatchManager.I ? MatchManager.I.Map.Value : 0, i => { MapLoader.Preferred = _menuMap = i; MatchManager.I.ChooseMap(i); }, () => MatchManager.I && MatchManager.I.IsSpawned && MatchManager.I.IsHost && MatchManager.I.Phase.Value == MatchPhase.Lobby);
             Options(Q<VisualElement>("soloSeat"), SeatNames, () => (int)_soloSeat, i => _soloSeat = (SeatRole)i);
             Loadout(Q<VisualElement>("menuVehicle"), Q<VisualElement>("menuWeapon"));
             Loadout(Q<VisualElement>("lobbyVehicle"), Q<VisualElement>("lobbyWeapon"));
             Click("soloButton", () => ConnectionManager.I.StartSolo(_soloSeat, _vehicle, _weapon));
-            Click("hostButton", () => ConnectionManager.I.StartHost());
-            Click("joinButton", () => _connecting = ConnectionManager.I.Join(ip.value));
+            Click("publicButton", () => Rooms.I.Create(true));
+            Click("privateButton", () => Rooms.I.Create(false));
+            Click("refreshButton", () => { _nextRefresh = Time.time + 6; Rooms.I.Refresh(); });
+            var code = Q<TextField>("codeField");
+            void JoinTyped()
+            {
+                // An address works too, for a dedicated server on another network
+                if (code.value.Contains('.')) Rooms.I.Join(new RoomInfo { Address = code.value.Trim(), Port = ConnectionManager.DefaultPort });
+                else Rooms.I.JoinCode(code.value.Replace(" ", ""));
+            }
+            Click("joinButton", JoinTyped);
+            code.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode is KeyCode.Return or KeyCode.KeypadEnter) JoinTyped(); }, TrickleDown.TrickleDown);
+            Click("copyButton", () => { if (MatchManager.I) GUIUtility.systemCopyBuffer = MatchManager.I.RoomCode.Value.ToString(); });
+            Rooms.I.Changed += () => _roomsKey = null;
             Click("quitButton", Application.Quit);
             // lobby
             Click("startButton", () =>
@@ -86,7 +101,7 @@ namespace RoadRage.UI
             _markers.Add(_goal);
 
             MatchManager.PhaseChanged += OnPhase;
-            ConnectionManager.I.Stopped += () => { _connecting = false; _menuError.text = ConnectionManager.I.LastError; };
+            ConnectionManager.I.Stopped += () => { _menuError.text = ConnectionManager.I.LastError; _nextRefresh = 0; _loadMapAt = Time.time; };
         }
 
         // ---------------------------------------------------------------- helpers
@@ -114,6 +129,57 @@ namespace RoadRage.UI
             }
             Refresh();
             host.schedule.Execute(Refresh).Every(300);
+        }
+
+        /// Picture, name and arrows for choosing a map. Shows the choice only when it is somebody else's to make.
+        void MapPicker(VisualElement host, System.Func<int> get, System.Action<int> set, System.Func<bool> canPick)
+        {
+            T Make<T>(VisualElement to, string cls) where T : VisualElement, new() { var e = new T(); e.AddToClassList(cls); to.Add(e); return e; }
+            var image = Make<VisualElement>(host, "map-image"); var side = Make<VisualElement>(host, "map-text");
+            var title = Make<Label>(side, "map-title"); var blurb = Make<Label>(side, "map-blurb");
+            var row = Make<VisualElement>(side, "row");
+            var prev = Make<Button>(row, "map-step"); prev.text = "<"; var count = Make<Label>(row, "map-count"); var next = Make<Button>(row, "map-step"); next.text = ">";
+            int shown = -1;
+            void Refresh()
+            {
+                int i = MapCatalog.Wrap(get());
+                Show(prev, canPick()); Show(next, canPick());
+                if (i == shown) return;
+                shown = i;
+                var m = MapCatalog.Get(i);
+                title.text = m.Title.ToUpper(); blurb.text = $"{m.Blurb}\n{m.Length / 1000:0.0} km"; count.text = $"{i + 1} / {MapCatalog.Count}";
+                image.style.backgroundImage = m.Preview;
+            }
+            prev.clicked += () => { Fx.Sound2D("UIClick", .5f); set(MapCatalog.Wrap(get() - 1)); Refresh(); };
+            next.clicked += () => { Fx.Sound2D("UIClick", .5f); set(MapCatalog.Wrap(get() + 1)); Refresh(); };
+            Refresh();
+            host.schedule.Execute(Refresh).Every(200);
+        }
+
+        void UpdateMenu()
+        {
+            // The menu backdrop follows the chosen map once the player stops flicking through
+            if (_loadMapAt > 0 && Time.time > _loadMapAt) { _loadMapAt = 0; MapLoader.I.Load(_menuMap); }
+            if (Time.time > _nextRefresh) { _nextRefresh = Time.time + 6; Rooms.I.Refresh(); }
+            var rooms = Rooms.I;
+            L("roomStatus").text = rooms.Status;
+            if (_roomsKey != null) return;
+            _roomsKey = "";
+            L("roomsTitle").text = Rooms.Online ? "PUBLIC ROOMS" : "PUBLIC ROOMS ON THIS NETWORK";
+            var list = Q<ScrollView>("roomList"); list.Clear();
+            if (rooms.Found.Count == 0) { var none = new Label("No public rooms right now. Create one and others will see it here."); none.AddToClassList("room-empty"); list.Add(none); }
+            foreach (var r in rooms.Found)
+            {
+                var room = r;
+                var b = new Button(); b.AddToClassList("room-row");
+                foreach (var (text, cls) in new[] { (r.Name, "room-name"), (MapCatalog.Get(r.Map).Title, "room-map"), (r.Racing ? "IN RACE" : $"{r.Players} / {r.Max}", "room-count") })
+                {
+                    var l = new Label(text) { enableRichText = false, pickingMode = PickingMode.Ignore }; l.AddToClassList(cls); b.Add(l);
+                }
+                b.SetEnabled(!r.Racing && r.Players < r.Max);
+                b.clicked += () => { Fx.Sound2D("UIClick", .5f); Rooms.I.Join(room); };
+                list.Add(b);
+            }
         }
 
         void Loadout(VisualElement vehicles, VisualElement weapons)
@@ -152,7 +218,7 @@ namespace RoadRage.UI
                     StartCoroutine(AlignWhenReady());
                     break;
                 case MatchPhase.Racing: Announce("GO!", "Three players. One machine. No mercy.", 1.8f); Fx.Sound2D("GoHorn", .8f); break;
-                case MatchPhase.CriticalRace: Announce("SANDSTORM", "The leader is on the final highway", 3); break;
+                case MatchPhase.CriticalRace: Announce(MapInfo.I ? MapInfo.I.StormName : "STORM", "The leader is on the final highway", 3); break;
                 case MatchPhase.Finished:
                     int w = MatchManager.I.Winner.Value;
                     Announce(w < 0 ? "NO SURVIVORS" : Mine(w) ? "VICTORY" : "RACE OVER", w < 0 ? "" : Teams.Hud(w, Teams.Names[w]) + " wins the race", 6);
@@ -227,14 +293,17 @@ namespace RoadRage.UI
             var phase = online ? m.Phase.Value : MatchPhase.Lobby;
             bool lobby = online && phase is MatchPhase.Lobby or MatchPhase.Preparation;
             bool race = online && phase is >= MatchPhase.Countdown and <= MatchPhase.Finished;
-            if (online) _connecting = false;
             Show(_menu, !online); Show(_lobby, lobby && online); Show(_hud, race); Show(_results, online && phase == MatchPhase.Results);
-            if (_connecting) _menuError.text = "Connecting...";
+            bool ready = MapLoader.I.Ready && RaceTrack.I;
+            bool waiting = online && phase == MatchPhase.Preparation && m.PhaseTimeLeft <= 0;
+            Show(Q<VisualElement>("loading"), (race || waiting) && (!ready || waiting));
+            if (race || waiting) { L("loadingMap").text = MapCatalog.Get(m.Map.Value).Title.ToUpper(); L("loadingText").text = ready ? "Waiting for the other players" : "Loading the map"; }
+            if (!online) { UpdateMenu(); return; }
             if (race && LocalInput.Pause.WasPressedThisFrame()) SetPaused(!_paused);
 
             Show(_announce, Time.time < _announceUntil && race); Show(_sub, Time.time < _announceUntil && race);
             for (int i = _feed.Count - 1; i >= 0; i--) if (Time.time > _feed[i].until) { _feed[i].label.RemoveFromHierarchy(); _feed.RemoveAt(i); }
-            if (!online) return;
+            if ((race || phase == MatchPhase.Results) && !ready) return;
             if (lobby) UpdateLobby(m, me, phase);
             else if (race) UpdateHud(m, me, phase);
             else if (phase == MatchPhase.Results) UpdateResults(m, me);
@@ -244,6 +313,9 @@ namespace RoadRage.UI
         {
             bool prep = phase == MatchPhase.Preparation;
             _lobbyInfo.text = prep ? $"LOADOUT SELECTION   {Mathf.CeilToInt(m.PhaseTimeLeft)}" : "CHOOSE A TEAM AND A SEAT   Empty seats are filled by bots";
+            string roomCode = m.RoomCode.Value.ToString();
+            Show(Q<VisualElement>("roomCard"), roomCode != "");
+            L("roomKind").text = m.RoomPublic.Value ? "PUBLIC ROOM" : "PRIVATE ROOM"; L("roomCode").text = roomCode;
             var start = Q<Button>("startButton");
             Show(start, !prep && me);
             if (me) start.text = m.HostStarts.Value && me.IsServer ? "START RACE" : me.Ready.Value ? "READY  (waiting)" : m.HostStarts.Value ? "READY" : "READY UP";
