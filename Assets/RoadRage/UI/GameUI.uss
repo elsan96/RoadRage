@@ -1,0 +1,135 @@
+.root { flex-grow: 1; color: rgb(236, 226, 208); -unity-font-style: bold; }
+.screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.hidden { display: none; }
+.row { flex-direction: row; align-items: center; }
+.panel { background-color: rgba(18, 13, 10, 0.72); border-left-width: 3px; border-left-color: rgb(217, 84, 30); padding: 8px 12px; }
+
+Label { padding: 0; margin: 0; }
+.root Button { color: rgb(236, 226, 208); background-color: rgba(40, 30, 24, 0.92); border-width: 1px; border-color: rgb(96, 72, 54); border-radius: 0; margin: 0 6px 6px 0; -unity-font-style: bold; transition-duration: 0.1s; }
+.root Button:hover { background-color: rgb(92, 52, 30); border-color: rgb(236, 130, 60); }
+.root Button:active { background-color: rgb(217, 84, 30); }
+.root Button:focus { border-color: rgb(236, 170, 90); }
+.root Button:disabled { opacity: 0.55; }
+
+.side { width: 500px; height: 100%; padding: 34px 38px; background-color: rgba(16, 11, 8, 0.82); border-right-width: 4px; border-right-color: rgb(217, 84, 30); justify-content: center; }
+.logo { font-size: 68px; letter-spacing: -2px; }
+.logo-a { color: rgb(236, 226, 208); margin-right: 16px; }
+.logo-b { color: rgb(200, 38, 24); }
+.tagline { font-size: 17px; color: rgb(217, 160, 90); margin-bottom: 14px; }
+.heading { font-size: 14px; color: rgb(236, 130, 60); margin-top: 12px; margin-bottom: 6px; }
+.options { flex-direction: row; flex-wrap: wrap; }
+.option { font-size: 14px; padding: 8px 10px; min-height: 38px; white-space: normal; max-width: 134px; }
+.root Button.option-on { background-color: rgb(190, 70, 24); border-color: rgb(255, 190, 110); }
+.root Button.big { font-size: 24px; min-height: 58px; margin-top: 14px; background-color: rgb(200, 72, 22); border-color: rgb(255, 170, 90); }
+.root Button.big:hover { background-color: rgb(232, 100, 36); }
+.mid { font-size: 17px; min-height: 44px; flex-grow: 1; flex-basis: 0; margin-top: 6px; }
+.small { font-size: 14px; min-height: 34px; padding: 6px 18px; align-self: flex-start; }
+.fields { flex-wrap: nowrap; }
+.field { flex-grow: 1; flex-basis: 0; margin: 0 8px 0 0; font-size: 14px; flex-direction: column; }
+.root .unity-base-field__label { color: rgb(190, 176, 156); min-width: 70px; font-size: 14px; }
+.root .unity-base-text-field__input { background-color: rgb(30, 23, 18); border-color: rgb(96, 72, 54); color: rgb(236, 226, 208); border-radius: 0; min-height: 32px; font-size: 16px; }
+.error { color: rgb(255, 130, 96); font-size: 14px; white-space: normal; min-height: 22px; margin: 6px 0; }
+
+.lobby { background-color: rgba(16, 11, 8, 0.80); padding: 34px 60px; align-items: center; justify-content: center; }
+.title { font-size: 50px; -unity-text-align: middle-center; }
+.subtitle { font-size: 18px; color: rgb(217, 160, 90); -unity-text-align: middle-center; margin-bottom: 16px; }
+.teams { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: 1240px; }
+.team-card { width: 290px; margin: 7px; padding: 10px 12px; background-color: rgba(30, 22, 17, 0.94); border-top-width: 3px; border-top-color: rgb(96, 72, 54); }
+.team-mine { border-top-color: rgb(236, 130, 60); background-color: rgba(58, 36, 22, 0.96); }
+.team-name { font-size: 19px; margin-bottom: 7px; }
+.root Button.seat { font-size: 15px; margin: 0 0 5px 0; padding: 4px 10px; min-height: 42px; -unity-text-align: middle-left; }
+.root Button.seat-taken { border-color: rgb(150, 116, 84); }
+.root Button.seat-mine { background-color: rgb(150, 58, 22); border-color: rgb(255, 190, 110); }
+.lobby-loadout { align-items: flex-start; margin-top: 8px; }
+.loadout-col { margin: 0 20px; }
+.lobby-start { width: 340px; }
+.results-rows { width: 860px; margin-bottom: 12px; }
+.result-row { flex-direction: row; align-items: center; background-color: rgba(30, 22, 17, 0.94); margin-bottom: 4px; padding: 9px 16px; font-size: 18px; border-left-width: 4px; border-left-color: rgba(0, 0, 0, 0); }
+.result-mine { background-color: rgba(92, 46, 22, 0.96); border-left-color: rgb(255, 170, 90); }
+.result-place { width: 50px; font-size: 24px; }
+.result-team { width: 240px; }
+.result-cell { flex-grow: 1; flex-basis: 0; font-size: 15px; color: rgb(200, 186, 166); }
+
+.pause { background-color: rgba(8, 5, 4, 0.72); align-items: center; justify-content: center; }
+.pause-box { width: 460px; padding: 30px; background-color: rgb(24, 18, 14); border-top-width: 4px; border-top-color: rgb(217, 84, 30); }
+.slider { margin: 6px 0; }
+
+.top-left { position: absolute; left: 28px; top: 20px; }
+.place-row { align-items: flex-end; }
+.place { font-size: 84px; color: rgb(255, 236, 206); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(20, 12, 8); }
+.place-of { font-size: 30px; margin-bottom: 14px; margin-left: 6px; color: rgb(230, 210, 180); text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.8); }
+.race-time { font-size: 26px; text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.8); }
+.race-info { font-size: 14px; color: rgb(244, 200, 140); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); margin-bottom: 8px; }
+.standings { font-size: 13px; background-color: rgba(18, 13, 10, 0.6); padding: 8px 12px; align-self: flex-start; }
+.top-right { position: absolute; right: 24px; top: 20px; width: 260px; align-items: flex-end; }
+.mini-map { width: 230px; height: 230px; background-color: rgba(18, 13, 10, 0.62); border-width: 1px; border-color: rgba(217, 160, 90, 0.5); }
+.feed { margin-top: 10px; align-items: flex-end; width: 420px; }
+.feed-line { font-size: 14px; background-color: rgba(18, 13, 10, 0.7); padding: 4px 10px; margin-bottom: 3px; }
+
+.center { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.crosshair { position: absolute; left: 0; top: 0; }
+.ch { position: absolute; background-color: rgb(255, 240, 214); }
+.ch-l { width: 12px; height: 2px; left: -20px; top: -1px; }
+.ch-r { width: 12px; height: 2px; left: 8px; top: -1px; }
+.ch-t { width: 2px; height: 12px; left: -1px; top: -20px; }
+.ch-b { width: 2px; height: 12px; left: -1px; top: 8px; }
+.ch-dot { position: absolute; width: 4px; height: 4px; left: -2px; top: -2px; background-color: rgb(255, 130, 50); }
+.crosshair-blocked .ch { background-color: rgb(230, 50, 30); }
+.hit-marker { position: absolute; left: 0; top: 0; }
+.hm { position: absolute; width: 30px; height: 3px; left: -15px; top: -1px; background-color: rgb(255, 255, 255); }
+.hm-a { rotate: 45deg; }
+.hm-b { rotate: -45deg; }
+.hit-crew .hm { background-color: rgb(255, 60, 36); }
+
+.announce-box { position: absolute; left: 0; right: 0; top: 17%; align-items: center; }
+.announce { font-size: 68px; color: rgb(255, 236, 206); -unity-text-outline-width: 1.5px; -unity-text-outline-color: rgb(30, 14, 8); }
+.announce-sub { font-size: 21px; color: rgb(255, 180, 100); text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.9); }
+.prompt-box { position: absolute; left: 0; right: 0; bottom: 31%; align-items: center; }
+.prompt { font-size: 21px; background-color: rgba(18, 13, 10, 0.78); padding: 7px 18px; border-bottom-width: 2px; border-bottom-color: rgb(236, 130, 60); }
+
+.bar { height: 10px; background-color: rgba(0, 0, 0, 0.6); overflow: hidden; }
+.fill { height: 100%; width: 100%; }
+.bottom-left { position: absolute; left: 28px; bottom: 26px; width: 330px; }
+.crew-row { margin: 4px 0; }
+.crew-name { font-size: 13px; }
+.crew-bar { margin-top: 3px; }
+.crew-fill { background-color: rgb(140, 190, 96); }
+.crew-down { background-color: rgb(224, 60, 34); }
+.crew-state { position: absolute; right: 0; top: 0; font-size: 13px; color: rgb(244, 200, 140); }
+.bottom-center { position: absolute; left: 50%; bottom: 20px; width: 520px; translate: -50% 0; align-items: center; }
+.speed-row { align-items: flex-end; }
+.speed { font-size: 58px; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.9); }
+.unit { font-size: 16px; margin: 0 0 12px 6px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); }
+.hull-panel { width: 100%; border-left-width: 0; border-bottom-width: 3px; border-bottom-color: rgb(217, 84, 30); }
+.bar-label { font-size: 12px; color: rgb(244, 200, 140); margin-bottom: 3px; }
+.hull-bar { height: 15px; }
+.hull-fill { background-color: rgb(217, 120, 50); }
+.nitro-bar { height: 8px; margin-top: 5px; }
+.nitro-fill { background-color: rgb(40, 140, 220); }
+.nitro-on { background-color: rgb(140, 220, 255); }
+.parts { justify-content: space-between; margin-top: 7px; }
+.part { font-size: 12px; color: rgb(150, 200, 110); }
+.part-hurt { color: rgb(244, 180, 60); }
+.part-dead { color: rgb(236, 56, 34); -unity-text-outline-width: 0.4px; -unity-text-outline-color: rgb(236, 56, 34); }
+.hint, .race-info, .items, .crew-name, .standings, .hint { white-space: pre; }
+.hint { font-size: 13px; margin-top: 6px; color: rgb(230, 214, 190); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
+.bottom-right { position: absolute; right: 28px; bottom: 26px; align-items: flex-end; }
+.item-row { margin-bottom: 6px; }
+.items { font-size: 15px; }
+.weapon-panel { width: 250px; }
+.weapon-name { font-size: 15px; color: rgb(244, 200, 140); }
+.ammo-row { align-items: flex-end; }
+.ammo { font-size: 42px; }
+.reserve { font-size: 20px; margin: 0 0 8px 8px; color: rgb(190, 176, 156); }
+.heat-bar { margin-top: 4px; }
+.heat-fill { background-color: rgb(236, 70, 30); }
+
+.downed { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(110, 10, 4, 0.34); align-items: center; justify-content: center; }
+.downed-text { font-size: 38px; margin-top: 120px; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.9); }
+.marker { position: absolute; left: 0; top: 0; width: 120px; margin-left: -60px; align-items: center; }
+.marker-name { font-size: 12px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
+.marker-bar { width: 74px; height: 5px; margin-top: 2px; background-color: rgba(0, 0, 0, 0.7); }
+.marker-fill { height: 100%; background-color: rgb(224, 74, 40); }
+.goal { position: absolute; left: 0; top: 0; width: 140px; margin-left: -70px; margin-top: -8px; align-items: center; }
+.goal-diamond { width: 15px; height: 15px; rotate: 45deg; background-color: rgb(255, 140, 40); border-width: 2px; border-color: rgb(30, 14, 8); }
+.goal-text { font-size: 13px; margin-top: 7px; -unity-text-align: upper-center; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }

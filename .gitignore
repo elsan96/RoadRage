@@ -1,0 +1,16 @@
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/Obj/
+/Builds/
+/MemoryCaptures/
+/Recordings/
+*.csproj
+*.sln
+*.slnx
+.vs/
+.idea/
+__pycache__/
+*.blend1
+/Assets/InitTestScene*

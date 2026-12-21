@@ -1,0 +1,9 @@
+{
+    "name": "RoadRage.Editor",
+    "rootNamespace": "RoadRage.EditorTools",
+    "references": [
+        "RoadRage", "Unity.Netcode.Runtime", "Unity.Netcode.Editor", "Unity.Cinemachine", "Unity.Splines", "Unity.Mathematics", "Unity.InputSystem",
+        "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": ["Editor"]
+}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0194642507b2d004396baed9eb206cb2, type: 3}
+  m_Name: Weapon_Shotgun
+  m_EditorClassIdentifier: RoadRage::RoadRage.WeaponSpec
+  Id: 3
+  DisplayName: Shotgun
+  Seat: 2
+  Damage: 8
+  VehicleMultiplier: 0.55
+  CrewMultiplier: 1
+  FireInterval: 0.8
+  Spread: 4.2
+  Range: 55
+  ReloadTime: 2.6
+  Pellets: 9
+  Magazine: 6
+  Reserve: 42
+  HeatPerShot: 0
+  CoolPerSecond: 28
+  ProjectileSpeed: 0
+  SplashRadius: 0
+  Sound: {fileID: 8300000, guid: 7656d63a32ae83a46bb0282c0c51cbeb, type: 3}
+  Kick: 1.5

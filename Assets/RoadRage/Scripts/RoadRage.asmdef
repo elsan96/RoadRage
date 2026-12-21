@@ -1,0 +1,10 @@
+{
+    "name": "RoadRage",
+    "rootNamespace": "RoadRage",
+    "references": [
+        "Unity.Netcode.Runtime", "Unity.Networking.Transport", "Unity.Collections", "Unity.InputSystem",
+        "Unity.Cinemachine", "Unity.Splines", "Unity.Mathematics",
+        "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "autoReferenced": true
+}

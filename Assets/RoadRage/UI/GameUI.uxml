@@ -1,0 +1,85 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:rr="RoadRage.UI">
+  <ui:Style src="GameUI.uss" />
+  <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+    <ui:VisualElement name="hud" class="screen hidden" picking-mode="Ignore">
+      <ui:VisualElement name="markers" class="screen" picking-mode="Ignore" />
+      <ui:VisualElement name="downed" class="downed hidden" picking-mode="Ignore"><ui:Label name="downedText" class="downed-text" /></ui:VisualElement>
+      <ui:VisualElement class="top-left" picking-mode="Ignore">
+        <ui:VisualElement class="row place-row"><ui:Label name="place" class="place" /><ui:Label name="placeOf" class="place-of" /></ui:VisualElement>
+        <ui:Label name="raceTime" class="race-time" /><ui:Label name="raceInfo" class="race-info" /><ui:Label name="standings" class="standings" enable-rich-text="true" />
+      </ui:VisualElement>
+      <ui:VisualElement class="top-right" picking-mode="Ignore"><rr:MiniMap name="miniMap" class="mini-map" /><ui:VisualElement name="feed" class="feed" picking-mode="Ignore" /></ui:VisualElement>
+      <ui:VisualElement class="center" picking-mode="Ignore">
+        <ui:VisualElement name="crosshair" class="crosshair hidden" picking-mode="Ignore"><ui:VisualElement class="ch ch-l" /><ui:VisualElement class="ch ch-r" /><ui:VisualElement class="ch ch-t" /><ui:VisualElement class="ch ch-b" /><ui:VisualElement class="ch-dot" /></ui:VisualElement>
+        <ui:VisualElement name="hitMarker" class="hit-marker hidden" picking-mode="Ignore"><ui:VisualElement class="hm hm-a" /><ui:VisualElement class="hm hm-b" /></ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="announce-box" picking-mode="Ignore"><ui:Label name="announce" class="announce hidden" /><ui:Label name="announceSub" class="announce-sub hidden" /></ui:VisualElement>
+      <ui:VisualElement class="prompt-box" picking-mode="Ignore"><ui:Label name="prompt" class="prompt hidden" /></ui:VisualElement>
+      <ui:VisualElement class="bottom-left panel" picking-mode="Ignore">
+        <ui:VisualElement class="crew-row"><ui:Label name="crewName0" class="crew-name" /><ui:VisualElement class="bar crew-bar"><ui:VisualElement name="crewFill0" class="fill crew-fill" /></ui:VisualElement><ui:Label name="crewState0" class="crew-state" /></ui:VisualElement>
+        <ui:VisualElement class="crew-row"><ui:Label name="crewName1" class="crew-name" /><ui:VisualElement class="bar crew-bar"><ui:VisualElement name="crewFill1" class="fill crew-fill" /></ui:VisualElement><ui:Label name="crewState1" class="crew-state" /></ui:VisualElement>
+        <ui:VisualElement class="crew-row"><ui:Label name="crewName2" class="crew-name" /><ui:VisualElement class="bar crew-bar"><ui:VisualElement name="crewFill2" class="fill crew-fill" /></ui:VisualElement><ui:Label name="crewState2" class="crew-state" /></ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="bottom-center" picking-mode="Ignore">
+        <ui:VisualElement class="row speed-row"><ui:Label name="speed" text="0" class="speed" /><ui:Label text="KM/H" class="unit" /></ui:VisualElement>
+        <ui:VisualElement class="panel hull-panel">
+          <ui:Label name="hullText" text="HULL" class="bar-label" /><ui:VisualElement class="bar hull-bar"><ui:VisualElement name="hullFill" class="fill hull-fill" /></ui:VisualElement>
+          <ui:VisualElement class="bar nitro-bar"><ui:VisualElement name="nitroFill" class="fill nitro-fill" /></ui:VisualElement>
+          <ui:VisualElement class="row parts">
+          <ui:Label name="part0" text="ENG" class="part" />
+          <ui:Label name="part1" text="F.TIRE" class="part" />
+          <ui:Label name="part2" text="R.TIRE" class="part" />
+          <ui:Label name="part3" text="GUN" class="part" />
+          <ui:Label name="part4" text="ARMOR" class="part" />
+          <ui:Label name="part5" text="FUEL" class="part" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="hint" class="hint" />
+      </ui:VisualElement>
+      <ui:VisualElement class="bottom-right" picking-mode="Ignore">
+        <ui:VisualElement name="itemRow" class="panel item-row hidden"><ui:Label name="items" class="items" /></ui:VisualElement>
+        <ui:VisualElement name="weaponPanel" class="panel weapon-panel hidden"><ui:Label name="weaponName" class="weapon-name" /><ui:VisualElement class="row ammo-row"><ui:Label name="ammo" class="ammo" /><ui:Label name="reserve" class="reserve" /></ui:VisualElement><ui:VisualElement name="heatBar" class="bar heat-bar"><ui:VisualElement name="heatFill" class="fill heat-fill" /></ui:VisualElement></ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="menu" class="screen menu" picking-mode="Ignore">
+      <ui:VisualElement class="side">
+        <ui:VisualElement class="row"><ui:Label text="ROAD" class="logo logo-a" /><ui:Label text="RAGE" class="logo logo-b" /></ui:VisualElement>
+        <ui:Label text="Three players. One machine. No mercy." class="tagline" />
+        <ui:Label text="SEAT" class="heading" /><ui:VisualElement name="soloSeat" class="options" />
+        <ui:Label text="MACHINE" class="heading" /><ui:VisualElement name="menuVehicle" class="options" />
+        <ui:Label text="SHOOTER WEAPON" class="heading" /><ui:VisualElement name="menuWeapon" class="options" />
+        <ui:Button name="soloButton" text="RACE WITH BOTS" class="big" />
+        <ui:Label text="ONLINE" class="heading" />
+        <ui:VisualElement class="row fields"><ui:TextField name="nameField" label="Name" max-length="14" class="field" /><ui:TextField name="ipField" label="Host IP" class="field" /></ui:VisualElement>
+        <ui:VisualElement class="row"><ui:Button name="hostButton" text="HOST MATCH" class="mid" /><ui:Button name="joinButton" text="JOIN MATCH" class="mid" /></ui:VisualElement>
+        <ui:Label name="menuError" class="error" />
+        <ui:Button name="quitButton" text="Quit" class="small" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="lobby" class="screen lobby hidden">
+      <ui:Label text="MATCH LOBBY" class="title" /><ui:Label name="lobbyInfo" class="subtitle" />
+      <ui:VisualElement name="teams" class="teams" />
+      <ui:VisualElement class="row lobby-loadout">
+        <ui:VisualElement class="loadout-col"><ui:Label text="MACHINE (the driver's choice counts)" class="heading" /><ui:VisualElement name="lobbyVehicle" class="options" /></ui:VisualElement>
+        <ui:VisualElement class="loadout-col"><ui:Label text="SHOOTER WEAPON" class="heading" /><ui:VisualElement name="lobbyWeapon" class="options" /></ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="row"><ui:Button name="startButton" text="START RACE" class="big lobby-start" /><ui:Button name="leaveButton" text="Leave" class="small" /></ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="results" class="screen lobby hidden">
+      <ui:Label name="resultsTitle" class="title" /><ui:Label name="resultsTimer" class="subtitle" />
+      <ui:VisualElement name="resultsRows" class="results-rows" />
+      <ui:VisualElement class="row"><ui:Button name="resultsAgain" text="RACE AGAIN" class="big lobby-start" /><ui:Button name="resultsLeave" text="Leave" class="small" /></ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="pause" class="screen pause hidden">
+      <ui:VisualElement class="pause-box">
+        <ui:Label text="PAUSED" class="title" /><ui:Label text="The race keeps running" class="subtitle" />
+        <ui:Slider name="volumeSlider" label="Volume" low-value="0" high-value="1" class="slider" /><ui:Slider name="musicSlider" label="Music" low-value="0" high-value="1" class="slider" /><ui:Slider name="sensSlider" label="Mouse" low-value="0.2" high-value="3" class="slider" />
+        <ui:Button name="resumeButton" text="RESUME" class="big" /><ui:Button name="pauseLeave" text="Leave match" class="small" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d3022b78ad8f1148a5151212e91d4fe, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: RoadRage::RoadRage.GameConfig
+  Teams: 8
+  PreparationTime: 12
+  CountdownTime: 5
+  FinishedTime: 6
+  ResultsTime: 25
+  ReconnectWindow: 120
+  CrewHealth: 100
+  DownedDuration: 25
+  ReviveDuration: 5
+  ReviveRange: 2.5
+  ReviveHealth: 0.3
+  RevivesPerPlayer: 1
+  DownedHealth: 45
+  DeadDriverThrottle: 0.55
+  NitroCapacity: 100
+  NitroPerSecond: 25
+  NitroCooldown: 3
+  NitroDriftGain: 16
+  NitroPickup: 60
+  NitroAcceleration: 9
+  CriticalDuration: 3.5
+  BrokenEngineSpeed: 0.6
+  BrokenFrontTires: 0.5
+  BrokenRearTires: 0.55
+  BrokenTurret: 0.4
+  ArmorBoostResistance: 0.35
+  FuelFirePerSecond: 11
+  ExplosionRadius: 11
+  ExplosionDamage: 190
+  RamMinSpeed: 7
+  RamDamagePerSpeed: 9
+  PickupRespawn: 16
+  RepairAmount: 0.35
+  ArmorBoostTime: 12
+  MaxEmp: 2
+  MaxMines: 3
+  EmpRadius: 38
+  EmpTime: 4.5
+  MineDamage: 210
+  MineRadius: 6
+  BotSkill: 0.6
+  BotAimError: 3.7
+  BotRange: 105
+  Vehicles:
+  - {fileID: 11400000, guid: 13e07ca0cd9a7d044955e72f423b7d7f, type: 2}
+  - {fileID: 11400000, guid: 926f306bc09f5ec48a001d6f1af03f5c, type: 2}
+  - {fileID: 11400000, guid: 4dea1f898b5e213498a03f401e147abb, type: 2}
+  Weapons:
+  - {fileID: 11400000, guid: 55bddb66349ac5b419901741c54c3bc9, type: 2}
+  - {fileID: 11400000, guid: c732c9f00dfcfb946a67eee6f73b9516, type: 2}
+  - {fileID: 11400000, guid: d7183fa365a059344b7085674e126fc3, type: 2}
+  - {fileID: 11400000, guid: ea3ac182fe0744a4d806fa2a6bc4be62, type: 2}
+  - {fileID: 11400000, guid: 358f841e1fca0484c9bcbc0a041fd136, type: 2}

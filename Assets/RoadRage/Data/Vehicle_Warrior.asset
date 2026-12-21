@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4ad09fd5262c144f9db6aa2d2ffe98b, type: 3}
+  m_Name: Vehicle_Warrior
+  m_EditorClassIdentifier: RoadRage::RoadRage.VehicleSpec
+  Class: 1
+  Description: Balanced
+  Prefab: {fileID: 7715193523410988419, guid: dfaf1cc7ce410d0498a7cb3722c489f7, type: 3}
+  ShowcasePrefab: {fileID: 5257305719556716795, guid: 9277f38a3f45c914f848f63eb7a1fac1, type: 3}
+  Mass: 1550
+  EngineTorque: 6200
+  TopSpeed: 46
+  BrakeForce: 5400
+  SteerAngle: 32
+  SteerAngleAtSpeed: 9
+  Grip: 2.1
+  DriftGrip: 0.75
+  Downforce: 28
+  AirControl: 2.2
+  Health: 1000
+  ArmorResistance: 0.28
+  PartHealth:
+  - 330
+  - 210
+  - 210
+  - 270
+  - 450
+  - 250
+  TurretYawLimit: 125
+  TurretSpeed: 170
+  EngineLoop: {fileID: 8300000, guid: bf93c89998ef1af48bde9bb3d407f323, type: 3}

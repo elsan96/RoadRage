@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0194642507b2d004396baed9eb206cb2, type: 3}
+  m_Name: Weapon_RocketLauncher
+  m_EditorClassIdentifier: RoadRage::RoadRage.WeaponSpec
+  Id: 1
+  DisplayName: Rockets
+  Seat: 1
+  Damage: 150
+  VehicleMultiplier: 1
+  CrewMultiplier: 0.4
+  FireInterval: 0.8
+  Spread: 0
+  Range: 300
+  ReloadTime: 3.6
+  Pellets: 1
+  Magazine: 1
+  Reserve: 8
+  HeatPerShot: 0
+  CoolPerSecond: 28
+  ProjectileSpeed: 75
+  SplashRadius: 5
+  Sound: {fileID: 8300000, guid: 133ea8f324e1ff343a856dca275613fb, type: 3}
+  Kick: 1.6

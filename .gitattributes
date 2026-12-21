@@ -1,0 +1,7 @@
+*.unity -text
+*.prefab -text
+*.asset -text
+*.png binary
+*.wav binary
+*.fbx binary
+*.blend binary

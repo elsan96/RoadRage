@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4ad09fd5262c144f9db6aa2d2ffe98b, type: 3}
+  m_Name: Vehicle_Juggernaut
+  m_EditorClassIdentifier: RoadRage::RoadRage.VehicleSpec
+  Class: 2
+  Description: Slow, armored
+  Prefab: {fileID: 7072775073178817797, guid: 46a2df90ab9900c4bad8fe14ede45051, type: 3}
+  ShowcasePrefab: {fileID: 8243179686432117223, guid: 68163e76f064b40498c89bc9fd8468bb, type: 3}
+  Mass: 2600
+  EngineTorque: 12000
+  TopSpeed: 42.5
+  BrakeForce: 10500
+  SteerAngle: 30
+  SteerAngleAtSpeed: 8
+  Grip: 2.3
+  DriftGrip: 0.75
+  Downforce: 40
+  AirControl: 2.2
+  Health: 1450
+  ArmorResistance: 0.42
+  PartHealth:
+  - 480
+  - 320
+  - 320
+  - 380
+  - 800
+  - 340
+  TurretYawLimit: 115
+  TurretSpeed: 130
+  EngineLoop: {fileID: 8300000, guid: f1a33b6141fb0c443b9cf40056dbc723, type: 3}

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4ad09fd5262c144f9db6aa2d2ffe98b, type: 3}
+  m_Name: Vehicle_Scout
+  m_EditorClassIdentifier: RoadRage::RoadRage.VehicleSpec
+  Class: 0
+  Description: Fast, fragile
+  Prefab: {fileID: 838753244072020683, guid: cbc72360773f1cc419135a65e94f516a, type: 3}
+  ShowcasePrefab: {fileID: 4368846927671049843, guid: 711fcd757ab0ec141be1bf5d4ba0bf1d, type: 3}
+  Mass: 1150
+  EngineTorque: 4700
+  TopSpeed: 49
+  BrakeForce: 4200
+  SteerAngle: 34
+  SteerAngleAtSpeed: 9
+  Grip: 2.2
+  DriftGrip: 0.75
+  Downforce: 28
+  AirControl: 2.2
+  Health: 760
+  ArmorResistance: 0.15
+  PartHealth:
+  - 250
+  - 170
+  - 170
+  - 200
+  - 260
+  - 190
+  TurretYawLimit: 135
+  TurretSpeed: 210
+  EngineLoop: {fileID: 8300000, guid: 70df2ed88794ee74798e94e0a6ab4e28, type: 3}

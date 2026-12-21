@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0194642507b2d004396baed9eb206cb2, type: 3}
+  m_Name: Weapon_SniperRifle
+  m_EditorClassIdentifier: RoadRage::RoadRage.WeaponSpec
+  Id: 4
+  DisplayName: Sniper Rifle
+  Seat: 2
+  Damage: 60
+  VehicleMultiplier: 0.45
+  CrewMultiplier: 1
+  FireInterval: 1.25
+  Spread: 0.08
+  Range: 400
+  ReloadTime: 2.9
+  Pellets: 1
+  Magazine: 5
+  Reserve: 30
+  HeatPerShot: 0
+  CoolPerSecond: 28
+  ProjectileSpeed: 0
+  SplashRadius: 0
+  Sound: {fileID: 8300000, guid: 234f1012f8efab9489962ce6ff6430d6, type: 3}
+  Kick: 1.9
