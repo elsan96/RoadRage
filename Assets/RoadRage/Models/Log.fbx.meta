@@ -1,0 +1,464 @@
+fileFormatVersion: 2
+guid: fbc4db044cddd9e43abc5c9772dc9673
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Asphalt
+    second: {fileID: 2100000, guid: e890798abab235643b7c1ce3d72c6157, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Banner
+    second: {fileID: 2100000, guid: 97acb123b3f176a438b812a63cc37121, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Black
+    second: {fileID: 2100000, guid: ec297f9eabbfae0498362ee7cbb8020c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Bone
+    second: {fileID: 2100000, guid: 2374af42d3f5f2247a7b59f64d2293c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Burnt
+    second: {fileID: 2100000, guid: b93b8bc3a9a312141926dc050f7c27eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Cloth
+    second: {fileID: 2100000, guid: cd38f7df89c1abb48a4a16bae89b3b64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Concrete
+    second: {fileID: 2100000, guid: afee03e8b322aae4498ae3c673e9a761, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Corrugated
+    second: {fileID: 2100000, guid: cbf9312d55cb84b4c8a7dc9623c0a422, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Crew
+    second: {fileID: 2100000, guid: c49b83d1d059e9645a83807dd877fe09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_DarkMetal
+    second: {fileID: 2100000, guid: 5b84953fce29b7644bfdfdbd5d287db6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_FxFire
+    second: {fileID: 2100000, guid: 134ac90d755b0194f8e878f381b7e2f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_FxFlash
+    second: {fileID: 2100000, guid: 4b91d4d42b5cd8f4188fe155485e7b70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_FxGlow
+    second: {fileID: 2100000, guid: 8b002dc0b4abf6d4a972cc8efc1a7204, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_FxSmoke
+    second: {fileID: 2100000, guid: 4ce3a50eb4559554c9f25bc6747d4ed4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_GlowAmmo
+    second: {fileID: 2100000, guid: 8d66e19dbdc90a949a3d430476ef0b17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_GlowArmor
+    second: {fileID: 2100000, guid: d3355d0a4787daa4b9c343b67a76162c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_GlowEMP
+    second: {fileID: 2100000, guid: c87204c00413c8948ac6f5e9720200bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_GlowMedkit
+    second: {fileID: 2100000, guid: bffe6dec55a278b49a54c6d9fe0e2db2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_GlowMine
+    second: {fileID: 2100000, guid: 6c3682dbbb71679418b7989dfa28c2b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_GlowNitro
+    second: {fileID: 2100000, guid: 3202b74eb7bfca14f959ed2272f0d101, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_GlowRepair
+    second: {fileID: 2100000, guid: 0c9a51b1c90e74d499f8f7b8dc5a6222, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Goggles
+    second: {fileID: 2100000, guid: fe9b6a0673e283642bf4b47474535d0c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Hazard
+    second: {fileID: 2100000, guid: aa867530431bb144dbb5c4a48645fc64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Ice
+    second: {fileID: 2100000, guid: c388abc18e711ed459d2ed792e95d994, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Lamp
+    second: {fileID: 2100000, guid: 626c6717a0e9abb49a038a05ba156f44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Leaf
+    second: {fileID: 2100000, guid: 8c7011bf785353a46be62745eb2d00ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Leather
+    second: {fileID: 2100000, guid: d1c54f20f1776fe429e9ef433d3396ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Light
+    second: {fileID: 2100000, guid: 7ba4e2e136c17774e95f93fecdd7653e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_LightPool
+    second: {fileID: 2100000, guid: 1bd061d602079494588aa849728e925f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_LinePaint
+    second: {fileID: 2100000, guid: a3dc51fc04394ee46ad7ee1a001c4b55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Metal
+    second: {fileID: 2100000, guid: 6094aa2ea1e934243ad95d4bdb44b9c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Bark
+    second: {fileID: 2100000, guid: 752799478a00a1347bb36102601786c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Barrel
+    second: {fileID: 2100000, guid: c7a58f141eb68734cbb9de451e9e3635, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Barrier
+    second: {fileID: 2100000, guid: c02c991cfda4f844cbfcb474420e2fa4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Boulder1
+    second: {fileID: 2100000, guid: 5eb0981ea69a86641a25ea7c527d2821, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Boulder2
+    second: {fileID: 2100000, guid: 2a79cbfae2f627f408a6714bd5d038b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Boulder3
+    second: {fileID: 2100000, guid: 972ec3b1df8b03840a92bf1b10493ca9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Boulder6
+    second: {fileID: 2100000, guid: 23b09c9b391c3c24590214b54c2230c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_BroadTreeFar
+    second: {fileID: 2100000, guid: cfec98c054b350b458cc246b3377fb62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Bush
+    second: {fileID: 2100000, guid: 2af6925f371d84741acb0743caa87817, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_DryBushFar
+    second: {fileID: 2100000, guid: 7b37553ab776d214a802cd5ceb626063, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_FernFar
+    second: {fileID: 2100000, guid: 410514eab27958c4c8a002c43592edbc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_FernLeaf
+    second: {fileID: 2100000, guid: cd2b359fb98ff2740a8397ab78849864, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Fir
+    second: {fileID: 2100000, guid: 751534258d79a7c4fb7f93653a4f9b43, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Grass
+    second: {fileID: 2100000, guid: fd8f5bfe0268f1e4bb468aaeef041537, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_GrassTuftFar
+    second: {fileID: 2100000, guid: 7cc74bd46f8296040bc0fcdca1af703c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Leaves
+    second: {fileID: 2100000, guid: 6ebff5922f2a15146a4e4bc5c8e51397, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Log
+    second: {fileID: 2100000, guid: a108d5e1a73d242478076f69ae6f94a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Moss
+    second: {fileID: 2100000, guid: 482f4dec7e9654948bec3cd8874b8af6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Pine
+    second: {fileID: 2100000, guid: 39872cf5693def34689a89f942cf304b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_PineBark
+    second: {fileID: 2100000, guid: 1335a8b1de4b2be4ab2879501fb970fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Pine_AFar
+    second: {fileID: 2100000, guid: 49ef35fc3c6bf5141a6b856bbf2ae26d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Pine_BFar
+    second: {fileID: 2100000, guid: 8cbfbbe7a843c964e95d869946c72e51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Shrub
+    second: {fileID: 2100000, guid: 7946243929ba4024aa37ae6bcd0cec65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_ShrubFar
+    second: {fileID: 2100000, guid: cfd1019c8907a054389764ec96c0e027, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Stump
+    second: {fileID: 2100000, guid: 15f55ad7add49bc488b7477f836521d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_N_Tyre
+    second: {fileID: 2100000, guid: 63262efe25af46a429422edf89a4d23b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Neon
+    second: {fileID: 2100000, guid: 680fad6e9116bf64c894461af853ee8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Paint
+    second: {fileID: 2100000, guid: d5c50d97e56816740ae60989ef6d0aab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Rock
+    second: {fileID: 2100000, guid: aa1f0900c1a179348ad1826de23e2e16, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Rubber
+    second: {fileID: 2100000, guid: 37f8c32f51f3acb49b15c95a7698706f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Rust
+    second: {fileID: 2100000, guid: abf9ae8a10d904b48abd5f3fc0b38067, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Skin
+    second: {fileID: 2100000, guid: 63dc44de737116449b9896e80ca5e61d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_TailLight
+    second: {fileID: 2100000, guid: 3dce7d5aa715cdc47a3676b0f4c725aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Vehicle_Juggernaut
+    second: {fileID: 2100000, guid: de853c7f456ee5842803ec29cf5fb865, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Vehicle_Scout
+    second: {fileID: 2100000, guid: 44c7e3a5f5cbe6041bd343c11fb5393c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Vehicle_Warrior
+    second: {fileID: 2100000, guid: 76884492d132c8343b5c28e75095d802, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_White
+    second: {fileID: 2100000, guid: c24c4373bc25837499db6d7df692a684, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RR_Wood
+    second: {fileID: 2100000, guid: 4a992895063a746438ca7a6580e5e786, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages:
+    - 0.25
+    - 0.125
+    - 0.01
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

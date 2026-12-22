@@ -44,7 +44,7 @@ namespace RoadRage.EditorTools
         {
             foreach (var d in new[] { Mat, Pre, Res, Dat }) Directory.CreateDirectory(d);
             SetupLayers();
-            ImportTextures();
+            ImportTextures(); ImportSkies();
             BuildMaterials();
             ImportModels();
             ImportAudio();
@@ -80,7 +80,21 @@ namespace RoadRage.EditorTools
                 imp.alphaIsTransparency = particle;
                 imp.wrapMode = particle ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
                 imp.anisoLevel = 8;
+                // leaves keep their fullness in the distance
+                bool cut = n.StartsWith("N_") && p.EndsWith(".png") && !n.EndsWith("_M"); imp.mipMapsPreserveCoverage = cut; imp.alphaTestReferenceValue = .4f; if (cut) imp.wrapMode = TextureWrapMode.Clamp;
                 imp.maxTextureSize = 2048;
+                if (n.EndsWith("_A") || n.StartsWith("P_") || n.StartsWith("Vehicle_") || n.StartsWith("Crew_")) imp.textureCompression = TextureImporterCompression.CompressedHQ;
+                if (AssetDatabase.WriteImportSettingsIfDirty(p)) AssetDatabase.ImportAsset(p);
+            }
+        }
+
+        static void ImportSkies()
+        {
+            foreach (var p in Directory.GetFiles(Tex + "Skies", "*.hdr").Select(f => f.Replace('\\', '/')))
+            {
+                var imp = (TextureImporter)AssetImporter.GetAtPath(p);
+                imp.textureShape = TextureImporterShape.TextureCube; imp.generateCubemap = TextureImporterGenerateCubemap.Cylindrical;
+                imp.sRGBTexture = false; imp.mipmapEnabled = true; imp.maxTextureSize = 1024; imp.textureCompression = TextureImporterCompression.CompressedHQ; imp.wrapMode = TextureWrapMode.Clamp;
                 if (AssetDatabase.WriteImportSettingsIfDirty(p)) AssetDatabase.ImportAsset(p);
             }
         }
@@ -119,15 +133,41 @@ namespace RoadRage.EditorTools
             return m;
         }
 
+        /// Material for a model with its own baked texture set: <name>_A, _M and _N.
+        static void Baked(string name, Color team)
+        {
+            string path = Mat + "RR_" + name + ".mat"; var shader = Load<Shader>(Root + "Shaders/Vehicle.shader");
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!m) AssetDatabase.CreateAsset(m = new Material(shader), path);
+            m.shader = shader; m.SetColor("_BaseColor", team);
+            m.SetTexture("_BaseMap", Tex2D(name + "_A")); m.SetTexture("_MaskMap", Tex2D(name + "_M")); m.SetTexture("_BumpMap", Tex2D(name + "_N"));
+            EditorUtility.SetDirty(m);
+            Materials[name] = m;
+        }
+
+        /// Materials for the scanned scenery: every N_<name> picture becomes RR_N_<name>, see-through where it is a png.
+        static void NatureMaterials()
+        {
+            foreach (var f in Directory.GetFiles(Tex, "N_*").Where(f => !f.EndsWith(".meta")))
+            {
+                string n = Path.GetFileNameWithoutExtension(f); if (n.EndsWith("_N") || n.EndsWith("_M") || n.EndsWith("_Snow")) continue;
+                bool set = File.Exists(Tex + n + "_N.jpg"), cut = f.EndsWith(".png");
+                var m = Lit(n, set ? n : null, 1, Color.white, 0, set ? 1 : .12f, 1);
+                m.SetTexture("_BaseMap", Tex2D(n)); m.SetFloat("_AlphaClip", cut ? 1 : 0); m.SetFloat("_Cutoff", .4f); m.SetFloat("_Cull", cut ? 0 : 2);
+                if (cut) { m.EnableKeyword("_ALPHATEST_ON"); m.SetOverrideTag("RenderType", "TransparentCutout"); m.renderQueue = 2450; }
+                m.enableInstancing = true; EditorUtility.SetDirty(m);
+            }
+        }
+
         static Color C(float r, float g, float b) => new(r, g, b);
 
         static void BuildMaterials()
         {
             Materials.Clear();
             Lit("Paint", "Paint", .45f, C(.75f, .6f, .45f), .25f);
-            Lit("Rust", "Rust", .8f, C(.78f, .74f, .70f), .3f);
-            Lit("Metal", "Metal", .9f, C(.86f, .82f, .78f), .8f);
-            Lit("DarkMetal", "Metal", 1.1f, C(.30f, .28f, .27f), .65f);
+            Lit("Rust", "Rust", .55f, C(1, .92f, .86f), .3f);
+            Lit("Metal", "Metal", .6f, C(1.5f, 1.5f, 1.5f), .8f);
+            Lit("DarkMetal", "Metal", .7f, C(.62f, .60f, .60f), .65f);
             Lit("Rubber", "Cloth", 1.4f, C(.085f, .078f, .072f), 0, .6f, .5f);
             Lit("Cloth", "Cloth", 1.3f, C(.62f, .50f, .36f), 0);
             Lit("Leather", "Cloth", .9f, C(.27f, .17f, .11f), 0, 1, .7f);
@@ -138,8 +178,8 @@ namespace RoadRage.EditorTools
             Lit("Bone", "Concrete", .8f, C(1.25f, 1.16f, .98f), 0);
             Lit("Rock", "Rock", .11f, C(1.05f, .95f, .88f), 0, 1, 1.3f);
             Lit("Concrete", "Concrete", .28f, C(1, .95f, .88f), 0);
-            Lit("Wood", "Wood", .7f, C(1.05f, .95f, .85f), 0);
-            Lit("Corrugated", "Corrugated", .38f, C(1, .94f, .86f), .3f);
+            Lit("Wood", "Wood", .45f, C(1.35f, 1.2f, 1.05f), 0);
+            Lit("Corrugated", "Corrugated", .42f, C(1.15f, .92f, .78f), .3f);
             Lit("Asphalt", "Asphalt", .11f, C(1.15f, 1.08f, 1f), 0);
             Lit("LinePaint", "Paint", .3f, C(.80f, .66f, .36f), 0);
             Lit("Burnt", "Rust", .8f, C(.13f, .11f, .10f), .2f, .4f);
@@ -158,7 +198,9 @@ namespace RoadRage.EditorTools
             Lit("Ice", null, 1, C(.62f, .82f, .95f), 0, .85f, 1, C(.04f, .09f, .13f));
             Lit("Lamp", null, 1, C(1, .8f, .5f), 0, .5f, 1, C(1f, .66f, .32f) * 3);
             Lit("Neon", null, 1, C(.1f, .9f, .8f), 0, .5f, 1, C(.03f, .85f, .70f) * 1.7f);
-            Particle("FxSmoke", "P_Smoke", false); Particle("FxGlow", "P_Glow", true); Particle("FxFlash", "P_Flash", true); Particle("LightPool", "P_Glow", true).SetColor("_BaseColor", C(.50f, .31f, .13f));
+            NatureMaterials();
+            Baked("Vehicle_Scout", C(.88f, .56f, .10f)); Baked("Vehicle_Warrior", C(.62f, .09f, .05f)); Baked("Vehicle_Juggernaut", C(.16f, .28f, .36f)); Baked("Crew", Color.white);
+            Particle("FxSmoke", "P_Smoke", false); Particle("FxFire", "P_Fireball", false).SetColor("_BaseColor", new Color(1.9f, 1.45f, 1.2f, 1)); Particle("FxGlow", "P_Glow", true); Particle("FxFlash", "P_Flash", true); Particle("LightPool", "P_Glow", true).SetColor("_BaseColor", C(.50f, .31f, .13f));
         }
 
         static Material Particle(string name, string tex, bool additive)
@@ -177,6 +219,9 @@ namespace RoadRage.EditorTools
             m.SetOverrideTag("RenderType", "Transparent");
             m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
             m.renderQueue = 3000;
+            // fade where smoke meets the ground instead of cutting a hard line
+            m.SetFloat("_SoftParticlesEnabled", 1); m.SetFloat("_SoftParticlesNearFadeDistance", 0); m.SetFloat("_SoftParticlesFarFadeDistance", additive ? .5f : 1.4f);
+            m.SetVector("_SoftParticleFadeParams", new Vector4(0, 1 / (additive ? .5f : 1.4f), 0, 0)); m.EnableKeyword("_SOFTPARTICLES_ON");
             EditorUtility.SetDirty(m);
             Materials[name] = m;
             return m;
@@ -248,6 +293,15 @@ namespace RoadRage.EditorTools
             if (d.Drag > 0) { var l = ps.limitVelocityOverLifetime; l.enabled = true; l.dampen = d.Drag; l.limit = .4f; }
             var r = go.GetComponent<ParticleSystemRenderer>();
             r.sharedMaterial = Material(d.Mat); r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (d.Mat is "FxSmoke" or "FxFire")
+            {
+                // rendered 8x8 sheets: the puff rolls and breaks up over its life
+                var t = ps.textureSheetAnimation; t.enabled = true; t.numTilesX = t.numTilesY = 8;
+                t.frameOverTime = new ParticleSystem.MinMaxCurve(1, AnimationCurve.Linear(0, d.Mat == "FxFire" ? .20f : .16f, 1, d.Mat == "FxFire" ? .74f : .97f));
+                m.startRotation = new ParticleSystem.MinMaxCurve(0, Mathf.PI * 2); m.startSizeMultiplier *= 1.25f;
+                var o = ps.rotationOverLifetime; o.enabled = true; o.z = new ParticleSystem.MinMaxCurve(-.35f, .35f);
+                r.sortMode = ParticleSystemSortMode.Distance; r.maxParticleSize = 2;
+            }
             if (d.Stretch > 0) { r.renderMode = ParticleSystemRenderMode.Stretch; r.lengthScale = d.Stretch; r.velocityScale = .04f; }
             return ps;
         }
@@ -266,7 +320,7 @@ namespace RoadRage.EditorTools
             return saved.GetComponent<ParticleSystem>();
         }
 
-        static readonly Color Fire = new(1, .62f, .22f, 1), Ember = new(.9f, .16f, .03f, 0), Dust = new(.74f, .55f, .38f, .5f), DustOut = new(.72f, .54f, .38f, 0), Soot = new(.10f, .085f, .075f, .75f), SootOut = new(.22f, .19f, .17f, 0);
+        static readonly Color Flame = new(1, 1, 1, .95f), FlameOut = new(.55f, .5f, .48f, 0), Fire = new(1, .62f, .22f, 1), Ember = new(.9f, .16f, .03f, 0), Dust = new(.74f, .55f, .38f, .5f), DustOut = new(.72f, .54f, .38f, 0), Soot = new(.10f, .085f, .075f, .75f), SootOut = new(.22f, .19f, .17f, 0);
 
         static void BuildEffects()
         {
@@ -288,7 +342,7 @@ namespace RoadRage.EditorTools
             fx[(int)FxId.ImpactMetal] = SaveFx("ImpactMetal", g);
 
             g = new GameObject("Explosion");
-            Emit(g, new P { Mat = "FxGlow", Life = .55f, Size = 3.2f, Grow = 2.2f, Speed = 9, Burst = 22, A = Fire, B = Ember, Shape = ParticleSystemShapeType.Hemisphere, Radius = .8f, Drag = .1f });
+            Emit(g, new P { Mat = "FxFire", Life = 1.15f, Size = 3.4f, Grow = 2.4f, Speed = 9, Burst = 16, A = Flame, B = FlameOut, Shape = ParticleSystemShapeType.Hemisphere, Radius = .8f, Drag = .1f });
             Child(g, "Flash", new P { Mat = "FxFlash", Life = .12f, Size = 13, Speed = 0, Burst = 2, A = new Color(1, .85f, .55f), B = Ember });
             Child(g, "Smoke", new P { Life = 3.6f, Size = 2.6f, Grow = 3, Speed = 7, Burst = 26, Gravity = -.06f, A = Soot, B = SootOut, Shape = ParticleSystemShapeType.Hemisphere, Radius = 1, Drag = .09f });
             Child(g, "Sparks", new P { Mat = "FxGlow", Life = 1.5f, Size = .17f, Speed = 26, Burst = 50, Gravity = 1.8f, A = Fire, B = Ember, Shape = ParticleSystemShapeType.Hemisphere, Radius = .5f, Stretch = 2 });
@@ -418,7 +472,6 @@ namespace RoadRage.EditorTools
             public Transform Model, Yaw, Gun, Legs, Upper, Driver, Gunner;
             public GameObject Armor;
             public Transform[] Wheels;
-            public Renderer[] Painted;
         }
 
         static void BuildVehicles(GameConfig cfg)
@@ -456,7 +509,7 @@ namespace RoadRage.EditorTools
             var car = Load<GameObject>(Mod + $"Vehicle_{cls}.fbx"); var crew = Load<GameObject>(Mod + "Crew.fbx");
             var m = new GameObject("Model").transform; m.SetParent(root, false);
             var v = new Visual { Model = m };
-            var body = Take(car, "Body", m);
+            Take(car, "Body", m);
             v.Armor = Take(car, "Armor", m).gameObject;
             v.Yaw = Take(car, "TurretYaw", m);
             v.Gun = Take(car, "TurretGun", m); v.Gun.SetParent(v.Yaw, true);
@@ -470,7 +523,6 @@ namespace RoadRage.EditorTools
             v.Gunner = Take(crew, "Gunner", v.Yaw, Vector3.zero);
             v.Legs = Take(crew, "ShooterLegs", m, bed);
             v.Upper = Take(crew, "ShooterUpper", m, bed + Vector3.up * .66f);
-            v.Painted = new[] { body.GetComponent<Renderer>(), v.Yaw.GetComponent<Renderer>() };
             return v;
         }
 
@@ -559,7 +611,7 @@ namespace RoadRage.EditorTools
             weapons.GunnerMuzzle = Anchor("Muzzle", v.Gun, new Vector3(0, 0, 1.36f)); weapons.ShooterMuzzle = Anchor("Muzzle", v.Upper, new Vector3(.09f, .52f, 1.03f));
 
             // visuals
-            vis.Wheels = v.Wheels; vis.Crew = new[] { v.Driver, v.Gunner, v.Upper }; vis.ShooterLegs = v.Legs.gameObject; vis.Armor = v.Armor; vis.Painted = v.Painted; vis.SuspensionTravel = travel;
+            vis.Wheels = v.Wheels; vis.Crew = new[] { v.Driver, v.Gunner, v.Upper }; vis.ShooterLegs = v.Legs.gameObject; vis.Armor = v.Armor; vis.SuspensionTravel = travel;
             ParticleSystem At(string n, Vector3 pos, Vector3 euler, P p) { var ps = Child(v.Model.gameObject, n, p); ps.transform.localPosition = pos; ps.transform.localRotation = Quaternion.Euler(euler); return ps; }
             for (int i = 0; i < 2; i++)
             {
@@ -567,7 +619,7 @@ namespace RoadRage.EditorTools
                 var m = vis.WheelDust[i].main; m.playOnAwake = true;
             }
             vis.Smoke = At("Smoke", new Vector3(0, d.Belt + .3f, (d.CabF + d.Zf) / 2), new Vector3(-90, 0, 0), new P { Life = 2.4f, Size = .7f, Grow = 3.4f, Speed = 2, Rate = 15, Max = 90, Loop = true, Gravity = -.08f, A = Soot, B = SootOut, Cone = 12, Radius = .3f });
-            vis.Fire = At("Fire", new Vector3(0, d.Belt + .1f, d.Zr + .2f), new Vector3(-90, 0, 0), new P { Mat = "FxGlow", Life = .6f, Size = 1.0f, Speed = 2.6f, Rate = 42, Loop = true, A = Fire, B = Ember, Cone = 14, Radius = .45f, Grow = .4f });
+            vis.Fire = At("Fire", new Vector3(0, d.Belt + .1f, d.Zr + .2f), new Vector3(-90, 0, 0), new P { Mat = "FxFire", Life = .95f, Size = 1.0f, Grow = 1.8f, Speed = 2.8f, Rate = 26, Loop = true, A = Flame, B = FlameOut, Cone = 13, Radius = .42f });
             vis.NitroFlames = new[] { -1, 1 }.Select(s => At("Nitro", new Vector3(s * d.W * .6f, d.Yb + .12f, d.Zr - .15f), new Vector3(0, 180, 0), new P { Mat = "FxGlow", Life = .16f, Size = .55f, Speed = 14, Rate = 110, Loop = true, World = false, A = new Color(.35f, .65f, 1), B = new Color(.1f, .25f, 1, 0), Cone = 5, Radius = .05f, Grow = .3f })).ToArray();
 
             spec.Prefab = Save(root, "Vehicle_" + spec.Class);

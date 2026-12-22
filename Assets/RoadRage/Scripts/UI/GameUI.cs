@@ -35,6 +35,7 @@ namespace RoadRage.UI
 
         class Marker { public VisualElement Root, Bar; public Label Name; }
         readonly Dictionary<TeamVehicle, Marker> _enemy = new();
+        readonly List<Vector2> _tags = new();
         VisualElement _goal; Label _goalText;
         readonly List<(Label label, float until)> _feed = new();
 
@@ -184,7 +185,7 @@ namespace RoadRage.UI
 
         void Loadout(VisualElement vehicles, VisualElement weapons)
         {
-            Options(vehicles, GameConfig.I.Vehicles.Select(v => $"{v.Class.ToString().ToUpper()}\n<size=12>{v.Description}</size>").ToArray(), () => (int)_vehicle, i => { _vehicle = (VehicleClass)i; SendLoadout(); });
+            Options(vehicles, GameConfig.I.Vehicles.Select(v => $"{v.Class.ToString().ToUpper()}\n<size=15>{v.Description}</size>").ToArray(), () => (int)_vehicle, i => { _vehicle = (VehicleClass)i; SendLoadout(); });
             Options(weapons, Personal.Select(w => GameConfig.I.Weapon(w).DisplayName.ToUpper()).ToArray(), () => System.Array.IndexOf(Personal, _weapon), i => { _weapon = Personal[i]; SendLoadout(); });
         }
 
@@ -337,7 +338,7 @@ namespace RoadRage.UI
                 {
                     int team = t; var seat = (SeatRole)s;
                     var who = PlayerSession.At(t, seat);
-                    var b = new Button { text = $"<size=11>{SeatNames[s]}</size>\n{(who ? who.PlayerName.Value.ToString() + (who.Ready.Value ? "  <color=#8FD36B>ready</color>" : "") : "<color=#8A8178>bot</color>")}" };
+                    var b = new Button { text = $"<size=15>{SeatNames[s]}</size>\n{(who ? who.PlayerName.Value.ToString() + (who.Ready.Value ? "  <color=#8FD36B>ready</color>" : "") : "<color=#8A8178>bot</color>")}" };
                     b.AddToClassList("seat");
                     if (who) b.AddToClassList("seat-taken");
                     if (who && who == me) b.AddToClassList("seat-mine");
@@ -441,7 +442,8 @@ namespace RoadRage.UI
         {
             var cam = Camera.main;
             if (!cam || _root.panel == null) return;
-            foreach (var v in TeamVehicle.All)
+            _tags.Clear();
+            foreach (var v in TeamVehicle.All.OrderBy(q => (q.transform.position - cam.transform.position).sqrMagnitude))
             {
                 if (!_enemy.TryGetValue(v, out var k))
                 {
@@ -451,9 +453,16 @@ namespace RoadRage.UI
                     k.Root.Add(k.Name); k.Root.Add(bg); _markers.Add(k.Root); _enemy[v] = k;
                 }
                 var p = v.transform.position + Vector3.up * 3.6f;
-                bool on = v != mine && !v.Health.IsDestroyed && Vector3.Distance(p, cam.transform.position) < 140 && Place(k.Root, p, cam, false);
+                Vector2 at = default;
+                bool on = v != mine && !v.Health.IsDestroyed && Vector3.Distance(p, cam.transform.position) < 140 && Place(k.Root, p, cam, false, out at);
                 Show(k.Root, on);
-                if (on) k.Bar.style.width = Length.Percent(v.Health.Hull.Value * 100);
+                if (!on) continue;
+                k.Bar.style.width = Length.Percent(v.Health.Hull.Value * 100);
+                // the nearest car keeps its spot, name tags behind it move up
+                for (int i = 0; i < _tags.Count; i++)
+                    if (Mathf.Abs(_tags[i].x - at.x) < 130 && Mathf.Abs(_tags[i].y - at.y) < 34) { at.y = _tags[i].y - 34; i = -1; }
+                _tags.Add(at); k.Root.style.translate = new Translate(at.x, at.y);
+                k.Root.style.opacity = Mathf.Lerp(1, .45f, Vector3.Distance(p, cam.transform.position) / 140);
             }
             if (row.NextCheckpoint > RaceTrack.I.FinishIndex) { Show(_goal, false); return; }
             var cp = RaceTrack.I.Checkpoints[row.NextCheckpoint].transform.position + Vector3.up * 11;
@@ -462,14 +471,18 @@ namespace RoadRage.UI
         }
 
         /// Moves an element over a world point; optionally clamps it to the screen edge.
-        bool Place(VisualElement e, Vector3 world, Camera cam, bool clamp)
+        bool Place(VisualElement e, Vector3 world, Camera cam, bool clamp) => Place(e, world, cam, clamp, out _);
+
+        bool Place(VisualElement e, Vector3 world, Camera cam, bool clamp, out Vector2 at)
         {
+            at = default;
             var s = cam.WorldToViewportPoint(world);
             if (s.z < 0) { if (!clamp) return false; s.x = 1 - s.x; s.y = .5f; s.x = s.x < .5f ? .06f : .94f; }
             if (!clamp && (s.x < 0 || s.x > 1 || s.y < 0 || s.y > 1)) return false;
             if (clamp) { s.x = Mathf.Clamp(s.x, .06f, .94f); s.y = Mathf.Clamp(s.y, .12f, .9f); }
             var size = _markers.layout.size;
-            e.style.translate = new Translate(s.x * size.x, (1 - s.y) * size.y);
+            at = new Vector2(s.x * size.x, (1 - s.y) * size.y);
+            e.style.translate = new Translate(at.x, at.y);
             return true;
         }
 

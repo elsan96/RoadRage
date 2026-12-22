@@ -8,12 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: SunkenCity_Sky
-  m_Shader: {fileID: 106, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: d3fec8a4af1fde643b1589f0e174b6bb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _SUNDISK_HIGH_QUALITY
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -23,16 +23,26 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Tex:
+        m_Texture: {fileID: 8900000, guid: c0c231805b234a44bb199799f7b11886, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AtmosphereThickness: 1.6
     - _Exposure: 1.35
+    - _HazeHeight: 0.16
+    - _Limit: 40
+    - _Rotation: 353.63998
     - _SunDisk: 2
     - _SunSize: 0.05
     - _SunSizeConvergence: 5
     m_Colors:
+    - _Ground: {r: 0.21286206, g: 0.17024311, b: 0.13306762, a: 0.62169176}
     - _GroundColor: {r: 0.62, g: 0.54, b: 0.5, a: 1}
+    - _Haze: {r: 0.50707865, g: 0.34239164, b: 0.26327342, a: 0.9}
     - _SkyTint: {r: 0.75, g: 0.5, b: 0.4, a: 1}
+    - _Tint: {r: 0.54794353, g: 0.41076913, b: 0.3560131, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

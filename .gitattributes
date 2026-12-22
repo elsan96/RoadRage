@@ -5,3 +5,6 @@
 *.wav binary
 *.fbx binary
 *.blend binary
+*.jpg binary
+*.hdr binary
+*.ttf binary

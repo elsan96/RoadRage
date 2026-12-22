@@ -8,12 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: RedMesa_Sky
-  m_Shader: {fileID: 106, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: d3fec8a4af1fde643b1589f0e174b6bb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _SUNDISK_HIGH_QUALITY
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -23,16 +23,26 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Tex:
+        m_Texture: {fileID: 8900000, guid: 9dee0a47fba5a1e4fa79535a7ec3be9e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AtmosphereThickness: 1.05
     - _Exposure: 1.55
+    - _HazeHeight: 0.16
+    - _Limit: 40
+    - _Rotation: 118.99999
     - _SunDisk: 2
     - _SunSize: 0.05
     - _SunSizeConvergence: 5
     m_Colors:
+    - _Ground: {r: 0.41010442, g: 0.12148232, b: 0.04974207, a: 0.6791749}
     - _GroundColor: {r: 0.72, g: 0.5, b: 0.38, a: 1}
+    - _Haze: {r: 0.71056664, g: 0.3672465, b: 0.21404114, a: 0.9}
     - _SkyTint: {r: 0.5, g: 0.5, b: 0.52, a: 1}
+    - _Tint: {r: 1.4212946, g: 0.8954266, b: 0.68671995, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

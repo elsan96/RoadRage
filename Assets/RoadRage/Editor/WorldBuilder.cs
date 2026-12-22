@@ -283,14 +283,17 @@ namespace RoadRage.EditorTools
             go.name = "Terrain";
             _terrain = go.GetComponent<Terrain>();
             var tm = AssetDatabase.LoadAssetAtPath<Material>(ContentBuilder.Root + "Materials/RR_Terrain.mat");
-            if (!tm) AssetDatabase.CreateAsset(tm = new Material(Shader.Find("Universal Render Pipeline/Terrain/Lit")), ContentBuilder.Root + "Materials/RR_Terrain.mat");
+            var ts = ContentBuilder.Load<Shader>(ContentBuilder.Root + "Shaders/Terrain.shader");
+            if (!tm) AssetDatabase.CreateAsset(tm = new Material(ts), ContentBuilder.Root + "Materials/RR_Terrain.mat");
+            tm.shader = ts; tm.SetFloat("_TerrainMetres", Size);
             // Stones poke through sand instead of fading into it
             tm.SetFloat("_EnableHeightBlend", 1); tm.SetFloat("_HeightTransition", .18f);
-            foreach (var k in new[] { "_TERRAIN_BLEND_HEIGHT", "_NORMALMAP", "_MASKMAP" }) tm.EnableKeyword(k);
+            foreach (var k in new[] { "_TERRAIN_BLEND_HEIGHT", "_NORMALMAP", "_MASKMAP", "_TERRAIN_INSTANCED_PERPIXEL_NORMAL" }) tm.EnableKeyword(k);
             EditorUtility.SetDirty(tm);
             _terrain.materialTemplate = tm;
-            _terrain.heightmapPixelError = 3; _terrain.basemapDistance = 420; _terrain.drawInstanced = true;
+            _terrain.heightmapPixelError = 3; _terrain.basemapDistance = 1000; _terrain.drawInstanced = true;
             _terrain.shadowCastingMode = ShadowCastingMode.On;
+            GroundCover(alpha, A);
         }
 
         static TerrainLayer Layer(int i)
@@ -379,6 +382,63 @@ namespace RoadRage.EditorTools
             return m;
         }
 
+        /// Average colour of a picture, straight from the file.
+        static Color Mean(string tex)
+        {
+            if (_means.TryGetValue(tex, out var c)) return c;
+            string f = ContentBuilder.Root + "Textures/" + tex; f += File.Exists(f + ".jpg") ? ".jpg" : ".png";
+            var t = new Texture2D(2, 2); t.LoadImage(File.ReadAllBytes(f));
+            var px = t.GetPixels32(); Vector3 s = default; int n = 0;
+            for (int i = 0; i < px.Length; i += 37) { var l = ((Color)px[i]).linear; s += new Vector3(l.r, l.g, l.b); n++; }
+            Object.DestroyImmediate(t); s /= n;
+            return _means[tex] = new Color(s.x, s.y, s.z);
+        }
+        static readonly Dictionary<string, Color> _means = new();
+
+        /// Scanned scenery in this map's light: stones take the colour of its cliffs, plants its foliage tint, pines its snow.
+        static Material Scanned(Material src)
+        {
+            string n = src.name.Substring(3), tex = n; Color tint = Color.white;
+            if (n.StartsWith("N_Boulder") || n == "N_Moss")
+            {
+                Color at = Mean(n), to = Mean(_t.Layers[3]), k = _t.Tints[3].linear;
+                float Q(float a, float b, float c) => Mathf.Clamp(Mathf.Lerp(1, b * c / Mathf.Max(a, .01f), .75f), .25f, 2.2f);
+                tint = new Color(Q(at.r, to.r, k.r), Q(at.g, to.g, k.g), Q(at.b, to.b, k.b)).gamma;
+            }
+            else if (n.StartsWith("N_Grass")) tint = _t.GrassTint;
+            else if (n is not ("N_Barrel" or "N_Barrier" or "N_Tyre")) tint = _t.Foliage;
+            if (_t.Snowy && File.Exists(ContentBuilder.Root + "Textures/" + n + "_Snow.png")) tex = n + "_Snow";
+            var m = Themed(n, tint); m.SetTexture("_BaseMap", ContentBuilder.Tex2D(tex)); m.enableInstancing = true; EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        /// Grass and pebbles over the open ground, thick near nothing but the camera.
+        static void GroundCover(float[,,] alpha, int A)
+        {
+            var data = _terrain.terrainData; const int D = 1024;
+            data.SetDetailResolution(D, 32); data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
+            var kinds = new[] { ("GrassCover", _t.Grass), ("PebbleCover", _t.Pebbles) }.Where(q => q.Item2 > 0).ToArray();
+            data.detailPrototypes = kinds.Select(q => new DetailPrototype
+            {
+                usePrototypeMesh = true, prototype = PropPrefab(q.Item1), renderMode = DetailRenderMode.VertexLit, useInstancing = true, healthyColor = Color.white, dryColor = Color.white,
+                minWidth = .9f, maxWidth = 1.7f, minHeight = q.Item1 == "GrassCover" ? 1.1f : .75f, maxHeight = q.Item1 == "GrassCover" ? 2.1f : 1.4f, noiseSpread = .3f, alignToGround = 1, positionJitter = 1
+            }).ToArray();
+            for (int k = 0; k < kinds.Length; k++)
+            {
+                bool grass = kinds[k].Item1 == "GrassCover"; float share = kinds[k].Item2; var map = new int[D, D]; var dice = new Random(_t.Seed + k);
+                for (int z = 0; z < D; z++) for (int x = 0; x < D; x++)
+                {
+                    int az = z * A / D, ax = x * A / D; float wx = (x + .5f) / D * Size, wz = (z + .5f) / D * Size;
+                    float open = grass ? alpha[az, ax, 0] * (1 - alpha[az, ax, 3] * 1.5f) : Mathf.Clamp01(alpha[az, ax, 0] * .45f + alpha[az, ax, 2] + alpha[az, ax, 3] * .3f);
+                    if (open < .25f) continue;
+                    float p = open * share * Smooth(.30f, .58f, Fbm(wx + k * 300, wz, 3, 1 / 38f)) * 2.2f;
+                    map[z, x] = Mathf.Min(5, (int)(p * (grass ? 2 : 1) + (float)dice.NextDouble()));
+                }
+                data.SetDetailLayer(0, 0, k, map);
+            }
+            _terrain.detailObjectDistance = 110; _terrain.detailObjectDensity = 1; EditorUtility.SetDirty(data);
+        }
+
         static float Footprint(string n) => n switch { "ShipWreck" => 21, "Warehouse" => 13, "Ruin_A" => 8.5f, "Ruin_B" => 8.5f, "StorageTank" => 7, "RefineryTower" => 6, "Pumpjack" => 5, "Shack_A" or "Shack_B" or "WaterTower" => 4, "Container" => 3.5f, "NeonSign" or "Billboard" => 3, _ => 0 };
 
         static bool Free(float x, float z, float rad)
@@ -396,35 +456,50 @@ namespace RoadRage.EditorTools
             Material rock = ContentBuilder.Material("Rock"), leaf = ContentBuilder.Material("Leaf");
             var rs = g.GetComponentsInChildren<Renderer>(); bool themed = false;
             foreach (var r in rs)
+                if (r.sharedMaterials.Any(q => q && q.name.StartsWith("RR_N_"))) { r.sharedMaterials = r.sharedMaterials.Select(Scanned).ToArray(); themed = true; }
+            if (name.EndsWith("Cover")) return _prefabs[name] = SaveProp(g, name, themed);
+            var lods = g.GetComponent<LODGroup>();
+            foreach (var r in rs)
             {
                 var ms = r.sharedMaterials;
                 if (!ms.Contains(rock) && !ms.Contains(leaf)) continue;
                 for (int i = 0; i < ms.Length; i++) ms[i] = ms[i] == rock ? Themed("Rock", _t.Rock) : ms[i] == leaf ? Themed("Leaf", _t.Leaf * .55f) : ms[i];
                 r.sharedMaterials = ms; themed = true;
             }
-            if (name.StartsWith("Pine") || name == "BroadTree")
+            if (name.StartsWith("Pine") || name is "BroadTree" or "DeadTree")
             {
                 // only the trunk is solid
-                var c = g.AddComponent<CapsuleCollider>(); c.radius = .32f; c.height = 6; c.center = Vector3.up * 2;
+                var c = g.AddComponent<CapsuleCollider>(); c.radius = name == "DeadTree" ? .2f : .32f; c.height = name == "DeadTree" ? 4 : 6; c.center = Vector3.up * 2;
             }
             else if (name == "SpikeTrap")
             {
                 var b = g.AddComponent<BoxCollider>(); b.isTrigger = true; b.center = Vector3.up * .5f; b.size = new Vector3(4.2f, 1, .6f);
                 g.AddComponent<SpikeTrap>();
             }
-            else if (name is not ("DryBush" or "GrassTuft" or "Fern"))
-                foreach (var mf in g.GetComponentsInChildren<MeshFilter>()) mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
+            else if (name is not ("DryBush" or "GrassTuft" or "Fern" or "Shrub"))
+                foreach (var mf in lods ? new[] { lods.GetLODs()[Mathf.Min(1, lods.lodCount - 1)].renderers[0].GetComponent<MeshFilter>() } : g.GetComponentsInChildren<MeshFilter>()) mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
             float size = rs.Max(q => q.bounds.size.magnitude);
-            if (size < 18)
+            if (lods)
+            {
+                // full detail close by, then the lighter versions, then nothing
+                var at = lods.lodCount switch { 3 => name.StartsWith("Pine") || name == "BroadTree" ? new[] { .30f, .09f, .008f } : new[] { .16f, .05f, .010f }, 2 => new[] { .11f, .012f }, _ => new[] { .012f } };
+                lods.SetLODs(lods.GetLODs().Select((q, i) => new LOD(at[i], q.renderers)).ToArray()); lods.fadeMode = LODFadeMode.CrossFade; lods.animateCrossFading = true; lods.RecalculateBounds();
+            }
+            else if (size < 18)
             {
                 var lod = g.AddComponent<LODGroup>();
                 lod.SetLODs(new[] { new LOD(size < 3 ? .018f : .012f, rs) });
                 lod.RecalculateBounds();
             }
+            return _prefabs[name] = SaveProp(g, name, themed);
+        }
+
+        static GameObject SaveProp(GameObject g, string name, bool themed)
+        {
             string dir = PropDir + (themed ? _t.Scene + "/" : ""); Directory.CreateDirectory(dir);
             var saved = PrefabUtility.SaveAsPrefabAsset(g, dir + name + ".prefab");
             Object.DestroyImmediate(g);
-            return _prefabs[name] = saved;
+            return saved;
         }
 
         static GameObject Prop(string name, float x, float z, float yaw, float scale = 1, float sink = 0, bool tilt = false)
@@ -562,10 +637,10 @@ namespace RoadRage.EditorTools
                     Beside("WaterTower", r, len * .42f, 24, 0, 1.1f, 6); Beside("WaterTower", r, len * .7f, -25, 0, 1, 6);
                 }
                 if (r.Kind == RouteKind.Canyon)
-                    for (float d = 80; d < len - 80; d += R(16, 30)) Beside(Pick("Rock_A", "Rock_B", "Rock_C", "Rock_D"), r, d, Side() * R(7.8f, 10.5f), R(0, 360), R(1, 2.3f), 1.9f, .25f);
+                    for (float d = 80; d < len - 80; d += R(16, 30)) Beside(Pick(_t.Stones), r, d, Side() * R(7.8f, 10.5f), R(0, 360), R(1, 2.3f), 1.9f, .25f);
                 if (r.Kind == RouteKind.Shortcut)
                 {
-                    for (float d = 80; d < len - 80; d += R(20, 34)) Beside(Pick("Rock_A", "Rock_C", "Wreck", "Rock_D"), r, d, Side() * R(7.2f, 9), R(0, 360), 1.2f, 1.6f, .15f);
+                    for (float d = 80; d < len - 80; d += R(20, 34)) Beside(Pick(_t.Stones[0], _t.Stones[2], "Wreck", _t.Stones[3]), r, d, Side() * R(7.2f, 9), R(0, 360), 1.2f, 1.6f, .15f);
                     // hazards: spikes across half the track, a ramp, and buried mines (spawned per match)
                     float k = Mathf.Min(1, len / 760);
                     foreach (var (d, s) in new[] { (170f, 1f), (300f, -1f), (520f, 1f) }) { var (p, _, y) = On(r, d * k, s * 3.1f); Prop("SpikeTrap", p.x, p.z, y, 1, 0, true); }
@@ -609,7 +684,7 @@ namespace RoadRage.EditorTools
                 if (d < near.Width * .5f + 7 || d > 120) continue;
                 float s = R(.7f, 1 + Mathf.Clamp(d / 22, 0, 3.6f));
                 if (d < near.Width * .5f + 4 + s * 1.7f || !Free(x, z, s)) continue;
-                Prop(Pick("Rock_A", "Rock_B", "Rock_C", "Rock_D"), x, z, R(0, 360), s, .25f, true); placed++;
+                Prop(Pick(_t.Stones), x, z, R(0, 360), s, .25f, true); placed++;
             }
             foreach (var (n, count, min, max, nearest, farthest, solid) in _t.Scatter)
                 for (int i = 0, placed = 0; i < count * 25 && placed < count; i++)
@@ -722,12 +797,22 @@ namespace RoadRage.EditorTools
             var sun = new GameObject("Sun").AddComponent<Light>();
             sun.type = LightType.Directional; sun.color = _t.Sun; sun.intensity = _t.SunPower; sun.shadows = LightShadows.Soft; sun.shadowStrength = .92f;
             sun.transform.rotation = Quaternion.Euler(_t.SunPitch, _t.SunYaw, 0);
+            var (u, up, horizon) = MapThemes.Skies[_t.Sky];
+            if (up > 0) sun.transform.rotation = Quaternion.Euler(up, _t.SunYaw, 0);
             string sky = MatDir + _t.Scene + "_Sky.mat";
+            var shader = ContentBuilder.Load<Shader>(ContentBuilder.Root + "Shaders/Sky.shader");
             var m = AssetDatabase.LoadAssetAtPath<Material>(sky);
-            if (!m) AssetDatabase.CreateAsset(m = new Material(Shader.Find("Skybox/Procedural")), sky);
-            m.SetColor("_SkyTint", _t.SkyTint); m.SetColor("_GroundColor", _t.SkyGround); m.SetFloat("_AtmosphereThickness", _t.Air); m.SetFloat("_Exposure", _t.SkyExposure); m.SetFloat("_SunSize", _t.SunSize);
-            EditorUtility.SetDirty(m);
-            info.Sun = sun; info.Sky = m;
+            if (!m) AssetDatabase.CreateAsset(m = new Material(shader), sky);
+            m.shader = shader;
+            m.SetTexture("_Tex", ContentBuilder.Load<Cubemap>(ContentBuilder.Root + "Textures/Skies/" + _t.Sky + ".hdr"));
+            // as bright as the fog at the horizon, and part of the way to its colour
+            float Lum(Color c) => c.r * .2126f + c.g * .7152f + c.b * .0722f;
+            Color fog = _t.Fog.linear, land = _t.Dust.linear; float k = Lum(fog) / Lum(horizon);
+            float Ch(float f, float h) => Mathf.Lerp(k, f / h, _t.SkyColour) * _t.SkyPower;
+            m.SetColor("_Tint", new Color(Ch(fog.r, horizon.r), Ch(fog.g, horizon.g), Ch(fog.b, horizon.b), 1));
+            m.SetColor("_Haze", new Color(fog.r, fog.g, fog.b, .9f)); m.SetColor("_Ground", land * Mathf.Lerp(.25f, .75f, Lum(fog) * 2));
+            m.SetFloat("_Rotation", Mathf.Repeat(_t.SunYaw + 180 - (u * 360 - 90), 360));
+            EditorUtility.SetDirty(m);            info.Sun = sun; info.Sky = m;
             info.AmbientSky = _t.AmbSky; info.AmbientEquator = _t.AmbSide; info.AmbientGround = _t.AmbGround; info.Fog = _t.Fog; info.FogDensity = _t.FogDensity;
             info.StormName = _t.Storm; info.StormFog = _t.StormFog; info.StormTint = _t.StormTint; info.StormDensity = _t.StormDensity; info.Dust = _t.Dust;
             info.Apply();
@@ -738,12 +823,10 @@ namespace RoadRage.EditorTools
             AssetDatabase.CreateAsset(prof, path);
             void Add<T>(Action<T> set) where T : VolumeComponent { var c = prof.Add<T>(true); c.name = typeof(T).Name; set(c); AssetDatabase.AddObjectToAsset(c, prof); }
             Add<Tonemapping>(c => c.mode.Override(TonemappingMode.ACES));
-            Add<Bloom>(c => { c.intensity.Override(.4f); c.threshold.Override(1.1f); c.scatter.Override(.65f); });
+            Add<Bloom>(c => { c.intensity.Override(.35f); c.threshold.Override(1.15f); c.scatter.Override(.7f); c.highQualityFiltering.Override(true); });
             Add<ColorAdjustments>(c => { c.postExposure.Override(_t.Exposure); c.contrast.Override(_t.Contrast); c.saturation.Override(_t.Saturation); c.colorFilter.Override(Color.white); });
             Add<WhiteBalance>(c => c.temperature.Override(_t.Temperature));
-            Add<Vignette>(c => { c.intensity.Override(.24f); c.smoothness.Override(.45f); });
-            Add<FilmGrain>(c => { c.intensity.Override(.12f); });
-            Add<MotionBlur>(c => { c.intensity.Override(.12f); });
+            Add<Vignette>(c => { c.intensity.Override(.18f); c.smoothness.Override(.45f); });
             EditorUtility.SetDirty(prof);
             var vol = new GameObject("Post Processing").AddComponent<Volume>(); vol.isGlobal = true; vol.sharedProfile = prof;
 
@@ -782,7 +865,7 @@ namespace RoadRage.EditorTools
         static void SetupRendering()
         {
             var rp = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
-            rp.shadowDistance = 170; rp.shadowCascadeCount = 4; rp.supportsHDR = true; rp.msaaSampleCount = 2;
+            rp.shadowDistance = 170; rp.shadowCascadeCount = 4; rp.supportsHDR = true; rp.msaaSampleCount = 4; rp.supportsCameraDepthTexture = true;
             // One sun and no baked light: dropping the rest removes hundreds of shader variants from the build
             var so = new SerializedObject(rp);
             foreach (var n in new[] { "m_AdditionalLightsRenderingMode", "m_AdditionalLightShadowsSupported", "m_MixedLightingSupported", "m_SupportsLightCookies", "m_SupportsLightLayers", "m_ReflectionProbeBlending", "m_ReflectionProbeBoxProjection", "m_ReflectionProbeAtlas", "m_EnableLODCrossFade", "m_SupportDataDrivenLensFlare", "m_SupportScreenSpaceLensFlare", "m_SupportsTerrainHoles" })
@@ -791,7 +874,15 @@ namespace RoadRage.EditorTools
                 if (p == null) continue;
                 if (p.propertyType == SerializedPropertyType.Boolean) p.boolValue = false; else p.intValue = 0;
             }
+            so.FindProperty("m_MainLightShadowmapResolution").intValue = 4096;
             so.ApplyModifiedPropertiesWithoutUndo();
+            // contact shadows under and between things
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath("Assets/Settings/PC_Renderer.asset").Where(o => o && o.name == "ScreenSpaceAmbientOcclusion"))
+            {
+                var ao = new SerializedObject(o); var q = ao.FindProperty("m_Settings");
+                q.FindPropertyRelative("Intensity").floatValue = 1.6f; q.FindPropertyRelative("Radius").floatValue = .55f; q.FindPropertyRelative("Samples").intValue = 1; q.FindPropertyRelative("DirectLightingStrength").floatValue = .3f;
+                ao.ApplyModifiedPropertiesWithoutUndo();
+            }
             var rs = new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableRendererData>("Assets/Settings/PC_Renderer.asset"));
             rs.FindProperty("m_RenderingMode").intValue = 0;     // plain Forward
             rs.ApplyModifiedPropertiesWithoutUndo();

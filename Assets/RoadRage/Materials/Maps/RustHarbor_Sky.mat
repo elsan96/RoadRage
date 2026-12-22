@@ -8,12 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: RustHarbor_Sky
-  m_Shader: {fileID: 106, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: d3fec8a4af1fde643b1589f0e174b6bb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _SUNDISK_HIGH_QUALITY
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -23,16 +23,26 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Tex:
+        m_Texture: {fileID: 8900000, guid: 486f1ca0b402c3343ae43696f03211f2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AtmosphereThickness: 1.6
     - _Exposure: 1.35
+    - _HazeHeight: 0.16
+    - _Limit: 40
+    - _Rotation: 251.88
     - _SunDisk: 2
     - _SunSize: 0.05
     - _SunSizeConvergence: 5
     m_Colors:
+    - _Ground: {r: 0.14594619, g: 0.11635604, b: 0.08133244, a: 0.68186045}
     - _GroundColor: {r: 0.56, g: 0.6, b: 0.6, a: 1}
+    - _Haze: {r: 0.3672465, g: 0.44798842, b: 0.4623614, a: 0.9}
     - _SkyTint: {r: 0.48, g: 0.54, b: 0.56, a: 1}
+    - _Tint: {r: 0.5713229, g: 0.63321817, b: 0.65109164, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -21,20 +21,21 @@
         <ui:VisualElement class="crew-row"><ui:Label name="crewName2" class="crew-name" /><ui:VisualElement class="bar crew-bar"><ui:VisualElement name="crewFill2" class="fill crew-fill" /></ui:VisualElement><ui:Label name="crewState2" class="crew-state" /></ui:VisualElement>
       </ui:VisualElement>
       <ui:VisualElement class="bottom-center" picking-mode="Ignore">
-        <ui:VisualElement class="row speed-row"><ui:Label name="speed" text="0" class="speed" /><ui:Label text="KM/H" class="unit" /></ui:VisualElement>
-        <ui:VisualElement class="panel hull-panel">
-          <ui:Label name="hullText" text="HULL" class="bar-label" /><ui:VisualElement class="bar hull-bar"><ui:VisualElement name="hullFill" class="fill hull-fill" /></ui:VisualElement>
-          <ui:VisualElement class="bar nitro-bar"><ui:VisualElement name="nitroFill" class="fill nitro-fill" /></ui:VisualElement>
-          <ui:VisualElement class="row parts">
-          <ui:Label name="part0" text="ENG" class="part" />
-          <ui:Label name="part1" text="F.TIRE" class="part" />
-          <ui:Label name="part2" text="R.TIRE" class="part" />
-          <ui:Label name="part3" text="GUN" class="part" />
-          <ui:Label name="part4" text="ARMOR" class="part" />
-          <ui:Label name="part5" text="FUEL" class="part" />
+        <ui:VisualElement class="row panel dash" picking-mode="Ignore">
+          <ui:VisualElement class="speed-box"><ui:Label name="speed" text="0" class="speed" /><ui:Label text="KM/H" class="unit" /></ui:VisualElement>
+          <ui:VisualElement class="dash-bars">
+            <ui:Label name="hullText" text="HULL" class="bar-label" /><ui:VisualElement class="bar hull-bar"><ui:VisualElement name="hullFill" class="fill hull-fill" /></ui:VisualElement>
+            <ui:VisualElement class="bar nitro-bar"><ui:VisualElement name="nitroFill" class="fill nitro-fill" /></ui:VisualElement>
+            <ui:VisualElement class="row parts">
+              <ui:Label name="part0" text="ENG" class="part" />
+              <ui:Label name="part1" text="F.TIRE" class="part" />
+              <ui:Label name="part2" text="R.TIRE" class="part" />
+              <ui:Label name="part3" text="GUN" class="part" />
+              <ui:Label name="part4" text="ARMOR" class="part" />
+              <ui:Label name="part5" text="FUEL" class="part" />
+            </ui:VisualElement>
           </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:Label name="hint" class="hint" />
+        </ui:VisualElement>        <ui:Label name="hint" class="hint" />
       </ui:VisualElement>
       <ui:VisualElement class="bottom-right" picking-mode="Ignore">
         <ui:VisualElement name="itemRow" class="panel item-row hidden"><ui:Label name="items" class="items" /></ui:VisualElement>

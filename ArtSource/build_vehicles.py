@@ -1,12 +1,15 @@
-"""Builds the three ROAD RAGE vehicles and their crew.
-Run: blender -b --factory-startup -P build_vehicles.py -- <output Models folder>"""
+"""Builds the three ROAD RAGE vehicles (their crew is in build_crew.py).
+Run: blender -b --factory-startup -P build_vehicles.py -- <Models folder> <Textures folder> [names]
+RR_PH must point at the downloaded Poly Haven folder (see bake.py)."""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
 from rrmesh import *
+import bake
 
-OUT = sys.argv[sys.argv.index("--") + 1]
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+OUT = ARGS[0]
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # zf/zr nose and tail, w half width, yb underside, belt body height, roof, wz* axle positions, r* wheel radii,
@@ -263,79 +266,6 @@ def limb(p, a, b, r0, r1, mat):
     p.cyl(a, b, r0, r1, mat, 10); p.ball(a, r0 * 1.03, mat, seg=10, rings=7); p.ball(b, r1 * 1.05, mat, seg=10, rings=7)
 
 
-def head(p, c, style):
-    x, y, z = c
-    p.ball((x, y, z), .115, "Skin", (.86, 1.1, .98))
-    p.cyl((x, y - .20, z - .01), (x, y - .07, z), .055, .05, "Skin", 10)
-    p.ring((x, y - .125, z), (0, 1, 0), .082, .042, "Cloth", seg=16, tube=6)
-    if style == 0:      # leather flying cap
-        p.ball((x, y + .025, z - .015), .125, "Leather", (.92, 1.02, 1.02))
-    elif style == 1:    # welded helmet
-        p.ball((x, y + .04, z - .01), .137, "Rust", (.95, 1.0, 1.04))
-        p.box((x, y + .13, z - .02), (.022, .07, .25), "Metal")
-        for k in range(4):
-            p.spike((x, y + .15, z - .11 + k * .06), (0, 1, -.2), .10, .012, "Metal", 5)
-    else:               # hood
-        p.ball((x, y + .02, z - .03), .142, "Cloth", (.94, 1.08, 1.05))
-    p.box((x, y - .055, z + .085), (.125, .085, .06), "DarkMetal" if style else "Cloth")
-    for s in (-1, 1):
-        p.cyl((x + s * .043, y + .018, z + .07), (x + s * .046, y + .018, z + .128), .036, .034, "Leather", 10)
-        p.cyl((x + s * .046, y + .018, z + .122), (x + s * .046, y + .018, z + .132), .028, None, "Goggles", 10)
-        if style == 2:
-            p.cyl((x + s * .055, y - .075, z + .09), (x + s * .085, y - .095, z + .14), .030, None, "Metal", 10)
-
-
-def torso(p, hips, chest, mat="Leather", pads=True):
-    h, c = Vector(hips), Vector(chest)
-    m = h.lerp(c, .5)
-    p.ball(h, .15, "Cloth", (1.08, .85, .85)); p.ball(m, .155, mat, (1.05, 1.2, .78)); p.ball(c, .175, mat, (1.14, .95, .80))
-    p.box(m + Vector((0, -.06, .125)), (.26, .07, .04), "Cloth"); p.box(c + Vector((0, -.02, .125)), (.24, .17, .05), "DarkMetal", rot=(-6, 0, 0))
-    p.cyl(c + Vector((-.17, .09, .11)), m + Vector((.14, -.08, .12)), .018, None, "Leather", 6)
-    if pads:
-        p.ball(c + Vector((.21, .07, 0)), .095, "Rust", (1.05, .75, 1.1)); p.spike(c + Vector((.24, .12, 0)), (.6, 1, 0), .11, .02, "Metal", 5)
-        p.ball(c + Vector((-.21, .07, 0)), .085, "Rubber", (1.0, .75, 1.1))
-
-
-def crew():
-    """Three posed riders. Origins are the seat anchors used by the Unity prefab builder."""
-    d = Part("Driver")          # origin: hip point on the seat, hands on the wheel ahead
-    torso(d, (0, .10, 0), (0, .46, -.05), "Cloth", False)
-    head(d, (0, .74, -.03), 0)
-    for s in (-1, 1):
-        limb(d, (s * .09, .08, .02), (s * .12, .16, .40), .078, .062, "Cloth")
-        limb(d, (s * .12, .16, .40), (s * .11, -.10, .62), .060, .048, "Leather")
-        limb(d, (s * .20, .52, -.04), (s * .25, .30, .14), .055, .045, "Cloth")
-        limb(d, (s * .25, .30, .14), (s * .14, .40, .36), .044, .036, "Skin")
-        d.ball((s * .14, .40, .37), .047, "Leather", seg=8, rings=6)
-    g = Part("Gunner")          # origin: ring centre at roof level, hands on the grips
-    torso(g, (0, -.42, -.12), (0, .10, -.10))
-    head(g, (0, .40, -.06), 1)
-    for s in (-1, 1):
-        limb(g, (s * .10, -.44, -.12), (s * .13, -.86, -.08), .085, .068, "Cloth")
-        limb(g, (s * .22, .16, -.10), (s * .30, .02, .02), .058, .046, "Cloth")
-        limb(g, (s * .30, .02, .02), (s * .13, .30, .02), .045, .036, "Skin")
-        g.ball((s * .13, .32, .01), .047, "Leather", seg=8, rings=6)
-    lo = Part("ShooterLegs")    # origin: bed floor
-    for s in (-1, 1):
-        limb(lo, (s * .10, .62, 0), (s * .19, .34, .16 * s), .085, .064, "Cloth")
-        limb(lo, (s * .19, .34, .16 * s), (s * .20, .05, .06 * s), .062, .050, "Leather")
-        lo.box((s * .20, .035, .06 * s + .05), (.10, .07, .26), "Leather")
-    lo.ball((0, .64, 0), .15, "Cloth", (1.1, .8, .9))
-    up = Part("ShooterUpper", (0, .66, 0))
-    torso(up, (0, .70, 0), (0, 1.06, .02))
-    head(up, (0, 1.34, .05), 2)
-    limb(up, (.21, 1.10, .02), (.29, .96, .16), .056, .045, "Cloth"); limb(up, (.29, .96, .16), (.13, 1.08, .24), .044, .036, "Skin")
-    limb(up, (-.21, 1.10, .02), (-.22, .98, .26), .056, .045, "Cloth"); limb(up, (-.22, .98, .26), (.02, 1.10, .50), .044, .036, "Skin")
-    for q in ((.12, 1.09, .25), (.04, 1.11, .51)):
-        up.ball(q, .045, "Leather", seg=8, rings=6)
-    rx, ry = .09, 1.17                                     # rifle
-    up.box((rx, ry, .32), (.05, .085, .36), "DarkMetal"); up.box((rx, ry - .02, .06), (.045, .10, .20), "Wood", rot=(8, 0, 0))
-    up.box((rx, ry - .12, .34), (.035, .17, .07), "Metal", rot=(-14, 0, 0)); up.box((rx, ry - .01, .56), (.05, .06, .20), "Wood")
-    up.cyl((rx, ry + .005, .60), (rx, ry + .005, .96), .014, None, "Metal", 8); up.cyl((rx, ry + .005, .94), (rx, ry + .005, 1.02), .021, None, "DarkMetal", 8)
-    up.cyl((rx, ry + .075, .24), (rx, ry + .075, .42), .024, None, "Black", 10)
-    return d, g, lo, up
-
-
 def studio(objs, path, cam, look, res=(1100, 640)):
     sc = bpy.context.scene
     for o in bpy.data.objects:
@@ -362,13 +292,14 @@ if __name__ == "__main__":
     prev = os.environ.get("RR_PREVIEW")
     x = 0
     shown = []
-    people = [q.finish(.006, 50) for q in crew()]
-    export(os.path.join(OUT, "Crew.fbx"), people)
-    print("TRIS Crew", tris(people))
+    TEX, ONLY = ARGS[1], ARGS[2:] or list(SPECS)
     for name, S in SPECS.items():
+        if name not in ONLY:
+            continue
         yaw, gun = turret(S)
         parts = [body(S), armor(S), yaw, gun, wheel("WheelF", S["rf"], .30 + .07 * S["plates"]), wheel("WheelR", S["rr"], .36 + .08 * S["plates"])]
-        objs = [q.finish(.010, 38) for q in parts]
+        objs = [q.finish(.010, 38, 2) for q in parts]
+        bake.atlas(objs, "Vehicle_" + name, 2048, TEX)
         export(os.path.join(OUT, f"Vehicle_{name}.fbx"), objs)
         print("TRIS", name, tris(objs))
         # lay out a display copy in the .blend with wheels and crew in place
@@ -377,10 +308,6 @@ if __name__ == "__main__":
         for w0, zz, rr in ((wf, S["wzf"], S["rf"]), (wr, S["wzr"], S["rr"])):
             for s in (-1, 1):
                 c = w0.copy(); bpy.context.scene.collection.objects.link(c); c.location = U((s * S["tw"], rr, zz)); ex.append(c)
-        anchors = [(-S["w"] * .42, S["yb"] + .40, sum(S["cab"]) / 2 - .10), (0, S["roof"] + .06, S["tz"])]
-        bed = (0, S["yb"] + .28, (S["zr"] + S["cab"][0]) / 2 + .05)
-        for o, a in zip(people, (anchors[0], anchors[1], bed, (bed[0], bed[1] + .66, bed[2]))):
-            c = o.copy(); bpy.context.scene.collection.objects.link(c); c.location = U(a); ex.append(c)
         bpy.data.objects.remove(wf); bpy.data.objects.remove(wr)
         group = objs[:4] + ex
         for o in group:
@@ -388,8 +315,6 @@ if __name__ == "__main__":
             o.location += U((x, 0, 0))
         shown += group
         x += 4.2
-    for o in people:
-        bpy.data.objects.remove(o)
     if prev:
         studio(shown, os.path.join(prev, "veh_front.png"), (7.5, 3.4, 9.5), (4.0, .8, 0), (1400, 700))
         studio(shown, os.path.join(prev, "veh_rear.png"), (0.5, 3.6, -9.5), (4.0, .8, 0), (1400, 700))

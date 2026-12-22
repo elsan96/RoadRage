@@ -9,6 +9,7 @@ namespace RoadRage
 
         AudioSource _music, _wind, _storm;
         MapInfo _map;
+        Material _sky; Color _tint;
         Color _sunColor;
         float _sun, _k;
         bool _menu = true;
@@ -27,7 +28,7 @@ namespace RoadRage
             MatchManager.PhaseChanged += OnPhase;
         }
 
-        void OnDestroy() => MatchManager.PhaseChanged -= OnPhase;
+        void OnDestroy() { MatchManager.PhaseChanged -= OnPhase; if (_sky) Destroy(_sky); }
 
         AudioSource Loop(string clip)
         {
@@ -52,6 +53,8 @@ namespace RoadRage
                 _map = MapInfo.I; _k = 0;
                 if (_map)
                 {
+                    if (_sky) Destroy(_sky);
+                    RenderSettings.skybox = _sky = new Material(_map.Sky); _tint = _sky.GetColor("_Tint");
                     _sun = _map.Sun.intensity; _sunColor = _map.Sun.color;
                     _map.Showroom.gameObject.SetActive(_menu);
                     foreach (var ps in Storm.GetComponentsInChildren<ParticleSystem>()) { var main = ps.main; main.startColor = _map.StormTint; }
@@ -63,6 +66,9 @@ namespace RoadRage
             _k = Mathf.MoveTowards(_k, storm ? 1 : 0, Time.deltaTime / 9);
             RenderSettings.fogDensity = Mathf.Lerp(_map.FogDensity, _map.StormDensity, _k);
             RenderSettings.fogColor = Color.Lerp(_map.Fog, _map.StormFog, _k);
+            // the storm climbs up the sky as well
+            var haze = RenderSettings.fogColor.linear; haze.a = Mathf.Lerp(.9f, 1, _k);
+            _sky.SetColor("_Haze", haze); _sky.SetColor("_Tint", _tint * Mathf.Lerp(1, .45f, _k)); _sky.SetFloat("_HazeHeight", Mathf.Lerp(.16f, .6f, _k));
             _map.Sun.intensity = Mathf.Lerp(_sun, _sun * .55f, _k);
             _map.Sun.color = Color.Lerp(_sunColor, _map.StormFog, _k * .5f);
             _storm.volume = _k * .5f;

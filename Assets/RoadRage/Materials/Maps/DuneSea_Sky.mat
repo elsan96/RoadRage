@@ -8,12 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: DuneSea_Sky
-  m_Shader: {fileID: 106, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: d3fec8a4af1fde643b1589f0e174b6bb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _SUNDISK_HIGH_QUALITY
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -23,16 +23,26 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Tex:
+        m_Texture: {fileID: 8900000, guid: a8253f459bb9e834ebbb4d684632c1b4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AtmosphereThickness: 1.6
     - _Exposure: 1.4
+    - _HazeHeight: 0.16
+    - _Limit: 40
+    - _Rotation: 83.99999
     - _SunDisk: 2
     - _SunSize: 0.07
     - _SunSizeConvergence: 5
     m_Colors:
+    - _Ground: {r: 0.5327662, g: 0.2753528, b: 0.110456325, a: 0.74977654}
     - _GroundColor: {r: 0.86, g: 0.66, b: 0.46, a: 1}
+    - _Haze: {r: 0.827571, g: 0.4338796, b: 0.18731666, a: 0.9}
     - _SkyTint: {r: 0.8, g: 0.48, b: 0.32, a: 1}
+    - _Tint: {r: 0.513933, g: 0.3484098, b: 0.273418, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

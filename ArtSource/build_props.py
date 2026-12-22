@@ -12,6 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = random.Random(7)
 
 
+# These come from build_nature.py now (scans), so the versions here are only for the preview
+SCANNED = ("Rock_A", "Rock_B", "Rock_C", "Rock_D", "DeadTree", "DryBush", "Barrel", "Barrier", "TireStack")
+
+
 def dead_tree(seed):
     p, r = Part("DeadTree"), random.Random(seed)
 
@@ -291,7 +295,10 @@ def crate(kind):
     a = .55
     for x in (-a, a):
         for y in (-a, a):
-            p.box((x, y, 0), (.10, .10, 2 * a + .1), "DarkMetal"); p.box((x, 0, y), (.10, 2 * a + .1, .10), "DarkMetal"); p.box((0, x, y), (2 * a + .1, .10, .10), "DarkMetal")
+            p.box((x, y, 0), (.045, .045, 2 * a), "Metal"); p.box((x, 0, y), (.045, 2 * a, .045), "Metal"); p.box((0, x, y), (2 * a, .045, .045), "Metal")
+            for z in (-a, a):
+                p.box((x, y, z), (.15, .15, .15), "Hazard")
+    p.ring((0, -a + .02, 0), (0, 1, 0), .40, .03, g, 28, 6)
     if kind == "Nitro":
         p.cyl((0, -.36, 0), (0, .16, 0), .19, None, g, 16); p.ball((0, .16, 0), .19, g, (1, .7, 1), 16, 8); p.cyl((0, .26, 0), (0, .42, 0), .06, None, "Metal", 10); p.box((0, .42, 0), (.24, .05, .08), "Metal")
     elif kind == "Repair":
@@ -367,7 +374,8 @@ if __name__ == "__main__":
         part.name = name
         nat = name.startswith(natural)
         o = part.finish(0 if nat else .015, 52 if name.startswith(("Rock", "Mesa")) else 38)
-        export(os.path.join(OUT, name + ".fbx"), [o])
+        if name not in SCANNED:
+            export(os.path.join(OUT, name + ".fbx"), [o])
         objs.append(o)
         print("TRIS", name, tris([o]))
     prev = os.environ.get("RR_PREVIEW")

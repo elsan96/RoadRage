@@ -8,7 +8,6 @@ namespace RoadRage
         public Transform[] Wheels = new Transform[4];
         public Transform[] Crew = new Transform[3];
         public GameObject ShooterLegs, Armor;
-        public Renderer[] Painted;
         public ParticleSystem[] WheelDust = new ParticleSystem[2], NitroFlames;
         public ParticleSystem Smoke, Fire;
         public float SuspensionTravel = .3f;
@@ -50,16 +49,16 @@ namespace RoadRage
         {
             int team = Mathf.Max(0, _v.Team.Value);
             if (MapInfo.I) foreach (var d in WheelDust) MapInfo.I.TintDust(d, .34f);
-            foreach (var r in Painted)
+            foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
             {
-                var mats = r.sharedMaterials;
+                var mats = r.sharedMaterials; bool mine = false;
                 for (int i = 0; i < mats.Length; i++)
                 {
-                    if (!mats[i] || !mats[i].name.StartsWith("RR_Paint")) continue;
+                    if (!mats[i] || !mats[i].name.StartsWith("RR_Vehicle_")) continue;
                     if (!_paint) { _paint = new Material(mats[i]); _paint.SetColor("_BaseColor", Teams.Colors[team]); }
-                    mats[i] = _paint;
+                    mats[i] = _paint; mine = true;
                 }
-                r.sharedMaterials = mats;
+                if (mine) r.sharedMaterials = mats;
             }
         }
 
@@ -170,10 +169,11 @@ namespace RoadRage
         void Burn()
         {
             _burnt = true;
+            if (_paint) _paint.SetFloat("_Char", 1);
             foreach (var r in GetComponentsInChildren<MeshRenderer>())
             {
                 var m = r.sharedMaterials;
-                for (int i = 0; i < m.Length; i++) m[i] = GameAssets.I.Burnt;
+                for (int i = 0; i < m.Length; i++) if (m[i] != _paint) m[i] = GameAssets.I.Burnt;
                 r.sharedMaterials = m;
             }
             foreach (var c in Crew) c.gameObject.SetActive(false);

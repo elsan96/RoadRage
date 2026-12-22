@@ -1,70 +1,70 @@
-.root { flex-grow: 1; color: rgb(236, 226, 208); -unity-font-style: bold; }
+.root { flex-grow: 1; color: rgb(244, 237, 222); -unity-font-definition: url("Fonts/SairaCondensed-SemiBold.ttf"); letter-spacing: 0.4px; }
 .screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .hidden { display: none; }
 .row { flex-direction: row; align-items: center; }
 .panel { background-color: rgba(18, 13, 10, 0.72); border-left-width: 3px; border-left-color: rgb(217, 84, 30); padding: 8px 12px; }
 
 Label { padding: 0; margin: 0; }
-.root Button { color: rgb(236, 226, 208); background-color: rgba(40, 30, 24, 0.92); border-width: 1px; border-color: rgb(96, 72, 54); border-radius: 0; margin: 0 6px 6px 0; -unity-font-style: bold; transition-duration: 0.1s; }
+.root Button { -unity-font-definition: url("Fonts/SairaCondensed-Bold.ttf"); color: rgb(244, 237, 222); background-color: rgba(40, 30, 24, 0.92); border-width: 1px; border-color: rgb(96, 72, 54); border-radius: 0; margin: 0 6px 6px 0; transition-duration: 0.1s; }
 .root Button:hover { background-color: rgb(92, 52, 30); border-color: rgb(236, 130, 60); }
 .root Button:active { background-color: rgb(217, 84, 30); }
 .root Button:focus { border-color: rgb(236, 170, 90); }
 .root Button:disabled { opacity: 0.55; }
 
-.side { width: 500px; height: 100%; padding: 34px 38px; background-color: rgba(16, 11, 8, 0.82); border-right-width: 4px; border-right-color: rgb(217, 84, 30); justify-content: center; }
-.logo { font-size: 68px; letter-spacing: -2px; }
+.side { width: 500px; height: 100%; padding: 34px 38px; background-color: rgba(16, 11, 8, 0.90); border-right-width: 4px; border-right-color: rgb(217, 84, 30); justify-content: center; }
+.logo { font-size: 77px; letter-spacing: -2px; }
 .logo-a { color: rgb(236, 226, 208); margin-right: 16px; }
 .logo-b { color: rgb(200, 38, 24); }
-.tagline { font-size: 17px; color: rgb(217, 160, 90); margin-bottom: 14px; }
-.heading { font-size: 14px; color: rgb(236, 130, 60); margin-top: 12px; margin-bottom: 6px; }
-.options { flex-direction: row; flex-wrap: wrap; }
-.option { font-size: 14px; padding: 8px 10px; min-height: 38px; white-space: normal; max-width: 134px; }
+.tagline { font-size: 21px; color: rgb(217, 160, 90); margin-bottom: 14px; }
+.heading { font-size: 18px; color: rgb(236, 130, 60); margin-top: 12px; margin-bottom: 6px; }
+.options { flex-direction: row; align-items: stretch; }
+.option { font-size: 20px; padding: 8px 8px; min-height: 48px; white-space: normal; flex-grow: 1; flex-basis: 0; }
 .root Button.option-on { background-color: rgb(190, 70, 24); border-color: rgb(255, 190, 110); }
-.root Button.big { font-size: 24px; min-height: 58px; margin-top: 14px; background-color: rgb(200, 72, 22); border-color: rgb(255, 170, 90); }
+.root Button.big { font-size: 30px; min-height: 58px; margin-top: 14px; background-color: rgb(200, 72, 22); border-color: rgb(255, 170, 90); }
 .root Button.big:hover { background-color: rgb(232, 100, 36); }
-.mid { font-size: 17px; min-height: 44px; flex-grow: 1; flex-basis: 0; margin-top: 6px; }
-.small { font-size: 14px; min-height: 34px; padding: 6px 18px; align-self: flex-start; }
+.mid { font-size: 21px; min-height: 44px; flex-grow: 1; flex-basis: 0; margin-top: 6px; }
+.small { font-size: 18px; min-height: 34px; padding: 6px 18px; align-self: flex-start; }
 .fields { flex-wrap: nowrap; }
-.field { flex-grow: 1; flex-basis: 0; margin: 0 8px 0 0; font-size: 14px; flex-direction: column; }
-.root .unity-base-field__label { color: rgb(190, 176, 156); min-width: 70px; font-size: 14px; }
-.root .unity-base-text-field__input { background-color: rgb(30, 23, 18); border-color: rgb(96, 72, 54); color: rgb(236, 226, 208); border-radius: 0; min-height: 32px; font-size: 16px; }
-.error { color: rgb(255, 130, 96); font-size: 14px; white-space: normal; min-height: 22px; margin: 6px 0; }
+.field { flex-grow: 1; flex-basis: 0; margin: 0 8px 0 0; font-size: 18px; flex-direction: column; }
+.root .unity-base-field__label { color: rgb(190, 176, 156); min-width: 70px; font-size: 18px; }
+.root .unity-base-text-field__input { background-color: rgb(30, 23, 18); border-color: rgb(96, 72, 54); color: rgb(236, 226, 208); border-radius: 0; min-height: 32px; font-size: 20px; }
+.error { color: rgb(255, 130, 96); font-size: 18px; white-space: normal; min-height: 22px; margin: 6px 0; }
 
 .lobby { background-color: rgba(16, 11, 8, 0.80); padding: 34px 60px; align-items: center; justify-content: center; }
-.title { font-size: 50px; -unity-text-align: middle-center; }
-.subtitle { font-size: 18px; color: rgb(217, 160, 90); -unity-text-align: middle-center; margin-bottom: 16px; }
+.title { font-size: 57px; -unity-text-align: middle-center; }
+.subtitle { font-size: 22px; color: rgb(217, 160, 90); -unity-text-align: middle-center; margin-bottom: 16px; }
 .teams { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: 1240px; }
 .team-card { width: 290px; margin: 7px; padding: 10px 12px; background-color: rgba(30, 22, 17, 0.94); border-top-width: 3px; border-top-color: rgb(96, 72, 54); }
 .team-mine { border-top-color: rgb(236, 130, 60); background-color: rgba(58, 36, 22, 0.96); }
-.team-name { font-size: 19px; margin-bottom: 7px; }
-.root Button.seat { font-size: 15px; margin: 0 0 5px 0; padding: 4px 10px; min-height: 42px; -unity-text-align: middle-left; }
+.team-name { font-size: 24px; margin-bottom: 7px; }
+.root Button.seat { font-size: 20px; margin: 0 0 5px 0; padding: 4px 10px; min-height: 42px; -unity-text-align: middle-left; }
 .root Button.seat-taken { border-color: rgb(150, 116, 84); }
 .root Button.seat-mine { background-color: rgb(150, 58, 22); border-color: rgb(255, 190, 110); }
 .lobby-loadout { align-items: flex-start; margin-top: 8px; }
 .loadout-col { margin: 0 20px; }
 .lobby-start { width: 340px; }
 .results-rows { width: 860px; margin-bottom: 12px; }
-.result-row { flex-direction: row; align-items: center; background-color: rgba(30, 22, 17, 0.94); margin-bottom: 4px; padding: 9px 16px; font-size: 18px; border-left-width: 4px; border-left-color: rgba(0, 0, 0, 0); }
+.result-row { flex-direction: row; align-items: center; background-color: rgba(30, 22, 17, 0.94); margin-bottom: 4px; padding: 9px 16px; font-size: 22px; border-left-width: 4px; border-left-color: rgba(0, 0, 0, 0); }
 .result-mine { background-color: rgba(92, 46, 22, 0.96); border-left-color: rgb(255, 170, 90); }
-.result-place { width: 50px; font-size: 24px; }
+.result-place { width: 50px; font-size: 30px; }
 .result-team { width: 240px; }
-.result-cell { flex-grow: 1; flex-basis: 0; font-size: 15px; color: rgb(200, 186, 166); }
+.result-cell { flex-grow: 1; flex-basis: 0; font-size: 20px; color: rgb(200, 186, 166); }
 
 .pause { background-color: rgba(8, 5, 4, 0.72); align-items: center; justify-content: center; }
 .pause-box { width: 460px; padding: 30px; background-color: rgb(24, 18, 14); border-top-width: 4px; border-top-color: rgb(217, 84, 30); }
 .slider { margin: 6px 0; }
 
-.top-left { position: absolute; left: 28px; top: 20px; }
+.top-left { position: absolute; left: 24px; top: 20px; padding: 2px 16px 12px 16px; background-color: rgba(18, 13, 10, 0.60); border-left-width: 3px; border-left-color: rgb(217, 84, 30); }
 .place-row { align-items: flex-end; }
-.place { font-size: 84px; color: rgb(255, 236, 206); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(20, 12, 8); }
-.place-of { font-size: 30px; margin-bottom: 14px; margin-left: 6px; color: rgb(230, 210, 180); text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.8); }
-.race-time { font-size: 26px; text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.8); }
-.race-info { font-size: 14px; color: rgb(244, 200, 140); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); margin-bottom: 8px; }
-.standings { font-size: 13px; background-color: rgba(18, 13, 10, 0.6); padding: 8px 12px; align-self: flex-start; }
+.place { font-size: 95px; color: rgb(255, 236, 206); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(20, 12, 8); }
+.place-of { font-size: 34px; margin-bottom: 14px; margin-left: 6px; color: rgb(230, 210, 180); text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.8); }
+.race-time { font-size: 32px; text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.8); }
+.race-info { font-size: 18px; color: rgb(244, 200, 140); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); margin-bottom: 8px; }
+.standings { font-size: 17px; padding: 6px 0 0 0; border-top-width: 1px; border-top-color: rgba(217, 160, 90, 0.4); }
 .top-right { position: absolute; right: 24px; top: 20px; width: 260px; align-items: flex-end; }
 .mini-map { width: 230px; height: 230px; background-color: rgba(18, 13, 10, 0.62); border-width: 1px; border-color: rgba(217, 160, 90, 0.5); }
 .feed { margin-top: 10px; align-items: flex-end; width: 420px; }
-.feed-line { font-size: 14px; background-color: rgba(18, 13, 10, 0.7); padding: 4px 10px; margin-bottom: 3px; }
+.feed-line { font-size: 18px; background-color: rgba(18, 13, 10, 0.7); padding: 4px 10px; margin-bottom: 3px; }
 
 .center { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
 .crosshair { position: absolute; left: 0; top: 0; }
@@ -82,26 +82,27 @@ Label { padding: 0; margin: 0; }
 .hit-crew .hm { background-color: rgb(255, 60, 36); }
 
 .announce-box { position: absolute; left: 0; right: 0; top: 17%; align-items: center; }
-.announce { font-size: 68px; color: rgb(255, 236, 206); -unity-text-outline-width: 1.5px; -unity-text-outline-color: rgb(30, 14, 8); }
-.announce-sub { font-size: 21px; color: rgb(255, 180, 100); text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.9); }
+.announce { font-size: 77px; color: rgb(255, 236, 206); -unity-text-outline-width: 1.5px; -unity-text-outline-color: rgb(30, 14, 8); }
+.announce-sub { font-size: 26px; color: rgb(255, 180, 100); text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.9); }
 .prompt-box { position: absolute; left: 0; right: 0; bottom: 31%; align-items: center; }
-.prompt { font-size: 21px; background-color: rgba(18, 13, 10, 0.78); padding: 7px 18px; border-bottom-width: 2px; border-bottom-color: rgb(236, 130, 60); }
+.prompt { font-size: 26px; background-color: rgba(18, 13, 10, 0.78); padding: 7px 18px; border-bottom-width: 2px; border-bottom-color: rgb(236, 130, 60); }
 
 .bar { height: 10px; background-color: rgba(0, 0, 0, 0.6); overflow: hidden; }
 .fill { height: 100%; width: 100%; }
 .bottom-left { position: absolute; left: 28px; bottom: 26px; width: 330px; }
 .crew-row { margin: 4px 0; }
-.crew-name { font-size: 13px; }
+.crew-name { font-size: 17px; }
 .crew-bar { margin-top: 3px; }
 .crew-fill { background-color: rgb(140, 190, 96); }
 .crew-down { background-color: rgb(224, 60, 34); }
-.crew-state { position: absolute; right: 0; top: 0; font-size: 13px; color: rgb(244, 200, 140); }
-.bottom-center { position: absolute; left: 50%; bottom: 20px; width: 520px; translate: -50% 0; align-items: center; }
-.speed-row { align-items: flex-end; }
-.speed { font-size: 58px; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.9); }
-.unit { font-size: 16px; margin: 0 0 12px 6px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); }
-.hull-panel { width: 100%; border-left-width: 0; border-bottom-width: 3px; border-bottom-color: rgb(217, 84, 30); }
-.bar-label { font-size: 12px; color: rgb(244, 200, 140); margin-bottom: 3px; }
+.crew-state { position: absolute; right: 0; top: 0; font-size: 17px; color: rgb(244, 200, 140); }
+.bottom-center { position: absolute; left: 50%; bottom: 14px; width: 640px; translate: -50% 0; align-items: center; }
+.dash { width: 100%; border-left-width: 0; border-bottom-width: 3px; border-bottom-color: rgb(217, 84, 30); padding: 6px 16px 8px 8px; }
+.speed-box { width: 132px; align-items: center; margin-right: 12px; }
+.dash-bars { flex-grow: 1; flex-basis: 0; }
+.speed { font-size: 76px; margin: -14px 0 -16px 0; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.9); }
+.unit { font-size: 18px; color: rgb(244, 200, 140); letter-spacing: 2px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); }
+.bar-label { font-size: 17px; color: rgb(244, 200, 140); margin-bottom: 3px; }
 .hull-bar { height: 15px; }
 .hull-fill { background-color: rgb(217, 120, 50); }
 .hull-burning { background-color: rgb(236, 40, 24); }
@@ -109,54 +110,62 @@ Label { padding: 0; margin: 0; }
 .nitro-fill { background-color: rgb(40, 140, 220); }
 .nitro-on { background-color: rgb(140, 220, 255); }
 .parts { justify-content: space-between; margin-top: 7px; }
-.part { font-size: 12px; color: rgb(150, 200, 110); }
+.part { font-size: 17px; color: rgb(150, 200, 110); }
 .part-hurt { color: rgb(244, 180, 60); }
 .part-dead { color: rgb(236, 56, 34); -unity-text-outline-width: 0.4px; -unity-text-outline-color: rgb(236, 56, 34); }
 .hint, .race-info, .items, .crew-name, .standings, .hint { white-space: pre; }
-.hint { font-size: 13px; margin-top: 6px; color: rgb(230, 214, 190); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
+.hint { font-size: 17px; margin-top: 5px; color: rgb(230, 214, 190); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
 .bottom-right { position: absolute; right: 28px; bottom: 26px; align-items: flex-end; }
 .item-row { margin-bottom: 6px; }
-.items { font-size: 15px; }
+.items { font-size: 20px; }
 .weapon-panel { width: 250px; }
-.weapon-name { font-size: 15px; color: rgb(244, 200, 140); }
+.weapon-name { font-size: 20px; color: rgb(244, 200, 140); }
 .ammo-row { align-items: flex-end; }
-.ammo { font-size: 42px; }
-.reserve { font-size: 20px; margin: 0 0 8px 8px; color: rgb(190, 176, 156); }
+.ammo { font-size: 48px; }
+.reserve { font-size: 25px; margin: 0 0 8px 8px; color: rgb(190, 176, 156); }
 .heat-bar { margin-top: 4px; }
 .heat-fill { background-color: rgb(236, 70, 30); }
 
 .downed { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(110, 10, 4, 0.34); align-items: center; justify-content: center; }
-.downed-text { font-size: 38px; margin-top: 120px; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.9); }
+.downed-text { font-size: 43px; margin-top: 120px; text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.9); }
 .marker { position: absolute; left: 0; top: 0; width: 120px; margin-left: -60px; align-items: center; }
-.marker-name { font-size: 12px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
+.marker-name { font-size: 17px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
 .marker-bar { width: 74px; height: 5px; margin-top: 2px; background-color: rgba(0, 0, 0, 0.7); }
 .marker-fill { height: 100%; background-color: rgb(224, 74, 40); }
 .goal { position: absolute; left: 0; top: 0; width: 140px; margin-left: -70px; margin-top: -8px; align-items: center; }
 .goal-diamond { width: 15px; height: 15px; rotate: 45deg; background-color: rgb(255, 140, 40); border-width: 2px; border-color: rgb(30, 14, 8); }
-.goal-text { font-size: 13px; margin-top: 7px; -unity-text-align: upper-center; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
-.rooms { position: absolute; right: 0; top: 0; bottom: 0; width: 560px; padding: 30px 34px; background-color: rgba(16, 11, 8, 0.82); border-left-width: 4px; border-left-color: rgb(217, 84, 30); justify-content: center; }
+.goal-text { font-size: 17px; margin-top: 7px; -unity-text-align: upper-center; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); }
+.rooms { position: absolute; right: 0; top: 0; bottom: 0; width: 560px; padding: 30px 34px; background-color: rgba(16, 11, 8, 0.90); border-left-width: 4px; border-left-color: rgb(217, 84, 30); justify-content: center; }
 .rooms-head { justify-content: space-between; margin-top: 6px; }
-.root Button.tiny { font-size: 13px; min-height: 26px; padding: 2px 12px; margin: 0; }
+.root Button.tiny { font-size: 17px; min-height: 26px; padding: 2px 12px; margin: 0; }
 .name-field { flex-grow: 0; flex-shrink: 0; flex-basis: auto; margin-top: 12px; }
 .map-picker { flex-direction: row; align-items: center; background-color: rgba(30, 22, 17, 0.94); }
 .map-image { width: 240px; height: 135px; background-color: rgb(40, 30, 24); -unity-background-scale-mode: scale-and-crop; }
 .map-text { flex-grow: 1; flex-basis: 0; padding: 4px 12px; }
-.map-title { font-size: 21px; white-space: normal; }
-.map-blurb { font-size: 13px; color: rgb(200, 186, 166); white-space: normal; margin: 3px 0 8px 0; -unity-font-style: normal; }
-.map-count { font-size: 14px; color: rgb(217, 160, 90); margin: 0 10px; min-width: 52px; -unity-text-align: middle-center; }
-.root Button.map-step { font-size: 18px; min-height: 32px; width: 42px; margin: 0; }
+.map-title { font-size: 26px; white-space: normal; }
+.map-blurb { font-size: 17px; color: rgb(200, 186, 166); white-space: normal; margin: 3px 0 8px 0; -unity-font-definition: url("Fonts/SairaCondensed-Medium.ttf"); }
+.map-count { font-size: 18px; color: rgb(217, 160, 90); margin: 0 10px; min-width: 52px; -unity-text-align: middle-center; }
+.root Button.map-step { font-size: 22px; min-height: 32px; width: 42px; margin: 0; }
 .room-list { height: 300px; background-color: rgba(8, 5, 4, 0.55); padding: 4px; }
-.room-empty { font-size: 14px; color: rgb(170, 156, 138); white-space: normal; padding: 14px; -unity-font-style: normal; }
+.room-empty { font-size: 18px; color: rgb(170, 156, 138); white-space: normal; padding: 14px; -unity-font-definition: url("Fonts/SairaCondensed-Medium.ttf"); }
 .root Button.room-row { flex-direction: row; align-items: center; margin: 0 0 4px 0; padding: 7px 12px; min-height: 46px; }
-.room-name { flex-grow: 1; flex-basis: 0; font-size: 16px; -unity-text-align: middle-left; overflow: hidden; }
-.room-map { width: 150px; font-size: 13px; color: rgb(217, 160, 90); -unity-text-align: middle-left; }
-.room-count { width: 76px; font-size: 14px; -unity-text-align: middle-right; }
+.room-name { flex-grow: 1; flex-basis: 0; font-size: 20px; -unity-text-align: middle-left; overflow: hidden; }
+.room-map { width: 150px; font-size: 17px; color: rgb(217, 160, 90); -unity-text-align: middle-left; }
+.room-count { width: 76px; font-size: 18px; -unity-text-align: middle-right; }
 .code-field { margin-right: 8px; min-height: 48px; }
-.code-field .unity-base-text-field__input { font-size: 24px; min-height: 44px; -unity-text-align: middle-center; letter-spacing: 6px; }
+.code-field .unity-base-text-field__input { font-size: 30px; min-height: 44px; -unity-text-align: middle-center; letter-spacing: 6px; }
 .code-join { flex-grow: 0; flex-basis: 150px; }
 .lobby-room { margin-bottom: 8px; align-items: stretch; }
 .room-card { width: 260px; margin-right: 12px; padding: 10px 16px; align-items: center; justify-content: center; background-color: rgba(30, 22, 17, 0.94); border-top-width: 3px; border-top-color: rgb(217, 84, 30); }
-.room-kind { font-size: 14px; color: rgb(217, 160, 90); }
-.room-code { font-size: 44px; letter-spacing: 6px; color: rgb(255, 236, 206); }
+.room-kind { font-size: 18px; color: rgb(217, 160, 90); }
+.room-code { font-size: 50px; letter-spacing: 6px; color: rgb(255, 236, 206); }
 .lobby-map { width: 620px; }
 .loading { background-color: rgb(16, 11, 8); align-items: center; justify-content: center; }
+
+/* headline weights */
+.logo, .title, .place, .announce, .speed, .ammo, .room-code, .map-title, .result-place { -unity-font-definition: url("Fonts/SairaCondensed-ExtraBold.ttf"); }
+.heading, .team-name, .weapon-name, .race-time, .marker-name, .goal-text, .root Button.big { -unity-font-definition: url("Fonts/SairaCondensed-Bold.ttf"); }
+.heading { letter-spacing: 1.6px; }
+.root Button.big { letter-spacing: 2px; }
+.logo { font-size: 104px; letter-spacing: 0; margin-top: -26px; margin-bottom: -18px; }
+.marker-name { padding: 1px 7px; background-color: rgba(12, 9, 7, 0.62); }

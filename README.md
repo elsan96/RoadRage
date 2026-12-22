@@ -48,9 +48,12 @@ The Wasteland، Frostbite Pass، White Salt، Ashfall، Red Mesa، Rust Harbor،
 
 URP، Netcode for GameObjects و Unity Transport (آنلاین)، Multiplayer Services (روم اینترنتی)، Cinemachine (دوربین)، Splines (مسیرها)، Input System، UI Toolkit (منو و HUD)، Terrain، WheelCollider و PhysX (رانندگی)، Particle System، Post Processing.
 
-## تکسچرهای زمین
+## منبع مدل‌ها، تکسچرها و فونت
 
-تکسچرهای زمین، سنگ و آسفالت از عکس‌های سایت [Poly Haven](https://polyhaven.com/license) با مجوز CC0 ساخته شده‌اند. نام هر تکسچر در `ArtSource/build_ground.py` نوشته شده است.
+- **Poly Haven (مجوز [CC0](https://polyhaven.com/license)):** جنس زمین، سنگ، آسفالت، فلز، زنگ و چوب، ۱۳ آسمان، سنگ‌ها، شاخه درخت‌ها، بوته‌ها، بشکه، مانع بتنی، لاستیک و تفنگ. نام هر کدام در اسکریپت‌های `ArtSource` نوشته شده است.
+- **Blender Studio Human Base Meshes (مجوز CC0):** بدن سرنشین‌ها. لباس، ماسک و تجهیزات در `ArtSource/build_crew.py` ساخته شده است.
+- **فونت Saira Condensed از Omnibus-Type (مجوز SIL OFL 1.1):** متن مجوز در `Assets/RoadRage/UI/Fonts/OFL.txt` است.
+- ماشین‌ها، ساختمان‌ها، دود و آتش با Blender برای همین بازی ساخته شده‌اند.
 
 ## تصمیم‌هایی که در سند نبود
 

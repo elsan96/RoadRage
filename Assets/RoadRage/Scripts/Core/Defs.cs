@@ -95,7 +95,7 @@ namespace RoadRage
             Hex(0xD9541E), Hex(0x6E8F3A), Hex(0x3F7FA6), Hex(0xD8C79A), Hex(0x4A4A52), Hex(0xD9A021), Hex(0x8E2F2B), Hex(0x6B4A8C)
         };
 
-        public static string Hud(int team, string text) => $"<color=#{ColorUtility.ToHtmlStringRGB(Color.Lerp(Colors[team], Color.white, .25f))}>{text}</color>";
+        public static string Hud(int team, string text) => $"<color=#{ColorUtility.ToHtmlStringRGB(Color.Lerp(Colors[team], Color.white, Mathf.Lerp(.62f, .25f, (Colors[team].maxColorComponent - .3f) / .5f)))}>{text}</color>";
 
         static Color Hex(int v) => new((v >> 16 & 255) / 255f, (v >> 8 & 255) / 255f, (v & 255) / 255f);
     }

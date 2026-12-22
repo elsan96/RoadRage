@@ -159,7 +159,10 @@ if __name__ == "__main__":
     x = 0; objs = []
     for name, part in env.items():
         part.name = name; soft = name in ("Pine_A", "Pine_B", "BroadTree", "Fern", "GrassTuft", "IceSpike")
-        o = part.finish(0 if soft else .02, 60 if soft and name != "IceSpike" else 32); export(os.path.join(OUT, name + ".fbx"), [o]); print("TRIS", name, tris([o]))
+        o = part.finish(0 if soft else .02, 60 if soft and name != "IceSpike" else 32)
+        if not soft or name == "IceSpike":      # the plants come from build_nature.py (scans)
+            export(os.path.join(OUT, name + ".fbx"), [o])
+        print("TRIS", name, tris([o]))
         half = max(o.dimensions.x / 2, .5); x += half + 1.2; o.location = U((x, 0, 0)); x += half; objs.append(o)
     if len(ARGS) > 1:
         studio(objs, ARGS[1], (x / 2, 16, 62), (x / 2, 4.5, 0), (1800, 560))

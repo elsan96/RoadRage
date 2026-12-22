@@ -176,7 +176,12 @@ namespace RoadRage.Tests
             var turned = new float[2]; var slid = new float[2];
             for (int run = 0; run < 2; run++)
             {
-                if (run == 1) { v.Health.Damage(VehiclePart.FrontTires, 400, null); v.Health.Damage(VehiclePart.RearTires, 400, null); Assert.IsTrue(v.Health.Broken(VehiclePart.RearTires)); }
+                if (run == 1)
+                {
+                    // the class is random and a Juggernaut shrugs off a lot, so keep hitting until the tires are gone
+                    foreach (var tire in new[] { VehiclePart.FrontTires, VehiclePart.RearTires }) for (int k = 0; k < 30 && !v.Health.Broken(tire); k++) v.Health.Damage(tire, 100, null);
+                    Assert.IsTrue(v.Health.Broken(VehiclePart.FrontTires) && v.Health.Broken(VehiclePart.RearTires));
+                }
                 Place(v, r.At(60) + Vector3.up * .5f, Quaternion.LookRotation(r.Direction(20)));
                 float end = Time.time + 6, yaw = v.transform.eulerAngles.y;
                 while (Time.time < end)
