@@ -15,6 +15,7 @@ namespace RoadRage
         int _stuckCount;
         float _bestAt, _bestTime, _resetUntil;
         bool _wantNitro;
+        Pickup _heal;
 
         // gunners
         readonly TeamVehicle[] _target = new TeamVehicle[3];
@@ -109,6 +110,8 @@ namespace RoadRage
             float lane = Mathf.Clamp((_lane + Mathf.Sin(Time.time * .21f + _lanePhase) * .4f) * room * .7f + _avoid, -room - 1.5f, room + 1.5f);
             target += right * lane;
 
+            if (_heal && _heal.Available.Value && transform.InverseTransformPoint(_heal.transform.position).z is > 3 and var gap && gap < look + 12) target = _heal.transform.position;
+
             var local = transform.InverseTransformPoint(target);
             float angle = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
             o.Steer = Mathf.Clamp(angle / 17, -1, 1);
@@ -149,8 +152,26 @@ namespace RoadRage
             o.AimPoint = target;
         }
 
+        /// The nearest item ahead that this machine or its crew needs.
+        void FindHeal(float speed)
+        {
+            _heal = null;
+            bool car = _v.Health.Burning.Value || _v.Health.Hull.Value < .7f, crew = false;
+            for (int i = 0; i < 3; i++) crew |= _v.Crew.IsActive((SeatRole)i) && _v.Crew.Get((SeatRole)i).Health < 60;
+            if (!car && !crew) return;
+            float best = 25 + speed * 1.2f;
+            foreach (var p in Pickup.All)
+            {
+                if (!p.Available.Value || !(car && p.Type.Value == PickupType.Repair || crew && p.Type.Value == PickupType.Medkit)) continue;
+                var l = transform.InverseTransformPoint(p.transform.position);
+                if (l.z < 5 || l.z > best || Mathf.Abs(l.x) > l.z * .35f || Mathf.Abs(l.y) > 6) continue;
+                best = l.z; _heal = p;
+            }
+        }
+
         void Scan(float speed)
         {
+            FindHeal(speed);
             float push = 0;
             foreach (var other in TeamVehicle.All)
             {

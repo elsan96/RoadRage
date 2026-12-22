@@ -152,6 +152,7 @@ namespace RoadRage.EditorTools
             Lit("GlowAmmo", null, 1, C(.9f, .55f, .1f), 0, .6f, 1, C(1f, .5f, .05f) * 2.4f);
             Lit("GlowArmor", null, 1, C(.7f, .75f, .8f), .3f, .7f, 1, C(.7f, .8f, .9f) * 1.5f);
             Lit("GlowEMP", null, 1, C(.5f, .2f, .9f), 0, .6f, 1, C(.5f, .16f, 1f) * 3.2f);
+            Lit("GlowMedkit", null, 1, C(.9f, .04f, .07f), 0, .6f, 1, C(1f, .02f, .05f) * 2.2f);
             Lit("GlowMine", null, 1, C(.9f, .08f, .05f), 0, .6f, 1, C(1f, .06f, .03f) * 3);
             Lit("Leaf", null, 1, C(.30f, .42f, .16f), 0, .25f);
             Lit("Ice", null, 1, C(.62f, .82f, .95f), 0, .85f, 1, C(.04f, .09f, .13f));

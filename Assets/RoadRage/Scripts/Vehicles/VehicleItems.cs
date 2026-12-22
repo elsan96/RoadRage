@@ -25,6 +25,7 @@ namespace RoadRage
             {
                 case PickupType.Nitro: _v.Nitro.Add(cfg.NitroPickup); break;
                 case PickupType.Repair: _v.Health.Repair(cfg.RepairAmount); break;
+                case PickupType.Medkit: _v.Crew.Heal(cfg.MedkitAmount); break;
                 case PickupType.Ammo: _v.Weapons.Resupply(); break;
                 case PickupType.Armor: _v.Health.Boost(cfg.ArmorBoostTime); break;
                 case PickupType.EMP: Emps.Value = (byte)Mathf.Min(cfg.MaxEmp, Emps.Value + 1); break;

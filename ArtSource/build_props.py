@@ -295,7 +295,15 @@ def crate(kind):
     if kind == "Nitro":
         p.cyl((0, -.36, 0), (0, .16, 0), .19, None, g, 16); p.ball((0, .16, 0), .19, g, (1, .7, 1), 16, 8); p.cyl((0, .26, 0), (0, .42, 0), .06, None, "Metal", 10); p.box((0, .42, 0), (.24, .05, .08), "Metal")
     elif kind == "Repair":
-        p.box((0, 0, 0), (.62, .20, .20), g); p.box((0, 0, 0), (.20, .62, .20), g)
+        # a wrench: the machine's own item, so it cannot be mistaken for the medkit
+        p.box((0, 0, 0), (.13, .46, .12), g); p.ring((0, -.31, 0), (0, 0, 1), .11, .05, g, 18, 8)
+        p.box((-.13, .32, 0), (.10, .20, .13), g, rot=(0, 0, 8)); p.box((.13, .32, 0), (.10, .20, .13), g, rot=(0, 0, -8)); p.box((0, .22, 0), (.34, .11, .13), g)
+    elif kind == "Medkit":
+        p.box((0, -.03, 0), (.74, .56, .34), "White"); p.box((0, .30, 0), (.26, .10, .10), "DarkMetal")
+        for z in (-.18, .18):
+            p.box((0, -.03, z), (.36, .13, .03), g); p.box((0, -.03, z), (.13, .36, .03), g)
+        for x in (-.38, .38):
+            p.box((x, -.03, 0), (.03, .13, .24), g); p.box((x, -.03, 0), (.03, .36, .09), g)
     elif kind == "Ammo":
         for x in (-.22, 0, .22):
             p.cyl((x, -.34, 0), (x, .12, 0), .085, None, g, 12); p.cyl((x, .12, 0), (x, .36, 0), .085, .015, "Metal", 12)
@@ -351,7 +359,7 @@ if __name__ == "__main__":
         "CheckpointGate": gate("CheckpointGate", 13, 8.5, False), "FinishGate": gate("FinishGate", 13, 10, True),
         "Mine": mine(), "Rocket": rocket(),
     }
-    for k in ("Nitro", "Repair", "Ammo", "Armor", "EMP", "Mine"):
+    for k in ("Nitro", "Repair", "Ammo", "Armor", "EMP", "Mine", "Medkit"):
         env["Pickup_" + k] = crate(k)
     natural = ("Rock", "Mesa", "Dry", "Dead")
     x, objs, place = 0, [], {}

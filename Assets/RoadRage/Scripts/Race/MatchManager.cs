@@ -260,6 +260,9 @@ namespace RoadRage
         public void PartBrokenRpc(int team, VehiclePart part) => UI.GameUI.I.OnPartBroken(team, part);
 
         [Rpc(SendTo.ClientsAndHost)]
+        public void FireRpc(int team) => UI.GameUI.I.OnFire(team);
+
+        [Rpc(SendTo.ClientsAndHost)]
         public void PickupRpc(int team, PickupType type, Vector3 pos)
         {
             Fx.Play(FxId.PickupGet, pos + Vector3.up * 1.3f);

@@ -44,6 +44,18 @@ namespace RoadRage.UI
             var me = PlayerSession.Local ? PlayerSession.Local.Vehicle : null;
             foreach (var k in track.Checkpoints)
                 Dot(p, Map(k.transform.position, b), me && me.IsSpawned && NextOf(me) == k.Index ? 6 : 4, Color.black, me && NextOf(me) == k.Index ? new Color(1, .55f, .1f) : Color.white);
+            foreach (var k in Pickup.All)
+            {
+                if (!k.Available.Value || k.Type.Value is not (PickupType.Repair or PickupType.Medkit)) continue;
+                // green cross: car, white cross: crew
+                var at = Map(k.transform.position, b);
+                foreach (var pass in new[] { 0, 1 })
+                {
+                    float r = pass == 0 ? 5 : 4;
+                    p.strokeColor = pass == 0 ? Color.black : k.Type.Value == PickupType.Repair ? new Color(.25f, 1, .3f) : Color.white; p.lineWidth = pass == 0 ? 5 : 2.5f;
+                    p.BeginPath(); p.MoveTo(at - Vector2.right * r); p.LineTo(at + Vector2.right * r); p.MoveTo(at - Vector2.up * r); p.LineTo(at + Vector2.up * r); p.Stroke();
+                }
+            }
             foreach (var v in TeamVehicle.All)
             {
                 if (v == me || v.Health.IsDestroyed || v.Team.Value < 0) continue;

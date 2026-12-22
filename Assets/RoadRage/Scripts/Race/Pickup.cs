@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -6,9 +7,11 @@ namespace RoadRage
     /// Fixed spot, changing contents: teams can learn where to go but not exactly what they get.
     public class Pickup : NetworkBehaviour
     {
+        public static readonly List<Pickup> All = new();
+
         [Tooltip("What this spot can offer (server only); one is picked each time it refills")]
         public PickupType[] Possible = { PickupType.Nitro };
-        public GameObject[] Visuals = new GameObject[6];
+        public GameObject[] Visuals = new GameObject[7];
         public Transform Spinner;
 
         public readonly NetworkVariable<PickupType> Type = new();
@@ -18,11 +21,14 @@ namespace RoadRage
 
         public override void OnNetworkSpawn()
         {
+            All.Add(this);
             Type.OnValueChanged += (_, _) => Refresh();
             Available.OnValueChanged += (_, _) => Refresh();
             if (IsServer) Refill();
             Refresh();
         }
+
+        public override void OnNetworkDespawn() => All.Remove(this);
 
         public void Refill()
         {

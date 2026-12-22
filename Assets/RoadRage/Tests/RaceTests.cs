@@ -167,6 +167,75 @@ namespace RoadRage.Tests
             Assert.AreEqual(0, TeamVehicle.All.Count);
         }
 
+        /// Shredded tires and a nearly dead machine must steer exactly like a healthy one.
+        [UnityTest, Timeout(120000)]
+        public IEnumerator DamageKeepsHandling()
+        {
+            yield return StartRace(SeatRole.Shooter, false);
+            var v = TeamVehicle.OfTeam(2); var r = RaceTrack.I.Routes[0];
+            var turned = new float[2]; var slid = new float[2];
+            for (int run = 0; run < 2; run++)
+            {
+                if (run == 1) { v.Health.Damage(VehiclePart.FrontTires, 400, null); v.Health.Damage(VehiclePart.RearTires, 400, null); Assert.IsTrue(v.Health.Broken(VehiclePart.RearTires)); }
+                Place(v, r.At(60) + Vector3.up * .5f, Quaternion.LookRotation(r.Direction(20)));
+                float end = Time.time + 6, yaw = v.transform.eulerAngles.y;
+                while (Time.time < end)
+                {
+                    float left = end - Time.time;
+                    v.Crew.SetBotInput(SeatRole.Driver, new SeatInput { Throttle = 1, Steer = left > 2 ? 0 : left > 1 ? .8f : -.8f });
+                    yield return new WaitForFixedUpdate();
+                    float now = v.transform.eulerAngles.y;
+                    turned[run] += Mathf.Abs(Mathf.DeltaAngle(yaw, now)); yaw = now;
+                    if (v.Body.linearVelocity.magnitude > 5) slid[run] = Mathf.Max(slid[run], Vector3.Angle(Vector3.ProjectOnPlane(v.Body.linearVelocity, Vector3.up), v.transform.forward));
+                }
+                v.Crew.SetBotInput(SeatRole.Driver, default);
+            }
+            Debug.Log($"[Test] healthy turned {turned[0]:0} slid {slid[0]:0}, shredded turned {turned[1]:0} slid {slid[1]:0}");
+            Assert.That(turned[1], Is.EqualTo(turned[0]).Within(12)); Assert.That(slid[1], Is.EqualTo(slid[0]).Within(8));
+        }
+
+        /// A badly hit machine burns until a repair kit puts it out; medkits heal people and nothing else.
+        [UnityTest, Timeout(120000)]
+        public IEnumerator FireAndHealing()
+        {
+            yield return StartRace(SeatRole.Shooter, false);
+            var cfg = GameConfig.I; var v = TeamVehicle.OfTeam(3); float full = v.Spec.Health;
+            foreach (var type in new[] { PickupType.Repair, PickupType.Medkit })
+                Assert.GreaterOrEqual(RaceTrack.I.Pickups.Count(q => q.Possible.Length == 1 && q.Possible[0] == type), RaceTrack.I.Checkpoints.Length, "too few " + type);
+
+            v.Health.Damage(VehiclePart.Armor, 20, null);
+            Assert.IsFalse(v.Health.Burning.Value, "a scratch started a fire");
+            while (v.Health.HullPoints > full * cfg.BurnBelow) v.Health.Damage(VehiclePart.Armor, 40, null);
+            Assert.IsTrue(v.Health.Burning.Value);
+            float hull = v.Health.HullPoints;
+            yield return new WaitForSeconds(3);
+            Assert.That(hull - v.Health.HullPoints, Is.InRange(full * cfg.BurnPerSecond * 2.5f, full * cfg.BurnPerSecond * 3.5f));
+
+            IEnumerator Take(PickupType type)
+            {
+                var p = Pickup.All.First(q => q.Available.Value && q.Type.Value == type);
+                Place(v, p.transform.position + Vector3.up * .4f, Quaternion.identity);
+                yield return new WaitForSeconds(.4f);
+                Assert.IsFalse(p.Available.Value, type + " was not collected");
+            }
+
+            v.Health.Damage(VehiclePart.Gunner, 70, null);
+            Assert.AreEqual(30, v.Crew.Get(SeatRole.Gunner).Health);
+            hull = v.Health.HullPoints;
+            yield return Take(PickupType.Medkit);
+            Assert.AreEqual(80, v.Crew.Get(SeatRole.Gunner).Health); Assert.IsTrue(v.Health.Burning.Value); Assert.Less(v.Health.HullPoints, hull);
+            hull = v.Health.HullPoints;
+            yield return Take(PickupType.Repair);
+            Assert.IsFalse(v.Health.Burning.Value); Assert.Greater(v.Health.HullPoints, hull); Assert.AreEqual(80, v.Crew.Get(SeatRole.Gunner).Health);
+            hull = v.Health.HullPoints;
+            yield return new WaitForSeconds(1);
+            Assert.AreEqual(hull, v.Health.HullPoints, .01f);
+
+            // left alone, the fire finishes the machine
+            v.Health.Damage(VehiclePart.FuelTank, 20, null);
+            while (v.Health.HullPoints > full * .05f) v.Health.Damage(VehiclePart.Armor, 20, null);
+            yield return Until(() => v.Health.IsDestroyed, 20, "burning down");
+        }
         /// Every map must be finishable: all sections connect and no bend, slope or prop stops the bots.
         [UnityTest, Timeout(240000)]
         public IEnumerator BotsFinishAFullRace([NUnit.Framework.Range(0, 11)] int map)

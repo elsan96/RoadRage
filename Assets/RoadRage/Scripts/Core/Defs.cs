@@ -7,7 +7,7 @@ namespace RoadRage
     public enum SeatRole : byte { Driver, Gunner, Shooter }
     public enum CrewState : byte { Active, Downed, Reviving, Dead, Eliminated }
     public enum VehicleClass : byte { Scout, Warrior, Juggernaut }
-    public enum PickupType : byte { Nitro, Repair, Ammo, Armor, EMP, Mine }
+    public enum PickupType : byte { Nitro, Repair, Ammo, Armor, EMP, Mine, Medkit }
     public enum WeaponId : byte { MachineGun, RocketLauncher, AssaultRifle, Shotgun, SniperRifle }
     public enum RouteKind : byte { Highway, Canyon, Industrial, Settlement, Shortcut }
     public enum MatchPhase : byte { Lobby, Preparation, Countdown, Racing, CriticalRace, Finished, Results }

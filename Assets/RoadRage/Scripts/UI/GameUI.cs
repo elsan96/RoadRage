@@ -257,11 +257,16 @@ namespace RoadRage.UI
             if (Mine(team)) Announce($"{PartName(part)} DESTROYED", PartEffect(part), 2);
         }
 
+        public void OnFire(int team)
+        {
+            if (Mine(team)) Announce("ON FIRE", "Losing health every second. Grab a green repair kit!", 2.5f);
+        }
+
         public void OnPickup(int team, PickupType t)
         {
             if (Mine(team)) Prompt(t switch
             {
-                PickupType.Nitro => "+ NITRO", PickupType.Repair => "+ REPAIR KIT", PickupType.Ammo => "+ AMMO",
+                PickupType.Nitro => "+ NITRO", PickupType.Repair => "+ CAR REPAIRED", PickupType.Medkit => "+ CREW HEALED", PickupType.Ammo => "+ AMMO",
                 PickupType.Armor => "+ ARMOR PLATE", PickupType.EMP => "+ EMP (shooter: Q)", _ => "+ MINE (shooter: E)"
             });
         }
@@ -280,8 +285,8 @@ namespace RoadRage.UI
 
         static string PartEffect(VehiclePart p) => p switch
         {
-            VehiclePart.Engine => "Acceleration and top speed reduced", VehiclePart.FrontTires => "Steering damaged", VehiclePart.RearTires => "Traction lost",
-            VehiclePart.Turret => "Turret slow and inaccurate", VehiclePart.Armor => "Taking more damage", _ => "On fire! Find a repair kit"
+            VehiclePart.Engine => "Acceleration and top speed reduced", VehiclePart.FrontTires or VehiclePart.RearTires => "Top speed reduced",
+            VehiclePart.Turret => "Turret slow and inaccurate", VehiclePart.Armor => "Taking more damage", _ => "Burning twice as fast"
         };
 
         // ---------------------------------------------------------------- per frame
@@ -369,7 +374,8 @@ namespace RoadRage.UI
             L("speed").text = Mathf.RoundToInt(Mathf.Abs(v.ForwardSpeed) * 3.6f).ToString();
             Fill("hullFill", v.Health.Hull.Value); Fill("nitroFill", v.Nitro.Amount.Value / GameConfig.I.NitroCapacity);
             Q<VisualElement>("nitroFill").EnableInClassList("nitro-on", v.Nitro.Active.Value);
-            L("hullText").text = v.Health.IsCritical ? "CRITICAL" : v.Items.EmpActive ? "SYSTEMS DOWN" : v.Health.ArmorBoost.Value ? "ARMOR PLATED" : "HULL";
+            L("hullText").text = v.Health.IsCritical ? "CRITICAL" : v.Health.Burning.Value ? "ON FIRE" : v.Items.EmpActive ? "SYSTEMS DOWN" : v.Health.ArmorBoost.Value ? "ARMOR PLATED" : "HULL";
+            Q<VisualElement>("hullFill").EnableInClassList("hull-burning", v.Health.Burning.Value && Time.time % .6f < .3f);
             var parts = v.Health.Parts.Value;
             for (int i = 0; i < VehicleHealth.PartCount; i++)
             {

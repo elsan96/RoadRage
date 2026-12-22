@@ -91,6 +91,20 @@ namespace RoadRage
             CheckAbandoned();
         }
 
+        /// Medkit: everyone still on their feet gets health back. Downed players need a revive.
+        public void Heal(float fraction)
+        {
+            float full = GameConfig.I.CrewHealth;
+            for (int i = 0; i < Members.Count; i++)
+            {
+                var m = Members[i];
+                if (m.State != CrewState.Active) continue;
+                _health[i] = Mathf.Min(full, _health[i] + full * fraction);
+                m.Health = (byte)Mathf.CeilToInt(_health[i] / full * 100);
+                Members[i] = m;
+            }
+        }
+
         void Kill(int i, ref CrewNet m, TeamVehicle attacker)
         {
             m.State = CrewState.Dead; m.ReviveProgress = 0; m.Health = 0;

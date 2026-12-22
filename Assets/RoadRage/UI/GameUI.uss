@@ -104,6 +104,7 @@ Label { padding: 0; margin: 0; }
 .bar-label { font-size: 12px; color: rgb(244, 200, 140); margin-bottom: 3px; }
 .hull-bar { height: 15px; }
 .hull-fill { background-color: rgb(217, 120, 50); }
+.hull-burning { background-color: rgb(236, 40, 24); }
 .nitro-bar { height: 8px; margin-top: 5px; }
 .nitro-fill { background-color: rgb(40, 140, 220); }
 .nitro-on { background-color: rgb(140, 220, 255); }

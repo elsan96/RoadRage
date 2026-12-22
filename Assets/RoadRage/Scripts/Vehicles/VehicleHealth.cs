@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace RoadRage
 {
-    /// Vehicle health plus independent part health, and the critical > explosion > elimination sequence.
+    /// Vehicle health plus independent part health, fire, and the critical > explosion > elimination sequence.
     public class VehicleHealth : NetworkBehaviour
     {
         public const int PartCount = 6;
@@ -32,6 +32,7 @@ namespace RoadRage
         public readonly NetworkVariable<PartsNet> Parts = new(new PartsNet { Engine = 100, Front = 100, Rear = 100, Turret = 100, Armor = 100, Fuel = 100 });
         public readonly NetworkVariable<bool> Critical = new();
         public readonly NetworkVariable<bool> Destroyed = new();
+        public readonly NetworkVariable<bool> Burning = new();
         public readonly NetworkVariable<bool> ArmorBoost = new();
 
         public bool IsCritical => Critical.Value;
@@ -82,6 +83,11 @@ namespace RoadRage
             _parts[i] = Mathf.Max(0, _parts[i] - amount);
             if (wasWhole && _parts[i] <= 0) MatchManager.I.PartBrokenRpc(_v.Team.Value, part);
             HitHull(amount * ToHull[i]);
+            if (!Burning.Value && !IsCritical && (_hull < _v.Spec.Health * GameConfig.I.BurnBelow || _parts[(int)VehiclePart.FuelTank] <= 0))
+            {
+                Burning.Value = true;
+                MatchManager.I.FireRpc(_v.Team.Value);
+            }
             Publish();
         }
 
@@ -95,9 +101,11 @@ namespace RoadRage
             _explodeAt = Time.time + GameConfig.I.CriticalDuration;
         }
 
+        /// Mends hull and parts and puts the fire out.
         public void Repair(float fraction)
         {
             if (IsCritical || IsDestroyed) return;
+            Burning.Value = false;
             _hull = Mathf.Min(_v.Spec.Health, _hull + _v.Spec.Health * fraction);
             for (int i = 0; i < PartCount; i++) _parts[i] = Mathf.Min(_v.Spec.PartHealth[i], _parts[i] + _v.Spec.PartHealth[i] * (fraction + .15f));
             Publish();
@@ -114,7 +122,11 @@ namespace RoadRage
             bool boosted = Time.time < _boostUntil;
             if (ArmorBoost.Value != boosted) ArmorBoost.Value = boosted;
             if (!_v.CanAct) return;
-            if (_parts[(int)VehiclePart.FuelTank] <= 0) { HitHull(GameConfig.I.FuelFirePerSecond * Time.fixedDeltaTime); Publish(); }
+            if (Burning.Value && !IsCritical)
+            {
+                HitHull(_v.Spec.Health * GameConfig.I.BurnPerSecond * (_parts[(int)VehiclePart.FuelTank] <= 0 ? 2 : 1) * Time.fixedDeltaTime);
+                Publish();
+            }
             if (IsCritical && Time.time >= _explodeAt) Explode();
         }
 
@@ -126,7 +138,7 @@ namespace RoadRage
             _v.Body.AddForce(Vector3.up * 5.5f, ForceMode.VelocityChange);
             _v.Body.AddTorque(UnityEngine.Random.onUnitSphere * 2.5f, ForceMode.VelocityChange);
             Combat.Explode(transform.position + Vector3.up, cfg.ExplosionRadius, cfg.ExplosionDamage, _v, true);
-            var killer = _lastAttacker && Time.time - _lastAttackAt < 12 ? _lastAttacker : null;
+            var killer = _lastAttacker && (Burning.Value || Time.time - _lastAttackAt < 12) ? _lastAttacker : null;
             if (killer) killer.Kills++;
             MatchManager.I.OnVehicleDestroyed(_v, killer);
         }

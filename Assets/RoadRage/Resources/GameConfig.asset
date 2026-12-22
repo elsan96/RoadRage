@@ -34,17 +34,18 @@ MonoBehaviour:
   NitroAcceleration: 9
   CriticalDuration: 3.5
   BrokenEngineSpeed: 0.6
-  BrokenFrontTires: 0.5
-  BrokenRearTires: 0.55
   BrokenTurret: 0.4
+  BrokenTiresSpeed: 0.92
   ArmorBoostResistance: 0.35
-  FuelFirePerSecond: 11
+  BurnBelow: 0.6
+  BurnPerSecond: 0.01
   ExplosionRadius: 11
   ExplosionDamage: 190
   RamMinSpeed: 7
   RamDamagePerSpeed: 9
   PickupRespawn: 16
   RepairAmount: 0.35
+  MedkitAmount: 0.5
   ArmorBoostTime: 12
   MaxEmp: 2
   MaxMines: 3

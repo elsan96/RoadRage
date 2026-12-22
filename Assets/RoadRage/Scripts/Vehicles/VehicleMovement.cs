@@ -18,6 +18,7 @@ namespace RoadRage
 
         TeamVehicle _v;
         float _steer, _flipped, _resetHeld, _nextTrackCheck, _lastReset = -10;
+        bool _drifting;
 
         void Awake() => _v = GetComponent<TeamVehicle>();
 
@@ -54,10 +55,8 @@ namespace RoadRage
                 DistanceToTrack = RaceTrack.I ? RaceTrack.I.DistanceToTrack(transform.position) : 0;
             }
 
-            // Steering narrows with speed, and gets sloppy on shredded front tires
-            float control = health.Broken(VehiclePart.FrontTires) ? cfg.BrokenFrontTires : 1;
-            if (health.IsCritical) control *= .35f;
-            float maxAngle = Mathf.Lerp(spec.SteerAngle, spec.SteerAngleAtSpeed, Mathf.InverseLerp(4, spec.TopSpeed * .8f, abs)) * control;
+            // Steering narrows with speed. Damage costs speed, never steering or grip.
+            float maxAngle = Mathf.Lerp(spec.SteerAngle, spec.SteerAngleAtSpeed, Mathf.InverseLerp(4, spec.TopSpeed * .8f, abs));
             bool handbrake = input.Has(SeatButtons.Handbrake);
             if (handbrake) maxAngle = Mathf.Min(maxAngle * 1.8f, spec.SteerAngle);
             _steer = Mathf.MoveTowards(_steer, Mathf.Clamp(input.Steer, -1, 1) * maxAngle, 95 * Time.fixedDeltaTime);
@@ -66,10 +65,11 @@ namespace RoadRage
 
             // Engine
             float engine = health.Broken(VehiclePart.Engine) ? cfg.BrokenEngineSpeed : 1;
+            float tires = (health.Broken(VehiclePart.FrontTires) ? cfg.BrokenTiresSpeed : 1) * (health.Broken(VehiclePart.RearTires) ? cfg.BrokenTiresSpeed : 1);
             if (_v.Items.EmpActive) engine *= .55f;
             if (health.IsCritical) engine *= .3f;
             bool nitro = _v.Nitro.Active.Value;
-            float top = spec.TopSpeed * engine * (nitro ? 1.28f : 1);
+            float top = spec.TopSpeed * engine * tires * (nitro ? 1.28f : 1);
             float throttle = Mathf.Clamp(input.Throttle, -1, 1);
             bool wantsReverse = throttle < 0 && speed < 1.5f;
             bool brake = throttle < 0 && !wantsReverse || throttle > 0 && speed < -1.5f;
@@ -85,9 +85,7 @@ namespace RoadRage
                 if (throttle == 0 && !handbrake) w.brakeTorque = 90;
                 float grip = spec.Grip;
                 if (rear && handbrake) grip = spec.DriftGrip;
-                else if (rear && Drifting.Value) grip = Mathf.Lerp(spec.DriftGrip, spec.Grip, .45f);
-                if (rear && health.Broken(VehiclePart.RearTires)) grip *= cfg.BrokenRearTires;
-                if (!rear && health.Broken(VehiclePart.FrontTires)) grip *= .75f;
+                else if (rear && _drifting) grip = Mathf.Lerp(spec.DriftGrip, spec.Grip, .45f);
                 SetGrip(w, grip);
             }
             if (Braking.Value != (brake || handbrake)) Braking.Value = brake || handbrake;
@@ -112,6 +110,8 @@ namespace RoadRage
             var flat = Vector3.ProjectOnPlane(body.linearVelocity, transform.up);
             bool drift = GroundedWheels > 2 && speed > 9 && Vector3.Angle(flat, transform.forward) > 13;
             if (Drifting.Value != drift) Drifting.Value = drift;
+            // Only a drift the driver starts keeps the tail loose; a hit or a hard turn does not
+            _drifting = drift && (_drifting || handbrake);
 
             Recover(input, abs);
         }

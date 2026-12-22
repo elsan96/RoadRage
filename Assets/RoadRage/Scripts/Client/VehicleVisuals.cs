@@ -78,8 +78,8 @@ namespace RoadRage
 
             var parts = _v.Health.Parts.Value;
             if (Armor.activeSelf != (parts.Armor > 0)) Armor.SetActive(parts.Armor > 0);
-            Toggle(Smoke, dead || _v.Health.Hull.Value < .45f || parts.Engine == 0);
-            Toggle(Fire, dead || _v.Health.IsCritical || parts.Fuel == 0);
+            Toggle(Smoke, dead || _v.Health.Burning.Value || parts.Engine == 0);
+            Toggle(Fire, dead || _v.Health.IsCritical || _v.Health.Burning.Value);
             foreach (var f in NitroFlames) Toggle(f, _v.Nitro.Active.Value && !dead);
         }
 

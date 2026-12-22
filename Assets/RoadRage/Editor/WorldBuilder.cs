@@ -695,6 +695,23 @@ namespace RoadRage.EditorTools
                         spots.Add(new PickupSpot { Position = new Vector3(p.x, Ground(p.x, p.z), p.z), Possible = kinds });
                     }
             }
+            // Fixed healing spots on every road, in turn: a repair kit for the machine, then a medkit for the crew
+            foreach (var r in _routes.Where(q => !q.Dummy))
+            {
+                float first = r.Segment == 0 ? 340 : 95, gap = Mathf.Min(300, Mathf.Max(40, (Len(r) - first - 70) * .5f));
+                int k = 0;
+                for (float d = first; d < Len(r) - 60 || k < 2; d += gap, k++)
+                {
+                    int side = (k / 2 + r.Segment) % 2 == 0 ? 1 : -1; float at = d; var spot = Vector3.zero;
+                    for (int t = 0; t < 5; t++, at += 12)
+                    {
+                        var (p, _, _) = On(r, Mathf.Min(at, Len(r) - 30), side * r.Width * .2f);
+                        spot = new Vector3(p.x, Ground(p.x, p.z), p.z);
+                        if (spots.All(o => (o.Position - spot).sqrMagnitude > 100)) break;
+                    }
+                    spots.Add(new PickupSpot { Position = spot, Possible = new[] { k % 2 == 0 ? PickupType.Repair : PickupType.Medkit } });
+                }
+            }
             track.Pickups = spots.ToArray();
         }
 

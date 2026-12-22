@@ -22,7 +22,8 @@ namespace RoadRage
                 var attacker = v == owner ? null : owner;
                 v.Health.Damage(part, damage * k, attacker);
                 for (int s = 0; s < 3; s++) v.Crew.Damage((SeatRole)s, damage * k * .11f, attacker);
-                v.Body.AddForceAtPosition((v.transform.position + Vector3.up * 1.5f - pos).normalized * (k * damage * .022f), pos, ForceMode.VelocityChange);
+                // A shove through the centre: blasts move a machine but never spin it
+                v.Body.AddForce((v.transform.position + Vector3.up * 1.5f - pos).normalized * (k * damage * .022f), ForceMode.VelocityChange);
             }
             MatchManager.I.ExplosionFxRpc(pos, big);
         }

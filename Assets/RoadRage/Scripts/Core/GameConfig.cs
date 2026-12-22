@@ -31,15 +31,20 @@ namespace RoadRage
 
         [Header("Damage")]
         public float CriticalDuration = 3.5f;
-        public float BrokenEngineSpeed = .6f, BrokenFrontTires = .5f, BrokenRearTires = .55f, BrokenTurret = .4f;
+        public float BrokenEngineSpeed = .6f, BrokenTurret = .4f;
+        [Tooltip("Top speed left per shredded pair of tires. Damage never touches steering or grip.")]
+        public float BrokenTiresSpeed = .92f;
         [Range(0, 1)] public float ArmorBoostResistance = .35f;
-        public float FuelFirePerSecond = 11;
+        [Tooltip("The machine catches fire below this share of its health, or when the fuel tank breaks.")]
+        [Range(0, 1)] public float BurnBelow = .6f;
+        [Tooltip("Share of full health lost every second while burning; twice that with a broken fuel tank.")]
+        public float BurnPerSecond = .01f;
         public float ExplosionRadius = 11, ExplosionDamage = 190;
         public float RamMinSpeed = 7, RamDamagePerSpeed = 9;
 
         [Header("Pickups")]
         public float PickupRespawn = 16;
-        public float RepairAmount = .35f, ArmorBoostTime = 12;
+        public float RepairAmount = .35f, MedkitAmount = .5f, ArmorBoostTime = 12;
         public int MaxEmp = 2, MaxMines = 3;
         public float EmpRadius = 38, EmpTime = 4.5f, MineDamage = 210, MineRadius = 6;
 

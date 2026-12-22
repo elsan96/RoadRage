@@ -82,6 +82,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: RR_GlowMedkit
+    second: {fileID: 2100000, guid: bffe6dec55a278b49a54c6d9fe0e2db2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: RR_GlowMine
     second: {fileID: 2100000, guid: 6c3682dbbb71679418b7989dfa28c2b0, type: 2}
   - first:
