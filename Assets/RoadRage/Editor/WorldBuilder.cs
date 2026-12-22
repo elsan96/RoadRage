@@ -299,7 +299,7 @@ namespace RoadRage.EditorTools
             var l = AssetDatabase.LoadAssetAtPath<TerrainLayer>(path);
             if (!l) AssetDatabase.CreateAsset(l = new TerrainLayer(), path);
             l.diffuseTexture = ContentBuilder.Tex2D(tex); l.normalMapTexture = ContentBuilder.Tex2D(b + "_N"); l.maskMapTexture = ContentBuilder.Tex2D(b + "_M");
-            float tile = b switch { "Rock" => 16, "Salt" => 14, "Snow" => 11, "Sand" => 9, "Ash" or "Mud" or "Concrete" => 8, "Dirt" => 7, _ => 5.5f };
+            float tile = b switch { "Rock" => 16, "Salt" => 14, "Snow" => 11, "Sand" or "Grass" => 9, "Ash" or "Mud" or "Concrete" => 8, "Dirt" => 5.5f, _ => 3.2f };
             l.tileSize = Vector2.one * tile; l.normalScale = 1; l.metallic = 0; l.smoothness = 0;
             var c = _t.Tints[i]; l.diffuseRemapMin = Vector4.zero; l.diffuseRemapMax = new Vector4(c.r, c.g, c.b, 1);
             l.maskMapRemapMin = Vector4.zero; l.maskMapRemapMax = Vector4.one;

@@ -40,6 +40,10 @@ The Wasteland، Frostbite Pass، White Salt، Ashfall، Red Mesa، Rust Harbor،
 
 URP، Netcode for GameObjects و Unity Transport (آنلاین)، Multiplayer Services (روم اینترنتی)، Cinemachine (دوربین)، Splines (مسیرها)، Input System، UI Toolkit (منو و HUD)، Terrain، WheelCollider و PhysX (رانندگی)، Particle System، Post Processing.
 
+## تکسچرهای زمین
+
+تکسچرهای زمین، سنگ و آسفالت از عکس‌های سایت [Poly Haven](https://polyhaven.com/license) با مجوز CC0 ساخته شده‌اند. نام هر تکسچر در `ArtSource/build_ground.py` نوشته شده است.
+
 ## تصمیم‌هایی که در سند نبود
 
 - سند برای Unreal نوشته شده بود و معادل‌های Unity جایگزین شدند.
