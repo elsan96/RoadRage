@@ -24,7 +24,13 @@ namespace RoadRage
 
         static async Task SignIn()
         {
-            if (UnityServices.State != ServicesInitializationState.Initialized) await UnityServices.InitializeAsync();
+            if (UnityServices.State != ServicesInitializationState.Initialized)
+            {
+                // Two copies on one computer need separate sign-ins; -id tells them apart
+                var options = new InitializationOptions();
+                if (ConnectionManager.Arg("-id") is { } id) options.SetProfile(id);
+                await UnityServices.InitializeAsync(options);
+            }
             if (!AuthenticationService.Instance.IsSignedIn) await AuthenticationService.Instance.SignInAnonymouslyAsync();
         }
 
